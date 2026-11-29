@@ -2363,3 +2363,58 @@ separately): FA-Q-20261128-01 (rr, minnesota, drift), FA-Q-20261128-02 (rr,
 mississippi, untraceable).
 
 Gate: not run; not deployed (scheduled pass).
+
+## 2026-11-29 — nightly review: nebraska, nevada, new-hampshire, new-jersey, new-mexico (scheduled)
+
+Cursor was `nebraska`; batch nebraska, nevada, new-hampshire, new-jersey,
+new-mexico (wrapping not needed). Recipe count (60) exceeds published
+state-page count (51), so the Room & Recourse recipe-backfill exception
+does not apply this visit; reviewed normally.
+
+- **nebraska: CONFIRMED.** Recipe capture (digest 27b925a0693b), 10
+  sources, zero failures md + html. Retained unchanged since 2026-10-31,
+  promoted. Checked date -> Nov 29, 2026.
+- **nevada: UNREACHABLE (partial).** Sources 1-4 (leg.state.nv.us, NAC 449
+  and NRS 449/449A) returned HTTP 503 on the recipe's documented curl
+  transport; retried once, same result. Sources 5-9 captured cleanly. No
+  alternate transport is documented for this host. First occurrence since
+  this slug's last confirmation; fidelity not run against the incomplete
+  evidence set, per routine. Nothing retained, checked date untouched.
+- **new-hampshire: NOT REVIEWED THIS PASS.** Sources 4-6 (dhhs.nh.gov,
+  the ombudsman and administrative-appeals pages) name the `chrome`
+  transport the recipe records — CLAUDE.md confirms dhhs.nh.gov 403s to
+  both curl and the session fetch tool, by design. Sources 1-3 captured
+  cleanly via curl, but the evidence set is incomplete without 4-6, so
+  fidelity was not run. Not treated as source-unreachable; this is the
+  same chrome-only structural limit as licensure mobility's wyoming and
+  alaska tonight, not exercised during an unattended pass. Nothing
+  retained, checked date untouched.
+- **new-jersey: CONFIRMED.** Recipe capture (digest 191d87d35358), 2
+  sources, zero failures md + html. Retained a changed body (hash
+  b99be73b4f07aed4), promoted — both source headers (titles, URLs)
+  unchanged from the prior capture, no instrument-replacement signal.
+  Checked date -> Nov 29, 2026.
+- **new-mexico: UNREACHABLE (partial).** Sources 3-4 (hca.nm.gov Office
+  of Fair Hearings FAQ and the Fair Hearing Request Form PDF) returned
+  HTTP 404; sources 1, 2, 5, 6 captured cleanly. First occurrence since
+  this slug's last confirmation (previously 6 of 6 clean); fidelity not
+  run against the incomplete evidence set. Nothing retained, checked date
+  untouched.
+
+Cursor advanced: nebraska -> new-york (past new-mexico, the fifth selected
+unit, regardless of result).
+
+sync-checked-dates.py: 4 derived dates corrected (table + json; nebraska
+and new-jersey, the two confirmations). build-status.py: baseline 51/51,
+full 50/51 (new-mexico's incomplete evidence this pass does not touch its
+recorded full-depth status). check-live.py: 5 pages checked, nothing
+loaded from any other host.
+
+Queue: no entries opened or bumped this pass. Nevada's and new-mexico's
+partial unreachability are each a first occurrence (not three
+consecutive) and new-hampshire's chrome-only gap is a known structural
+limit, not unreachability — none queued.
+
+Gate: not run; not deployed (scheduled pass). Work requiring a human
+session: new-hampshire needs an attended pass with a session browser for
+its three dhhs.nh.gov sources.
