@@ -1282,8 +1282,10 @@ routine and the portfolio checkpoint read and write it there, unchanged.
   unpublished. `python3 tools/build-captures.py` writes it from
   `tools/packets/history/` and `anchors/`. Like the published chain it may
   trail; the gate fails only if a row names a missing file or prints a hash
-  that is not the file's. Run it, then `tools/publish-anchors.py`, when a
-  deploy is being made anyway. Never hand-edit it.
+  that is not the file's. Run `tools/publish-anchors.py` first, then this,
+  when a deploy is being made anyway: a row links its manifest only once the
+  manifest is in the published copy. Step 7 of `CHANGE-RECORD-ISSUE.md` has
+  the order and the commits. Never hand-edit it.
 - It is one page and not a block on each state page because a block fed by
   the nightly manifests would change every page nightly. Each page instead
   ends with a link to its own section, `/captures/#<slug>`.

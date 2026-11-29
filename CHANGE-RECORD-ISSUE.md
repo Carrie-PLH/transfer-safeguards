@@ -258,20 +258,49 @@ anything short of that statement.
 Stage paths, never the tree. `changes.html` is not a state page, so
 `render-state.py`, `sync-checked-dates.py`, `build-state-picker.py` and
 `anchor.py` are not part of this: the anchor covers the packets and tools,
-not `site/` (`cat tools/anchor-paths.txt`). There is no feed here.
+not `site/` (`cat tools/anchor-paths.txt`).
 
 ```bash
 git status --short
 git commit -m "Change record: <Month YYYY> issue (owner review YYYY-MM-DD)" -- site/changes.html
+python3 tools/build-feed.py          # site/feed.xml and the homepage section
+python3 tools/publish-anchors.py     # site/anchors/, the published chain
+python3 tools/build-captures.py      # site/captures.html, the capture history
+git add -- site/anchors
+git commit -m "published chain: copy through <YYYY-MM-DD>" -- site/anchors
+git commit -m "feed, homepage section and capture history: <Month> change record" -- site/feed.xml site/index.html site/captures.html
 python3 tools/generate-sitemap.py
 git commit -m "sitemap: regenerate after <Month> change record" -- site/sitemap.xml site/robots.txt site/_redirects
 git push origin main
 ```
 
+The three tools between the content commit and the sitemap refresh what the
+site publishes from the record (added 2026-11-29). Nothing else runs them, so
+an issue published without this step leaves the homepage on last month's
+issue and the published chain and capture history a month behind.
+
+- `build-feed.py` runs after the content commit, because the feed dates each
+  issue by the commit that first added its section. It also rewrites the
+  homepage's "What changed in <Month YYYY>" section from the new issue's
+  heading and opening paragraph. The gate fails while either is stale.
+- `publish-anchors.py` runs before `build-captures.py`, because the capture
+  history links a manifest only once it is in the published chain.
+- `site/anchors/` is a commit of its own. A month of nightly anchors is more
+  than forty paths, and the pre-commit hook passes that only when every
+  staged path is under `site/anchors/` (`.fa-bulk-paths`). Do not set
+  `FA_ALLOW_BULK` for it.
+- The sitemap comes last because `lastmod` is each page's commit date, and
+  the homepage and `/captures/` have just been committed.
+- The published chain and the capture history are allowed to trail, so the
+  gate passes without them. This step is the only place they are brought up
+  to date.
+
+A tool that changed nothing leaves nothing to commit; `git status --short`
+shows which files moved.
+
 October's issue went in as one commit touching `site/changes.html` alone
-(`b0e0ee3`). The sitemap commit comes after the content commit because
-`lastmod` is the page's commit date. Commit only the files the generator
-changed; `robots.txt` and `_redirects` often do not move.
+(`b0e0ee3`). Commit only the files the sitemap generator changed;
+`robots.txt` and `_redirects` often do not move.
 
 If state pages were also changed in this session (a finding resolved in
 step 3), they follow their own rules first: the dated entry in
@@ -298,6 +327,8 @@ around them.
 
 ```bash
 curl -sSL https://roomandrecourse.com/changes/ | grep -c 'id="<YYYY-MM>"'
+curl -sSL https://roomandrecourse.com/feed.xml | grep -c '<entry>'
+curl -sSL https://roomandrecourse.com/ | grep -c 'What changed in <Month YYYY>'
 python3 tools/check-live.py --url https://roomandrecourse.com/changes/
 ```
 
@@ -305,6 +336,10 @@ python3 tools/check-live.py --url https://roomandrecourse.com/changes/
 
 - Report: what the issue says in one or two lines, the commits, whether it
   deployed, and anything left open.
+- fieldassembly.net's `/record` page reads this site's live change record
+  when that site is next deployed (`FA homepage/tools/build-record.py`).
+  There is nothing to run here; say in the report that it shows the previous
+  issue until then.
 - The pass leaves no other draft behind: the triage draft is its only output
   here. The draft's four lower sections are filled by a session after the
   issue is written, and committed by path (`git commit -m "change record:
