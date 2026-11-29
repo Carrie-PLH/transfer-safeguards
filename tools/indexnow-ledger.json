@@ -1,7 +1,7 @@
 {
 "https://roomandrecourse.com/": "sha256:7f972d3b128e997f",
-"https://roomandrecourse.com/about/": "sha256:00e47a4314c9a7f5",
-"https://roomandrecourse.com/changes/": "sha256:b922db76b25ab732",
+"https://roomandrecourse.com/about/": "sha256:f16e2ebac1de8860",
+"https://roomandrecourse.com/changes/": "sha256:7622eb1fc0edf847",
 "https://roomandrecourse.com/federal/": "sha256:1f066a65cd434793",
 "https://roomandrecourse.com/legal/privacy/": "sha256:fd90e5f3e1cb75cb",
 "https://roomandrecourse.com/legal/terms/": "sha256:261e11ea478c179b",
@@ -55,5 +55,6 @@
 "https://roomandrecourse.com/states/washington/": "sha256:fc3aa9f25efe998b",
 "https://roomandrecourse.com/states/west-virginia/": "sha256:2f45d993b89c39e7",
 "https://roomandrecourse.com/states/wisconsin/": "sha256:56604c7f59570347",
-"https://roomandrecourse.com/states/wyoming/": "sha256:c20911af16120b79"
+"https://roomandrecourse.com/states/wyoming/": "sha256:c20911af16120b79",
+"https://roomandrecourse.com/verify/": "sha256:0d0a7a138e8ff41a"
 }
