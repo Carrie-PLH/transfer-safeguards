@@ -1276,6 +1276,16 @@ routine and the portfolio checkpoint read and write it there, unchanged.
   date is sent free, with its SHA-256, to anyone who writes to
   hello@fieldassembly.net naming the page and the date. A request like that
   goes to Carrie; do not answer one from a routine.
-- Next, not yet built (owner decision, 2026-11-29): a generated capture
-  history on every page listing each retained capture's date, result and
-  SHA-256. Capture text itself stays unpublished.
+- `site/captures.html` (`/captures/`, added 2026-11-29) lists every retained
+  capture behind every page: date, what the check found, the SHA-256 of the
+  capture file and the first anchor manifest carrying it. Capture text stays
+  unpublished. `python3 tools/build-captures.py` writes it from
+  `tools/packets/history/` and `anchors/`. Like the published chain it may
+  trail; the gate fails only if a row names a missing file or prints a hash
+  that is not the file's. Run it, then `tools/publish-anchors.py`, when a
+  deploy is being made anyway. Never hand-edit it.
+- It is one page and not a block on each state page because a block fed by
+  the nightly manifests would change every page nightly. Each page instead
+  ends with a link to its own section, `/captures/#<slug>`.
+  `tools/render-state.py` emits it on every page it renders, so it needs no
+  separate step.

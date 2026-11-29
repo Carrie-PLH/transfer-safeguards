@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The capture history — Room &amp; Recourse</title>
+<link rel="canonical" href="https://roomandrecourse.com/captures/">
+<meta name="description" content="Every retained capture behind every Room &amp; Recourse page: its date, what the check found, the SHA-256 of the capture file, and the anchor manifest that timestamps it.">
+<!-- search-head -->
+<meta property="og:site_name" content="Room &amp; Recourse">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The capture history — Room &amp; Recourse">
+<meta property="og:description" content="Every retained capture behind every Room &amp; Recourse page: its date, what the check found, the SHA-256 of the capture file, and the anchor manifest that timestamps it.">
+<meta property="og:url" content="https://roomandrecourse.com/captures/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://roomandrecourse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Room &amp; Recourse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The capture history — Room &amp; Recourse">
+<meta name="twitter:description" content="Every retained capture behind every Room &amp; Recourse page: its date, what the check found, the SHA-256 of the capture file, and the anchor manifest that timestamps it.">
+<meta name="twitter:image" content="https://roomandrecourse.com/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fieldassembly.net/#organization","name":"Field Assembly LLC","alternateName":"Field Assembly","url":"https://fieldassembly.net"},{"@type":"WebSite","@id":"https://roomandrecourse.com/#website","url":"https://roomandrecourse.com/","name":"Room & Recourse","description":"Each state's rules for involuntary nursing-home transfer and discharge: the grounds, the notice, the appeal office and the ombudsman. One page per state.","inLanguage":"en","publisher":{"@id":"https://fieldassembly.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Room & Recourse","item":"https://roomandrecourse.com/"},{"@type":"ListItem","position":2,"name":"The capture history","item":"https://roomandrecourse.com/captures/"}]},{"@type":"WebPage","@id":"https://roomandrecourse.com/captures/","url":"https://roomandrecourse.com/captures/","name":"The capture history — Room & Recourse","description":"Every retained capture behind every Room & Recourse page: its date, what the check found, the SHA-256 of the capture file, and the anchor manifest that timestamps it.","inLanguage":"en","isPartOf":{"@id":"https://roomandrecourse.com/#website"}}]}</script>
+<!-- /search-head -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>.capture-unit{margin-top:2.5rem}.capture-unit h3{margin-bottom:.3rem}.capture-table{max-width:none;table-layout:fixed}.capture-table th:nth-child(1){width:7.5rem}.capture-table th:nth-child(4){width:8rem}.capture-table th:nth-child(3){width:34%}.capture-table .sha{font-size:.7rem;word-break:break-all}.capture-table td{vertical-align:top}.capture-jump{flex-wrap:wrap;margin-bottom:1rem}@media (max-width:760px){.capture-table thead{display:none}.capture-table,.capture-table tbody,.capture-table tr,.capture-table td{display:block;width:auto}.capture-table tr{padding:.8rem 0;border-bottom:1px solid var(--hair,rgba(128,128,128,.3))}.capture-table td{border:0;padding:.15rem 0}.capture-table td::before{content:attr(data-label) ": ";font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;display:block}}</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topline">
+  <a class="wordmark" href="/"><img src="/assets/lockup.svg" alt="Room &amp; Recourse"></a>
+  <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Menu">
+  <label class="nav-button" for="nav-toggle"><span class="nav-bars"></span>Menu</label>
+  <nav>
+    <a href="/states/">States</a>
+    <a href="/federal/">The federal floor</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="section reveal">
+  <div class="section-no"></div>
+  <div>
+    <h1>The capture history</h1>
+    <p class="lede" style="margin-top:1.5rem;">Every page on this site is built from captures of its sources, and a capture is never overwritten. This page lists each retained capture behind each page: when it was made, what the check that made it found, and the SHA-256 of the capture file, which is the number the timestamped chain records.</p>
+    <p class="mw" style="margin-top:1rem;">162 retained captures from 211 checks, through Nov 29, 2026. This page is refreshed when the site is updated, so it can trail the newest check by some days.</p>
+  </div>
+</section>
+
+<section class="section section--raise">
+  <div class="section-no">01<small>Reading it</small></div>
+  <div>
+    <h2>What a row says</h2>
+    <p class="mw">A capture is retained when the text of a page&rsquo;s sources differs from the capture before it. A check that finds the same text adds nothing to this list; those checks are counted above each table. What a source changed, in words, is in the page&rsquo;s own change log and in <a href="/changes/">the change record</a>. A row here does not say a source changed: a difference can also come from how a document was read, and the change log says which.</p>
+    <p class="mw">The hash is of the capture file as retained. The last column is the date of the first anchor manifest that carries that hash, linked; <a href="/verify/">How to check this record</a> explains the chain behind it. The capture text itself is not published here. To get one, see <a href="/verify/#earlier">what a source said on an earlier date</a>; a capture that is sent can be hashed and matched against its row.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-no">02<small>The captures</small></div>
+  <div>
+    <h2>By page</h2>
+    <nav class="jump capture-jump" aria-label="Pages">
+    <a href="#alabama">Alabama</a> <a href="#alaska">Alaska</a> <a href="#arizona">Arizona</a> <a href="#arkansas">Arkansas</a> <a href="#california">California</a> <a href="#colorado">Colorado</a> <a href="#connecticut">Connecticut</a> <a href="#delaware">Delaware</a> <a href="#district-of-columbia">District of Columbia</a> <a href="#federal">The federal floor</a> <a href="#florida">Florida</a> <a href="#georgia">Georgia</a> <a href="#hawaii">Hawaii</a> <a href="#idaho">Idaho</a> <a href="#illinois">Illinois</a> <a href="#indiana">Indiana</a> <a href="#iowa">Iowa</a> <a href="#kansas">Kansas</a> <a href="#kentucky">Kentucky</a> <a href="#louisiana">Louisiana</a> <a href="#maine">Maine</a> <a href="#maryland">Maryland</a> <a href="#massachusetts">Massachusetts</a> <a href="#michigan">Michigan</a> <a href="#minnesota">Minnesota</a> <a href="#mississippi">Mississippi</a> <a href="#missouri">Missouri</a> <a href="#montana">Montana</a> <a href="#nebraska">Nebraska</a> <a href="#nevada">Nevada</a> <a href="#new-hampshire">New Hampshire</a> <a href="#new-jersey">New Jersey</a> <a href="#new-mexico">New Mexico</a> <a href="#new-york">New York</a> <a href="#north-carolina">North Carolina</a> <a href="#north-dakota">North Dakota</a> <a href="#ohio">Ohio</a> <a href="#oklahoma">Oklahoma</a> <a href="#oregon">Oregon</a> <a href="#pennsylvania">Pennsylvania</a> <a href="#rhode-island">Rhode Island</a> <a href="#south-carolina">South Carolina</a> <a href="#south-dakota">South Dakota</a> <a href="#tennessee">Tennessee</a> <a href="#texas">Texas</a> <a href="#utah">Utah</a> <a href="#vermont">Vermont</a> <a href="#virginia">Virginia</a> <a href="#washington">Washington</a> <a href="#west-virginia">West Virginia</a> <a href="#wisconsin">Wisconsin</a> <a href="#wyoming">Wyoming</a>
+    </nav>
+    <div class="capture-unit" id="alabama">
+      <h3><a href="/states/alabama/">Alabama</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 15, 2026 &middot; 2 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/alabama/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">1365f12c34eae5482c48f659baba3c0be00dfe14a94efcb88321ea219b4fc464</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T164531Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/alabama/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">4511f58e66b34c33bf715ee35d146e4833d22b15495278b1486b385a3f44bb28</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T113447Z.txt">Sep 17, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="alaska">
+      <h3><a href="/states/alaska/">Alaska</a></h3>
+      <p class="docket-note">4 checks, Sep 17, 2026 to Nov 15, 2026 &middot; 1 retained capture &middot; 3 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/alaska/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">950a5b3430963db4a7ce2a9e0184a4c2b6badf443d7e3207d4297f0c65c35fc5</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T113447Z.txt">Sep 17, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="arizona">
+      <h3><a href="/states/arizona/">Arizona</a></h3>
+      <p class="docket-note">4 checks, Sep 17, 2026 to Nov 15, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/arizona/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">4c79d6a27b202e08d65206e768d3e2b4234eb8aaa101e94f46e5e376917a479f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T113447Z.txt">Sep 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/arizona/2026-09-21.txt"><td data-label="Captured">Sep 21, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">ada8bd72d8698d05c70d13270cdf5451e5504991678391a1a4b437af69d4100b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-21T111055Z.txt">Sep 21, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/arizona/2026-10-20.txt"><td data-label="Captured">Oct 20, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">f438b7688d68f87001d8704a30ad3ae38a74f89b3a88770d7080fb63aefe5240</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-20T142011Z.txt">Oct 20, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/arizona/2026-11-15.txt"><td data-label="Captured">Nov 15, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">f82f3f584a7600d97c2dc95c9ebc50159c6a56a95589c296df5ae528ba0daeb2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-15T083625Z.txt">Nov 15, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="arkansas">
+      <h3><a href="/states/arkansas/">Arkansas</a></h3>
+      <p class="docket-note">3 checks, Sep 24, 2026 to Nov 17, 2026 &middot; 3 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/arkansas/2026-09-24.txt"><td data-label="Captured">Sep 24, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">2210e9884ba0ca8e8535187aa03bcc55fb4a31b0832b483c70c74f86c11ca8d5</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-24T073207Z.txt">Sep 24, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/arkansas/2026-10-20.txt"><td data-label="Captured">Oct 20, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">7b2903d835d0fb39f40414f4ec7d09f3deef7534b6467f3154fe0dd12ff71ebd</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-20T142011Z.txt">Oct 20, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/arkansas/2026-11-17.txt"><td data-label="Captured">Nov 17, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">e5d49e37f12a5820f0a23dcf251604129773f633d6848f9bb253e7ea007ff590</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-17T083944Z.txt">Nov 17, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="california">
+      <h3><a href="/states/california/">California</a></h3>
+      <p class="docket-note">1 check, Sep 24, 2026 to Sep 24, 2026 &middot; 1 retained capture</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/california/2026-09-24.txt"><td data-label="Captured">Sep 24, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">90b565afd416213e9efff801d2906281893db9f2414e2d1023725a4c81fb5569</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-24T073207Z.txt">Sep 24, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="colorado">
+      <h3><a href="/states/colorado/">Colorado</a></h3>
+      <p class="docket-note">6 checks, Sep 4, 2026 to Nov 27, 2026 &middot; 4 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/colorado/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">215b6685aa58ccdb233499ba6e87dde7eeb6cba8206f37ceed05b11d6db1a422</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T191752Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/colorado/2026-09-19.txt"><td data-label="Captured">Sep 19, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">6a8917a3bcf7baa8c69470ef49b0ad70a2d6e68401fe5ab8b740763428f44512</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-19T095329Z.txt">Sep 19, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/colorado/2026-11-17.txt"><td data-label="Captured">Nov 17, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">70319933e326b2146393db8849adcfe7ce60e4b871a82c19b43becccf9c32087</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-17T083944Z.txt">Nov 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/colorado/2026-11-27.txt"><td data-label="Captured">Nov 27, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">69f16d3b32c331715a13c8a5a51caf39af1e60bba18d30294b9cffec4e2b71be</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-27T141002Z.txt">Nov 27, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="connecticut">
+      <h3><a href="/states/connecticut/">Connecticut</a></h3>
+      <p class="docket-note">5 checks, Sep 8, 2026 to Nov 19, 2026 &middot; 2 retained captures &middot; 3 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/connecticut/2026-09-08.txt"><td data-label="Captured">Sep 8, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">f6b0d50fc5eccb35df1a7cd908aa72a9ce04a2039ab9b7b99b294e63efd19d61</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-08T061948Z.txt">Sep 8, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/connecticut/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">f737b5ca31b1800c2f894d25580e24348539e99b8ed25339451a27b2dad4797c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T100040Z.txt">Sep 17, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="delaware">
+      <h3><a href="/states/delaware/">Delaware</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 19, 2026 &middot; 2 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/delaware/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">63724d95f71345a11038ebb4862e2aff6927af0feef0a5ea1945df89bab08598</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T052012Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/delaware/2026-10-22.txt"><td data-label="Captured">Oct 22, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">382b55495193614bd9808bcdf6e2b6cad38984877f3f2f9a08de512596d284eb</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-22T072114Z.txt">Oct 22, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="district-of-columbia">
+      <h3><a href="/states/district-of-columbia/">District of Columbia</a></h3>
+      <p class="docket-note">3 checks, Sep 26, 2026 to Nov 19, 2026 &middot; 3 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/district-of-columbia/2026-09-26.txt"><td data-label="Captured">Sep 26, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">e6c8f8fc8e522daa3cd6fbf4bfe903f89f7a05e546764fe1e78273d2f5303080</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-26T074522Z.txt">Sep 26, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/district-of-columbia/2026-10-24.txt"><td data-label="Captured">Oct 24, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">5978d1b99e727d8d48a57737d944a4e5f62837dcd4034fdf1406f93b4656a06b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-24T074008Z.txt">Oct 24, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/district-of-columbia/2026-11-19.txt"><td data-label="Captured">Nov 19, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">16b196ada480b32cea0ab813f825bfd453fb3e513576f2ff094035af18ce5e7d</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-19T083811Z.txt">Nov 19, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="federal">
+      <h3><a href="/federal/">The federal floor</a></h3>
+      <p class="docket-note">4 checks, Sep 27, 2026 to Nov 19, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/federal/2026-09-27.txt"><td data-label="Captured">Sep 27, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">1e9b95162b9b01887e85ecaeb661fd0ca9560b45ff186c554f09a26eb002c91a</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-27T072043Z.txt">Sep 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/federal/2026-09-27-scope.txt"><td data-label="Captured">Sep 27, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched. <span class="dim">Source set: scope.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">86aa09056a48605a6ce266603a3d62edf3240e3adaab602c7e556a9d7ff7f17e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-27T072043Z.txt">Sep 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/federal/2026-11-19.txt"><td data-label="Captured">Nov 19, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">47f80e22855fbdf34271fba10a334b0a373f3f9b00c9bf7c12650f5553e3a5c8</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-19T141550Z.txt">Nov 19, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/federal/2026-11-19-scope.txt"><td data-label="Captured">Nov 19, 2026</td><td data-label="What the check found">The page was rebuilt against this capture. <span class="dim">Source set: scope.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">f6dece75574a3d54e48d8033705b9b9b0e0a16018a18e29cfe3c73c1b92f6a3e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-19T141550Z.txt">Nov 19, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="florida">
+      <h3><a href="/states/florida/">Florida</a></h3>
+      <p class="docket-note">5 checks, Sep 3, 2026 to Nov 19, 2026 &middot; 4 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/florida/2026-09-03.txt"><td data-label="Captured">Sep 3, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">e5a6c7f47c4ebbb1b3acb7122275fc052b4407ad91f7a9b667708906ce7e3921</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-03T211955Z.txt">Sep 3, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/florida/2026-09-05.txt"><td data-label="Captured">Sep 5, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">9571b7247dc74296a5ee96e8c0308681d7d14c1f83cabea87dce1c82d2f236c9</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-05T174059Z.txt">Sep 5, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/florida/2026-09-27.txt"><td data-label="Captured">Sep 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">a887b65db80cee368f8be0ca31ce3f2201c793e5ba26ae73d5a4776415aa97dc</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-27T072043Z.txt">Sep 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/florida/2026-10-24.txt"><td data-label="Captured">Oct 24, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">d9b8512e6ef4d645c2bced1b883a91d85a41f4ec4ea787fbc90750d5d402ebc0</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-24T074008Z.txt">Oct 24, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="georgia">
+      <h3><a href="/states/georgia/">Georgia</a></h3>
+      <p class="docket-note">5 checks, Sep 8, 2026 to Nov 21, 2026 &middot; 5 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/georgia/2026-09-08.txt"><td data-label="Captured">Sep 8, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">2f7ec2f2db60aced753490a6b222870ebc979480a41d6eca699fd7ef4909c96d</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-10T072602Z.txt">Sep 10, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/georgia/2026-09-14.txt"><td data-label="Captured">Sep 14, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">59fb76187aa9392212a8eed10b97ef5e098997e64db2e1367ef91f8b4692e44a</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-14T100053Z.txt">Sep 14, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/georgia/2026-09-27.txt"><td data-label="Captured">Sep 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">01c00e2c5cff35718f07a4ac2247a7b4d7779382fbb480d5d0f841e9dcb1b51f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-27T072043Z.txt">Sep 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/georgia/2026-10-24.txt"><td data-label="Captured">Oct 24, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">a78a4d0ef48a350ce9bbe6cd3dfae0ef27e8cb60e88891e15692eb2909a1bd48</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-24T074008Z.txt">Oct 24, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/georgia/2026-11-21.txt"><td data-label="Captured">Nov 21, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">217b1f2e8f575460f36f30bc944fd155006cf9fc01fab497cf05f14263a1142c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-21T102326Z.txt">Nov 21, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="hawaii">
+      <h3><a href="/states/hawaii/">Hawaii</a></h3>
+      <p class="docket-note">1 check, Sep 29, 2026 to Sep 29, 2026 &middot; 1 retained capture</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/hawaii/2026-09-29.txt"><td data-label="Captured">Sep 29, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">2816d59391dc10a94d0ea39b4bcf75f4776db31d53f677c93437e7db1b35c3d8</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-29T073307Z.txt">Sep 29, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="idaho">
+      <h3><a href="/states/idaho/">Idaho</a></h3>
+      <p class="docket-note">4 checks, Sep 22, 2026 to Nov 21, 2026 &middot; 2 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/idaho/2026-09-22.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">ec30df46155344b3a04cab19a93ab9f9dd760a2dc603cd354b7d44015454c912</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T134932Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/idaho/2026-10-25.txt"><td data-label="Captured">Oct 25, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">90ef34be23058a13b933ad57d83f8aa360282301c2b0bc8f0af2bf6e55a024a9</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-26T014345Z.txt">Oct 26, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="illinois">
+      <h3><a href="/states/illinois/">Illinois</a></h3>
+      <p class="docket-note">5 checks, Sep 4, 2026 to Nov 22, 2026 &middot; 2 retained captures &middot; 3 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/illinois/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">8453d888b89ec7383d0530121db13b9b7b31c31bc44b603bda8a9fc7c28c4410</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T185335Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/illinois/2026-09-06.txt"><td data-label="Captured">Sep 6, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">057679cc99e26af9968316eb1da158b77cc0dbb1a62386d254a67db9801099f8</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-06T120419Z.txt">Sep 6, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="indiana">
+      <h3><a href="/states/indiana/">Indiana</a></h3>
+      <p class="docket-note">6 checks, Sep 4, 2026 to Nov 22, 2026 &middot; 5 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/indiana/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">9b585028bf339396f3bbf5d65d0b3d79dfc4da809065d1b61a5e46941b7cb0d1</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T191752Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/indiana/2026-09-13.txt"><td data-label="Captured">Sep 13, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">feee33584b27c30ab269634b2cf0ca9383253f94dfa69542334fbf7b5c940259</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-13T094253Z.txt">Sep 13, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/indiana/2026-09-29.txt"><td data-label="Captured">Sep 29, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ea748be4d2109855ee71184f50e9928c08e757500feb3dcf66a12b76934e7c72</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-29T073307Z.txt">Sep 29, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/indiana/2026-10-25.txt"><td data-label="Captured">Oct 25, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">f9565d1e3d76ac9b2a917000d9da6755d798aa18e8f48f08e2e825a95eb13d35</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-25T075338Z.txt">Oct 25, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/indiana/2026-11-22.txt"><td data-label="Captured">Nov 22, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">2d1763ebb634c821955010c97dabfcb3881cd1f3a4a427515375c70e1aa0f164</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-22T082204Z.txt">Nov 22, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="iowa">
+      <h3><a href="/states/iowa/">Iowa</a></h3>
+      <p class="docket-note">7 checks, Sep 2, 2026 to Nov 22, 2026 &middot; 6 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/iowa/2026-09-02.txt"><td data-label="Captured">Sep 2, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">27fc46cbd5cae07c7f54e71be1b2ba927a99e7a8c104f58ea0916ceb41ac733f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-02T044135Z.txt">Sep 2, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/iowa/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">98fc5cfafebc8dda935b12d5944e63c80c6ef491d736e93b4d971e248c3381a7</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T141041Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/iowa/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">8785eb9c8d291c69abcaa07041141d068a14f820ea093214f2bf85999b5d6721</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T100040Z.txt">Sep 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/iowa/2026-09-29.txt"><td data-label="Captured">Sep 29, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ba40310b67ad440873cb4dbc2420e5acd3807c01166dac5a7bec6faf470023e5</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-29T073307Z.txt">Sep 29, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/iowa/2026-10-27.txt"><td data-label="Captured">Oct 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">63317bdcbd29fa53af5e50d947546069bf229c8be687beb3c824ba25d2f37d46</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-27T072931Z.txt">Oct 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/iowa/2026-11-22.txt"><td data-label="Captured">Nov 22, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">1bacec30a1f48e8073626804d5da546500dccdfbc2b08cac8f2d475c942d5b11</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-22T082204Z.txt">Nov 22, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="kansas">
+      <h3><a href="/states/kansas/">Kansas</a></h3>
+      <p class="docket-note">3 checks, Oct 6, 2026 to Nov 24, 2026 &middot; 3 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/kansas/2026-10-06.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">4769e82c90a78af3e924c21958e9a6c652c196a09e79314b4c5a87e7e2aab2f0</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T133551Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/kansas/2026-10-27.txt"><td data-label="Captured">Oct 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">52fddbdf7159566803fbb1cfeb49351ce1e06eba411fbdf5c6a1f76196706882</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-27T072931Z.txt">Oct 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/kansas/2026-11-24.txt"><td data-label="Captured">Nov 24, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">6feaf08d40a613d06e4f5e00c7394ee4745f3d2a54dfaea19f99c7cf14b83d35</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-24T084525Z.txt">Nov 24, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="kentucky">
+      <h3><a href="/states/kentucky/">Kentucky</a></h3>
+      <p class="docket-note">2 checks, Sep 4, 2026 to Oct 1, 2026 &middot; 2 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/kentucky/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">030b1a8aa428e967c384353d60b280ba94dfe0d9f8c710abfd75c288b2f5699f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T181742Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/kentucky/2026-10-01.txt"><td data-label="Captured">Oct 1, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ed46756794be3a42aaa8b7cd676fd2cce4ed13b422a440ffcf12029c625ecda6</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-01T073016Z.txt">Oct 1, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="louisiana">
+      <h3><a href="/states/louisiana/">Louisiana</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 24, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/louisiana/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">74347570ceb663d772a88f61f373522b021b845b0143a4eb20e1294ac1a76f4c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T164100Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/louisiana/2026-09-15.txt"><td data-label="Captured">Sep 15, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">90d8e779c66ebe61f7bd7e8eab9afa9ea3d10873f4cec30cab7aaa57d87125d2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-15T095308Z.txt">Sep 15, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/louisiana/2026-10-27.txt"><td data-label="Captured">Oct 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ccf62d0bed6133a0d031fa3dda8f2e16cfa82fbba9fef4411c8da9d8a9672555</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-27T072931Z.txt">Oct 27, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/louisiana/2026-11-24.txt"><td data-label="Captured">Nov 24, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">7c49eb692722a6bfe5eb9d7b1755d398d3eb70b217d234b972e5973a9649e785</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-24T084525Z.txt">Nov 24, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="maine">
+      <h3><a href="/states/maine/">Maine</a></h3>
+      <p class="docket-note">3 checks, Oct 8, 2026 to Nov 26, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/maine/2026-10-08.txt"><td data-label="Captured">Oct 8, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">af0ebf6e3f27704e0a097d04112dc86220c8d9d9ea89439cee3c576b2b2a2ca6</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-08T124223Z.txt">Oct 8, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/maine/2026-10-27.txt"><td data-label="Captured">Oct 27, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">11b8242afca2b0241f2803f34e53eb7c411d75583b125558f8ef7adf741939a4</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-27T072931Z.txt">Oct 27, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="maryland">
+      <h3><a href="/states/maryland/">Maryland</a></h3>
+      <p class="docket-note">4 checks, Sep 13, 2026 to Nov 26, 2026 &middot; 3 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/maryland/2026-09-13.txt"><td data-label="Captured">Sep 13, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">1f13df733abe02ce5d08f91e9507ff1a139705aae52a94c94930b68fe131d2f4</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-13T075540Z.txt">Sep 13, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/maryland/2026-10-03.txt"><td data-label="Captured">Oct 3, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">592880e4519a0cf0376a07d9c9e25ad16bb833b166306a8e7683d0989f86bf36</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-03T071630Z.txt">Oct 3, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/maryland/2026-11-26.txt"><td data-label="Captured">Nov 26, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">68e2e0b0db9fc3ce6ba74ae5103a3a5af809922cc33a60049b3c897f4fb5d042</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-26T083957Z.txt">Nov 26, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="massachusetts">
+      <h3><a href="/states/massachusetts/">Massachusetts</a></h3>
+      <p class="docket-note">10 checks, Sep 22, 2026 to Nov 27, 2026 &middot; 7 retained captures &middot; 3 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/massachusetts/2026-09-22.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">22040f357777efd3571d3120e8318449ca4e8dc532b58195794b6c158a137c33</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T143705Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-09-22-regs.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it. <span class="dim">Source set: regs.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">882f32726744b30a5268acebb94f06709b664714c436023d7537640bcde347a2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T143705Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-09-22-bedhold.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it. <span class="dim">Source set: bedhold.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">346f6889c0d8cbaee0c99ed77478b45021ac044538c706f78238059fdc2ca967</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T143705Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-10-03.txt"><td data-label="Captured">Oct 3, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">724da9514612084b9ae64da71d573871b3317cad41beb53bc2d0608ddfef21a3</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-03T071630Z.txt">Oct 3, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-10-29-regs.txt"><td data-label="Captured">Oct 29, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched. <span class="dim">Source set: regs.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">ffe1459a32e8a657de4ceeb9a7a7c9d56a2714cee369af88664c27c5086c6700</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-29T120329Z.txt">Oct 29, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-11-26.txt"><td data-label="Captured">Nov 26, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">a1fa881cb7598eda5a523842487c11e9de040289fef1bfb07c7e778ab5cc9017</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-26T083957Z.txt">Nov 26, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/massachusetts/2026-11-27.txt"><td data-label="Captured">Nov 27, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">0f631f9b029d3a936d869cdc34746f6ddaa35fe114535d4db7a49dc777ea888d</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-27T141002Z.txt">Nov 27, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="michigan">
+      <h3><a href="/states/michigan/">Michigan</a></h3>
+      <p class="docket-note">5 checks, Sep 10, 2026 to Nov 28, 2026 &middot; 2 retained captures &middot; 3 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/michigan/2026-09-10.txt"><td data-label="Captured">Sep 10, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">b722829f21e4dbe1e8d4161ed15c8a4aa817288c37ca75d1a2f6cc1b793910b7</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-10T072602Z.txt">Sep 10, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/michigan/2026-09-13.txt"><td data-label="Captured">Sep 13, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">34cb2bfdc379d9b4434b26e846284e0e4f20c34f36686e0edaef62732f8bffea</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-13T094253Z.txt">Sep 13, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="minnesota">
+      <h3><a href="/states/minnesota/">Minnesota</a></h3>
+      <p class="docket-note">5 checks, Sep 15, 2026 to Nov 28, 2026 &middot; 5 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/minnesota/2026-09-15.txt"><td data-label="Captured">Sep 15, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">92b7e237cb8ffdf6f60f18803f811c2224eeee9344b7181a63bd8efb6adb4ba3</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-15T095308Z.txt">Sep 15, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/minnesota/2026-09-17.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">abe3f0f07331c9140f45976c8bda38878ec5a5025b0796560f92273164afda60</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T100040Z.txt">Sep 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/minnesota/2026-09-17-b.txt"><td data-label="Captured">Sep 17, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">9f482b0369101e7b004a85c00c9c4153424a0139d0c62fa67a6aa8c184ebfe87</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-17T100040Z.txt">Sep 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/minnesota/2026-10-04.txt"><td data-label="Captured">Oct 4, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ee827ab854571e622bd6c19f2dbf88b459a07a943a40e1d4c85e37cb6ed1506f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-04T074121Z.txt">Oct 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/minnesota/2026-11-28.txt"><td data-label="Captured">Nov 28, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">eced04373dd66b88bbd55087c2682b8de048ae7d24007e1099fb84db95408cc4</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-28T083200Z.txt">Nov 28, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="mississippi">
+      <h3><a href="/states/mississippi/">Mississippi</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Oct 4, 2026 &middot; 3 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/mississippi/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">e3934b3d883637f4d2f32575d4c05a0c43f80544b1c8a4772566ff4f9f2efc34</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T191752Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/mississippi/2026-09-21.txt"><td data-label="Captured">Sep 21, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">434a723d5d778800545048bc9035d0e88cdfb67d5e72a954bc7d9fa5e1db68d4</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-21T111055Z.txt">Sep 21, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/mississippi/2026-09-21-b.txt"><td data-label="Captured">Sep 21, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">25d89626a11375cd41e1e3eb64c3132f0b79671bda6252ec708613f741f77bd9</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-21T111055Z.txt">Sep 21, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="missouri">
+      <h3><a href="/states/missouri/">Missouri</a></h3>
+      <p class="docket-note">5 checks, Sep 4, 2026 to Nov 28, 2026 &middot; 4 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/missouri/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">1d69ac12ec090c8bf1f92b49f7bb64c03bda5f388e940fbbf6feb00321e89f20</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T185335Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/missouri/2026-09-14.txt"><td data-label="Captured">Sep 14, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">efdca79d117938a413a9b2fc1d1dc657eb8abe7adeadd192b6d0cf515e0efdb7</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-14T100053Z.txt">Sep 14, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/missouri/2026-10-06.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">c11f52794732451b10f9c2f88242d2011f2f97b7dab4f3ea47094c5bcc25800f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T074105Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/missouri/2026-11-28.txt"><td data-label="Captured">Nov 28, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">7226f94d657e22aaea6c474bf5dc713625c771b565f5d8899f61d6ea8010ea9a</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-28T083200Z.txt">Nov 28, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="montana">
+      <h3><a href="/states/montana/">Montana</a></h3>
+      <p class="docket-note">4 checks, Sep 12, 2026 to Nov 28, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/montana/2026-09-12.txt"><td data-label="Captured">Sep 12, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">353344dd3c999969db87a72a4a3e90d7ccedd25ee5a7fe80296389607407380e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-12T075730Z.txt">Sep 12, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/montana/2026-10-06.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ef87abd83dc117905466b38d27e2b51a7aa8bdbdbb193cb2547ec4e83e9a11cf</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T074105Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/montana/2026-10-31.txt"><td data-label="Captured">Oct 31, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">4496fc064fc8c6001ed09b5760e245500dc6fbd166d07b799ac63490293f0e7a</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-31T124205Z.txt">Oct 31, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/montana/2026-11-28.txt"><td data-label="Captured">Nov 28, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">d0df2d7a68687557447a542af059dc5afa455d62bad331075cf328a066e476c1</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-28T083200Z.txt">Nov 28, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="nebraska">
+      <h3><a href="/states/nebraska/">Nebraska</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 29, 2026 &middot; 3 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/nebraska/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">0964a44ebd2b2042687750309bdf50e3271103ecd30312bc7f0d5f914a83c62f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T191752Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/nebraska/2026-10-06.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">bc9ea94d26f7f339f3857c9dd855cc2fffe0c535a18bd7bab46124b715c1f6cc</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T074105Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/nebraska/2026-10-31.txt"><td data-label="Captured">Oct 31, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">5c814e0d723e6b2b9df04ee2aa2f2b5165a13428009905743aa3748cda8ae59b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-31T124205Z.txt">Oct 31, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="nevada">
+      <h3><a href="/states/nevada/">Nevada</a></h3>
+      <p class="docket-note">4 checks, Oct 6, 2026 to Nov 1, 2026 &middot; 3 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/nevada/2026-10-06.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">First capture retained. The page&#x27;s quotations did not all match it.</td><td data-label="SHA-256 of the capture file"><code class="sha">23c3b91d9d229bdb3b7c4a9e243e0afb78131502dd7e75fd6879eaa57a9c368e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T074105Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/nevada/2026-10-06-moved.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched. <span class="dim">Source set: moved.</span></td><td data-label="SHA-256 of the capture file"><code class="sha">08ea84f31ec136c615026566ce743415d90e0e33562aa261144378f858c78541</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T074105Z.txt">Oct 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/nevada/2026-10-06-b.txt"><td data-label="Captured">Oct 6, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">ef2f1a4c2e0433a645554ba9595958699d998a25b4836ad7aee34247a87c5be1</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-06T130055Z.txt">Oct 6, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="new-hampshire">
+      <h3><a href="/states/new-hampshire/">New Hampshire</a></h3>
+      <p class="docket-note">3 checks, Sep 22, 2026 to Nov 1, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/new-hampshire/2026-09-22.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">9b76379f96bb4408669d7e74ab68a2641eca2dac927bef50a17c561d06381118</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T134932Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-hampshire/2026-11-01.txt"><td data-label="Captured">Nov 1, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">d0784b71ac67315834f92dfe25b8f75bf278890b6132f021100fd9935a70df20</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-01T135352Z.txt">Nov 1, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="new-jersey">
+      <h3><a href="/states/new-jersey/">New Jersey</a></h3>
+      <p class="docket-note">5 checks, Sep 4, 2026 to Nov 29, 2026 &middot; 4 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/new-jersey/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">a5b46871a10907f112dcdf58911474bf60aa049241caa2369e176f6189886ff8</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T181742Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-jersey/2026-09-06.txt"><td data-label="Captured">Sep 6, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">9e5480565e0d092f35af375dfb117dadb78ea5b89e7fe24dc193a6368cd052a2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-06T120419Z.txt">Sep 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-jersey/2026-10-08.txt"><td data-label="Captured">Oct 8, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">2249ff4bedf5404b7ee7db3e2df6e9ee09c99c60ebd74f66817c9ca1cf1b300c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-08T074206Z.txt">Oct 8, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-jersey/2026-11-29.txt"><td data-label="Captured">Nov 29, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">93352c0de8c99f228f2b3a3f6d8b09a9f61d90ee3059132ab34b8bf792f8e699</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-29T084950Z.txt">Nov 29, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="new-mexico">
+      <h3><a href="/states/new-mexico/">New Mexico</a></h3>
+      <p class="docket-note">3 checks, Sep 24, 2026 to Nov 3, 2026 &middot; 3 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/new-mexico/2026-09-24.txt"><td data-label="Captured">Sep 24, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ab5e57b8b048cac66af28033a3d7953d60edde9254ddbe9b541b18dc368d0247</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-24T094905Z.txt">Sep 24, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-mexico/2026-10-08.txt"><td data-label="Captured">Oct 8, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">f880d7bcc87d572cae24c7dd205dd5efbfcfb2665660ade3ec39cda71894692b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-08T123536Z.txt">Oct 8, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-mexico/2026-11-03.txt"><td data-label="Captured">Nov 3, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">4c4abbf60d717be663e5174b84b079426984f20184bb13adde70f8b8e9eba2ca</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-03T081307Z.txt">Nov 3, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="new-york">
+      <h3><a href="/states/new-york/">New York</a></h3>
+      <p class="docket-note">3 checks, Sep 3, 2026 to Nov 3, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/new-york/2026-09-03.txt"><td data-label="Captured">Sep 3, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">7e86c6c797cb980a762c2067df0846d47ca1f1f958537cdf525b77134ed04d89</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-03T211955Z.txt">Sep 3, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/new-york/2026-10-08.txt"><td data-label="Captured">Oct 8, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">17beb2d0db3943b4d89cf1ec6b030edf426a53b901b42c6398ed7048430ce0e9</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-08T124223Z.txt">Oct 8, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="north-carolina">
+      <h3><a href="/states/north-carolina/">North Carolina</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 3, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/north-carolina/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">4bbc8e6721c84f626f86e1a979e7381b3f1c7deedbe2c6116198cf2c875730d6</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T181742Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/north-carolina/2026-09-13.txt"><td data-label="Captured">Sep 13, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">895f9736eff9c32577aa69c1a6519aee70954c660dcff2dba895456078108250</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-13T094253Z.txt">Sep 13, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/north-carolina/2026-10-10.txt"><td data-label="Captured">Oct 10, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">29393bee50a2b9c1e9c65e4ca4477aa756bd9a7771b75c0ff840e30bf694bcb0</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-10T071735Z.txt">Oct 10, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/north-carolina/2026-11-03.txt"><td data-label="Captured">Nov 3, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ea819a4f0a6638785061e9b3f8dcd14ccde287474172474a7621039f610421f2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-03T081307Z.txt">Nov 3, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="north-dakota">
+      <h3><a href="/states/north-dakota/">North Dakota</a></h3>
+      <p class="docket-note">3 checks, Sep 4, 2026 to Nov 3, 2026 &middot; 3 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/north-dakota/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">bf1b2432e9c4429655150512e72107eba20fc5b7ed9ca88a25aa5b6e16e0192a</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T194546Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/north-dakota/2026-10-25.txt"><td data-label="Captured">Oct 25, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">c74e0d53bfb08bc06d33d4566d3d48255edd5441510f4fb5caca2120a3204175</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-26T024842Z.txt">Oct 26, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/north-dakota/2026-11-03.txt"><td data-label="Captured">Nov 3, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">9968177607a29c9763414511d69ec30bb0907b3cf1c9d08c438067f96cdee93e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-03T081307Z.txt">Nov 3, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="ohio">
+      <h3><a href="/states/ohio/">Ohio</a></h3>
+      <p class="docket-note">3 checks, Sep 4, 2026 to Nov 3, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/ohio/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">5e4f87a50b0a1f13904391abcfae6de76b8a4852e3d5e06847d4897f5cca2d2e</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T194546Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/ohio/2026-10-10.txt"><td data-label="Captured">Oct 10, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">8397b62781657ae139aabd69c5aea4245eed229cb5e72ed5825dc7a42fd49640</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-10T071735Z.txt">Oct 10, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="oklahoma">
+      <h3><a href="/states/oklahoma/">Oklahoma</a></h3>
+      <p class="docket-note">6 checks, Sep 4, 2026 to Nov 5, 2026 &middot; 2 retained captures &middot; 4 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/oklahoma/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">bca4074ac39719fdfb502ccb6942b7e573c73bfa3b1fd60e9e3856f1adb5d844</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T185335Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/oklahoma/2026-09-18.txt"><td data-label="Captured">Sep 18, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">2c4b13710c03d2b9c0d543f86ca92ccf18ac223a8593426b460c38f0b4505260</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-18T094412Z.txt">Sep 18, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="oregon">
+      <h3><a href="/states/oregon/">Oregon</a></h3>
+      <p class="docket-note">3 checks, Sep 4, 2026 to Nov 5, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/oregon/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">907ae95fc138e5ee5b175b0390414fe5318e4b60337d528e7be3d01bf07d0d05</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T191752Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/oregon/2026-10-11.txt"><td data-label="Captured">Oct 11, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">52c205136d81bc2e9cbdbb920807f00bd386562ca433b2205d1367b5b3058397</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-11T114959Z.txt">Oct 11, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="pennsylvania">
+      <h3><a href="/states/pennsylvania/">Pennsylvania</a></h3>
+      <p class="docket-note">4 checks, Sep 5, 2026 to Nov 5, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/pennsylvania/2026-09-05.txt"><td data-label="Captured">Sep 5, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">4ec4e27c5450009e8014eb99454e474c58e20d538653de715b5bacb01864e2e7</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-05T174059Z.txt">Sep 5, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/pennsylvania/2026-09-06.txt"><td data-label="Captured">Sep 6, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">a4fea02233c7d61e40b34379adafddd4f2782cbb6edf47943d7460bcb1f374bc</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-06T120419Z.txt">Sep 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/pennsylvania/2026-10-11.txt"><td data-label="Captured">Oct 11, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ff933e7a3850d4d34d27634918b2e672f819af15480b98fda592b21578ae7a75</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-11T114959Z.txt">Oct 11, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/pennsylvania/2026-11-05.txt"><td data-label="Captured">Nov 5, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">5fdc427bf876daaedbcc6049782f60684a92c443680187f3af86c40008e001be</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-05T084454Z.txt">Nov 5, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="rhode-island">
+      <h3><a href="/states/rhode-island/">Rhode Island</a></h3>
+      <p class="docket-note">2 checks, Oct 25, 2026 to Nov 7, 2026 &middot; 2 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/rhode-island/2026-10-25.txt"><td data-label="Captured">Oct 25, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">ee8c0f366779d58b6b235e2de944c11c75db80be60a5abf6ef0f310947d7804c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-26T024842Z.txt">Oct 26, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/rhode-island/2026-11-07.txt"><td data-label="Captured">Nov 7, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">f7224152d172fb89f72e055eae2363884eebe60972ac0f2a9c63fbe4cb23161c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-07T082050Z.txt">Nov 7, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="south-carolina">
+      <h3><a href="/states/south-carolina/">South Carolina</a></h3>
+      <p class="docket-note">4 checks, Sep 6, 2026 to Nov 7, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/south-carolina/2026-09-06.txt"><td data-label="Captured">Sep 6, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">5d8cf43990a7b1cdf8b027f540791310619c04673fa74de53cd6732dc69f15fa</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-06T120419Z.txt">Sep 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-carolina/2026-09-18.txt"><td data-label="Captured">Sep 18, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">387cf55a3a072fe229057446e8cc274d2028891265e0f9e4b3267eab05aecbf9</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-18T094412Z.txt">Sep 18, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-carolina/2026-10-13.txt"><td data-label="Captured">Oct 13, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">263a7a374d5eaedce923e0a7bacea7107befa4a7f730527fd36cf343f7df5d75</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-13T072931Z.txt">Oct 13, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-carolina/2026-11-07.txt"><td data-label="Captured">Nov 7, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">d590e916515dcbb9c72a200136433d688f8f96b56c0a81d5463cc42721c5383c</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-07T082050Z.txt">Nov 7, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="south-dakota">
+      <h3><a href="/states/south-dakota/">South Dakota</a></h3>
+      <p class="docket-note">4 checks, Sep 22, 2026 to Nov 7, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/south-dakota/2026-09-22.txt"><td data-label="Captured">Sep 22, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">b7cd9673baff6c0be75185450f3ef62d1d04559f762ccaeb7702731f30904aa5</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-22T125434Z.txt">Sep 22, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-dakota/2026-09-25.txt"><td data-label="Captured">Sep 25, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">f92a1997eaf07486d2d1c262a5e4887ab92cf7fd7393d2e66b29ca4a94523264</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-25T094603Z.txt">Sep 25, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-dakota/2026-10-13.txt"><td data-label="Captured">Oct 13, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">d040a9957aae25d7d390f69b0a790234f29851a4fadfbc51b1c2f7c65c6282b8</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-13T072931Z.txt">Oct 13, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/south-dakota/2026-11-07.txt"><td data-label="Captured">Nov 7, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">17277eee2cc9a3952c748767367df4498f873591b9eb88d94da369f379bb9d3b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-07T082050Z.txt">Nov 7, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="tennessee">
+      <h3><a href="/states/tennessee/">Tennessee</a></h3>
+      <p class="docket-note">4 checks, Sep 4, 2026 to Nov 8, 2026 &middot; 4 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/tennessee/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">af4e27e7e87d02a38998eefa3dbf48ebbae4310166e22b68f7c04ddfc509c438</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T182546Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/tennessee/2026-09-15.txt"><td data-label="Captured">Sep 15, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">b3e64000f2e9f6ed0ee56f4aa3734605cb7e1f8b2cf87e420ca369297f66d8a5</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-15T095308Z.txt">Sep 15, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/tennessee/2026-10-15.txt"><td data-label="Captured">Oct 15, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">b7706c0668c28a34dad9fa1296baaffd998456d3eadecf9b57baf7dc3d856ea7</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-15T072437Z.txt">Oct 15, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/tennessee/2026-11-08.txt"><td data-label="Captured">Nov 8, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">614709bb21ad8568cbf96acf0dcfc6b1eff9bf0e884bf4d69ba18300665d1f87</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-08T082344Z.txt">Nov 8, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="texas">
+      <h3><a href="/states/texas/">Texas</a></h3>
+      <p class="docket-note">2 checks, Sep 5, 2026 to Oct 8, 2026 &middot; 2 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/texas/2026-09-05.txt"><td data-label="Captured">Sep 5, 2026</td><td data-label="What the check found">First capture retained. The page&#x27;s quotations did not all match it.</td><td data-label="SHA-256 of the capture file"><code class="sha">0b7f2a475888734b3ede50d23bb784509cebff542af770bc45b833fa0c0e0a61</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-05T174059Z.txt">Sep 5, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/texas/2026-10-08.txt"><td data-label="Captured">Oct 8, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">60580541ed5985716be2b5911c24116ba1a6b15c8ca51b3c923e1ec9db861010</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-08T161505Z.txt">Oct 8, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="utah">
+      <h3><a href="/states/utah/">Utah</a></h3>
+      <p class="docket-note">5 checks, Sep 4, 2026 to Nov 27, 2026 &middot; 3 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/utah/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">31803d6aca828c53ae054ac792f12faeb3d1636c6f31adfe1bc8805c136338b1</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T171441Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/utah/2026-09-24.txt"><td data-label="Captured">Sep 24, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">5e96f4a043de9e7f49998e321eebffd618726bc364f061bf2500895c81f1cf58</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-24T094905Z.txt">Sep 24, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/utah/2026-11-27.txt"><td data-label="Captured">Nov 27, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">4d06dbedcd7bebd1f5b629c5309ad120e41086f7958b017cd0020976d2bd3b36</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-28T083200Z.txt">Nov 28, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="vermont">
+      <h3><a href="/states/vermont/">Vermont</a></h3>
+      <p class="docket-note">2 checks, Oct 17, 2026 to Nov 10, 2026 &middot; 2 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/vermont/2026-10-17.txt"><td data-label="Captured">Oct 17, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">51454a8dc47bd6126bd28ce98385a4c29d0e06c3e5807c7b75cca63741e21344</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-17T074537Z.txt">Oct 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/vermont/2026-11-10.txt"><td data-label="Captured">Nov 10, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">adf47cd855f1b871740e95d12f21deba21fb44a82cf8f9fde3a1c4f3250a7634</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-10T083952Z.txt">Nov 10, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="virginia">
+      <h3><a href="/states/virginia/">Virginia</a></h3>
+      <p class="docket-note">7 checks, Sep 2, 2026 to Nov 10, 2026 &middot; 7 retained captures</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/virginia/2026-09-02.txt"><td data-label="Captured">Sep 2, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">53109f7e7e117da6ad5f336f3e7176916b8aeceb90300491fd434dd46ffb4048</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-02T044135Z.txt">Sep 2, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-09-03.txt"><td data-label="Captured">Sep 3, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">b8e18972a0cd8f0c3a9391f4bf82721976abb730aab0a5da8d65d01b067b6124</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-03T211955Z.txt">Sep 3, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">ff8dd92f561ce651e5b7f23e6338e9caaadf28d7c0eeee6bc52ffc80e7062b59</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T190912Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-09-15.txt"><td data-label="Captured">Sep 15, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">4172446412ced2dba179f4329ca856202c4692d4c20b8b1fa594e6e157b5d530</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-15T095308Z.txt">Sep 15, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-09-25.txt"><td data-label="Captured">Sep 25, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">bb9cbd26aba55f63ce1471681d2bdd7a9a5870691ae4141e5f8cd94a6929abd4</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-25T172332Z.txt">Sep 25, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-10-17.txt"><td data-label="Captured">Oct 17, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">642fea964e08b958de3197cfd85520873ced39ac1b96ae3f9a95ae104c04af80</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-17T074537Z.txt">Oct 17, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/virginia/2026-11-10.txt"><td data-label="Captured">Nov 10, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">6f95110c58ced012339ee020c1c6823d27f43f03a73c09294213771d442537ee</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-10T083952Z.txt">Nov 10, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="washington">
+      <h3><a href="/states/washington/">Washington</a></h3>
+      <p class="docket-note">5 checks, Sep 4, 2026 to Nov 10, 2026 &middot; 3 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/washington/2026-09-04.txt"><td data-label="Captured">Sep 4, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">d4b1f1e5ead189550798dcfc5973f78c1b84f12f58a1edf744c1f250c5837f6d</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-04T052012Z.txt">Sep 4, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/washington/2026-09-21.txt"><td data-label="Captured">Sep 21, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">116f52b65bb67c169f059cecb37e0d915c8f011178889ea7f9b872869a688110</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-21T111055Z.txt">Sep 21, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/washington/2026-09-21-b.txt"><td data-label="Captured">Sep 21, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">8df810d05ab2d4bcfada0d6f6dd49aa20fa3bc2b40f3c10e8f1a6d1659f68636</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-21T111055Z.txt">Sep 21, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="west-virginia">
+      <h3><a href="/states/west-virginia/">West Virginia</a></h3>
+      <p class="docket-note">3 checks, Sep 8, 2026 to Nov 14, 2026 &middot; 2 retained captures &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/west-virginia/2026-09-08.txt"><td data-label="Captured">Sep 8, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">211eee814fa1adfc32dae62accb8eceb66686f3fc37883c82fd57f64811f2029</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-08T061948Z.txt">Sep 8, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/west-virginia/2026-10-18.txt"><td data-label="Captured">Oct 18, 2026</td><td data-label="What the check found">The text differed from the capture before it. Every quotation on the page still matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">be10992694ddd27edf363e7dc65ab4d66bfbe910ebfec3a6289ec4be44dd0473</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-10-18T072338Z.txt">Oct 18, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="wisconsin">
+      <h3><a href="/states/wisconsin/">Wisconsin</a></h3>
+      <p class="docket-note">6 checks, Sep 6, 2026 to Nov 27, 2026 &middot; 4 retained captures &middot; 2 further checks found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/wisconsin/2026-09-06.txt"><td data-label="Captured">Sep 6, 2026</td><td data-label="What the check found">First capture retained. The page was rebuilt against it.</td><td data-label="SHA-256 of the capture file"><code class="sha">141e084be62672f297bdd7043b589baf24a410d69816c766281da056485905b2</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-06T120419Z.txt">Sep 6, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/wisconsin/2026-09-18.txt"><td data-label="Captured">Sep 18, 2026</td><td data-label="What the check found">The page was rebuilt against this capture.</td><td data-label="SHA-256 of the capture file"><code class="sha">2d65a25205a3e4fd387ee5a355edf52efb3d9ebd9167f67f7ff09580aa30731b</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-18T094412Z.txt">Sep 18, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/wisconsin/2026-11-14.txt"><td data-label="Captured">Nov 14, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">04fbcd74556ff1fe7c15604b3fac6e34a14a5e0e19bc3af969dae76fd429048f</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-14T084701Z.txt">Nov 14, 2026</a></td></tr>
+        <tr data-capture="tools/packets/history/wisconsin/2026-11-27.txt"><td data-label="Captured">Nov 27, 2026</td><td data-label="What the check found">The page&#x27;s quotations did not all match this capture. Kept, and the page not changed by the check.</td><td data-label="SHA-256 of the capture file"><code class="sha">7b449f95f81ff6491e9267ed1632664e356b49f1fba6ffda1154091ea64b1a29</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-11-27T141002Z.txt">Nov 27, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capture-unit" id="wyoming">
+      <h3><a href="/states/wyoming/">Wyoming</a></h3>
+      <p class="docket-note">2 checks, Sep 27, 2026 to Oct 18, 2026 &middot; 1 retained capture &middot; 1 further check found the text unchanged</p>
+      <table class="claim-table capture-table">
+        <thead><tr><th>Captured</th><th>What the check found</th><th>SHA-256 of the capture file</th><th>First anchored</th></tr></thead>
+        <tbody>
+        <tr data-capture="tools/packets/history/wyoming/2026-09-27.txt"><td data-label="Captured">Sep 27, 2026</td><td data-label="What the check found">First capture retained. Every quotation on the page matched.</td><td data-label="SHA-256 of the capture file"><code class="sha">091a22055536e1e52385c4f49a95ccd791a99e205eb1fc71823888b29c0e00eb</code></td><td data-label="First anchored"><a href="/anchors/manifests/2026-09-27T095215Z.txt">Sep 27, 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="rows">
+    <div>
+      <p class="mark"><img src="/assets/lockup.svg" alt="Room &amp; Recourse"></p>
+      <p style="margin-top:0.85rem;">A project of <a href="https://fieldassembly.net" target="_blank" rel="noopener">Field Assembly LLC</a>. Kept to <a href="https://fieldassembly.net/standard.html" target="_blank" rel="noopener">the published record standard</a>.</p>
+      <p style="margin-top:0.35rem;"><a href="mailto:hello@fieldassembly.net">hello@fieldassembly.net</a></p>
+      <p style="margin-top:0.35rem;"><a href="/legal/privacy/">Privacy</a> &middot; <a href="/legal/terms/">Terms</a> &middot; <a href="https://fieldassembly.net/legal/accessibility">Accessibility</a></p>
+      <p style="margin-top:0.35rem;">Built by <a href="https://byreassembly.com/" target="_blank" rel="noopener">Reassembly</a></p>
+    </div>
+    <div>
+      <p class="foot-label">The limits</p>
+      <p>Reference information, not legal or medical advice. Independent of every facility and operator, of CMS and every state agency, and of the ombudsman programs.</p>
+    </div>
+    <div class="more-fa"><p class="foot-label">More from Field Assembly</p><p><a href="https://boardandborder.com">Board &amp; Border</a><br><a href="https://rulesandrecord.com">Rules &amp; Record</a><br><a href="https://gatheredwork.com">Gathered Work</a><br><a href="https://ai-learningevidence.com">AI Learning Evidence</a><br><a href="https://glp-1evidence.com">GLP-1 Evidence</a><br><a href="https://provisionrecord.com">Provision Record</a><br><a href="https://materialsmonitor.com">Materials Monitor</a><br><a href="https://learnthings.online">Learn Things</a></p></div>
+  </div>
+</footer>
+
+</body>
+</html>

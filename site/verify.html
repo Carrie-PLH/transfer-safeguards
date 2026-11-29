@@ -82,6 +82,7 @@
     <p class="mw">The anchor log is published at <a href="/anchors/chain.jsonl">/anchors/chain.jsonl</a>, and the scheme is documented at <a href="/anchors/README.md">/anchors/README.md</a>. Beside them are the dated manifests, the timestamp tokens, and the Bitcoin proofs.</p>
     <p class="mw">In outline: hash a capture file and find that hash in a dated manifest; confirm the manifest's own hash matches the chain entry that records it; walk the chain links to confirm nothing earlier was altered; then verify the entry against either authority's timestamp token, or verify its OpenTimestamps proof against the Bitcoin blockchain. Every step uses standard tools.</p>
     <p class="mw">The published copy of the log is refreshed when the site is updated, so it can trail the newest capture by some days. Every entry in it is final; a later entry adds to the chain and changes nothing before it.</p>
+    <p class="mw">The hash of every retained capture is listed, page by page, in <a href="/captures/">the capture history</a>, each with the dated manifest that first carries it.</p>
     <p class="mw">One thing is not published here: the capture files themselves, which are what the manifests hash. They are retained, and the next section says how to get one.</p>
   </div>
 </section>

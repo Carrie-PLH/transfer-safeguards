@@ -621,6 +621,18 @@ else
 fi
 rm -f /tmp/anchors-check.$$
 
+# The capture history says nothing false. site/captures.html is written by
+# tools/build-captures.py; it may trail the newest check, but every row must
+# name a capture file that exists and print that file's own hash. Added
+# 2026-11-29.
+if (cd .. && python3 tools/build-captures.py --check) >/tmp/captures-check.$$ 2>&1
+then
+  ok "capture history: $(cat /tmp/captures-check.$$)"
+else
+  bad "capture history: $(cat /tmp/captures-check.$$)"
+fi
+rm -f /tmp/captures-check.$$
+
 echo
 if [ "$fail" -eq 0 ]; then
   say "ALL CHECKS PASSED — safe to run: npx wrangler deploy"
