@@ -33,7 +33,7 @@ Usage:
 names a capture file that is missing, or prints a hash that is not that
 file's hash: the things that would make the page say something untrue.
 """
-import hashlib, html, json, re, sys
+import hashlib, html, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,7 @@ ANCHORS = ROOT / "anchors"
 PUBLISHED_ANCHORS = ROOT / "site" / "anchors"
 SHELL = ROOT / "site" / "verify.html"      # header, footer and head are taken from it
 PAGE = ROOT / "site" / "captures.html"
+SEO_TOOL = ROOT.parent / "field-assembly-standard" / "tools" / "apply-seo-head.py"
 
 BASE = "https://roomandrecourse.com"
 NAME = "Room &amp; Recourse"
@@ -234,7 +235,32 @@ def render():
              '.capture-table td::before{content:attr(data-label) ": ";font-size:.7rem;letter-spacing:.06em;'
              'text-transform:uppercase;opacity:.7;display:block}}</style>')
     page = page.replace("</head>", style + "\n</head>", 1)
-    return page, n_rows, n_checks
+    return seo_head(page), n_rows, n_checks
+
+
+def seo_head(page):
+    """The shared search block (Open Graph, Twitter, JSON-LD), rebuilt for this page.
+
+    The shell's block describes /verify/. Until 2026-11-29 this tool copied it
+    as it stood, so every run put /verify/'s title, description and URL into
+    this page's link preview until someone ran apply-seo-head.py afterwards.
+    That tool rewrites the block whole from the title, description and
+    canonical the page states; tools/build-compare.py makes the same call.
+    """
+    if not SEO_TOOL.exists():
+        raise SystemExit(f"{SEO_TOOL} is not checked out; the search block cannot be built")
+    fd, tmp = tempfile.mkstemp(suffix=".html")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(page)
+        r = subprocess.run([sys.executable, str(SEO_TOOL), "--site", ROOT.name,
+                            "--rel", "captures.html", "--file", tmp],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit("apply-seo-head.py failed:\n" + r.stdout + r.stderr)
+        return Path(tmp).read_text(encoding="utf-8")
+    finally:
+        os.unlink(tmp)
 
 
 def check():
