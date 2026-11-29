@@ -1,0 +1,11 @@
+# Path prefixes whose files are generated as one set, for the pre-commit
+# hook's staged-path threshold (canonical hook: field-assembly-standard/
+# tools/hooks/pre-commit; owner decision 2026-11-15).
+#
+# A commit over the threshold is allowed only when EVERY staged path sits
+# under one of these, so a git add -A sweep is still refused.
+#
+# The published copy of the anchor chain (added 2026-11-29). Every file under
+# it is copied from anchors/ by tools/publish-anchors.py, and a run after a
+# week of nightly anchors is necessarily more than forty paths.
+site/anchors/
