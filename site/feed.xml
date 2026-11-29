@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Room &amp; Recourse: the change record</title>
+<subtitle>What moved across every page on this site, month by month: what the states changed in their own documents, what this project got wrong and corrected, and what was added.</subtitle>
+<link rel="alternate" type="text/html" href="https://roomandrecourse.com/changes/"/>
+<link rel="self" type="application/atom+xml" href="https://roomandrecourse.com/feed.xml"/>
+<id>https://roomandrecourse.com/changes/</id>
+<updated>2026-11-01T18:46:05Z</updated>
+<author><name>Field Assembly</name><uri>https://fieldassembly.net</uri></author>
+<entry>
+<title>October 2026</title>
+<link rel="alternate" type="text/html" href="https://roomandrecourse.com/changes/#2026-10"/>
+<id>https://roomandrecourse.com/changes/#2026-10</id>
+<published>2026-11-01T18:46:05Z</published>
+<updated>2026-11-01T18:46:05Z</updated>
+<summary>A month of re-capture rather than new pages. Four states changed documents these pages draw on: New York rewrote its ombudsman program's page, Indiana moved a fax number within its ombudsman's contact page, Idaho reissued its Medicaid rule chapter, and Kansas's statutes moved to a new address. Three pages were corrected for errors of this project's own, one of them a finding about Nevada's own text that is retracted.</summary>
+</entry>
+<entry>
+<title>September 2026</title>
+<link rel="alternate" type="text/html" href="https://roomandrecourse.com/changes/#2026-09"/>
+<id>https://roomandrecourse.com/changes/#2026-09</id>
+<published>2026-10-01T17:03:47Z</published>
+<updated>2026-10-01T17:03:47Z</updated>
+<summary>The first issue. This was the month the collection was finished in outline: it began with 33 state pages, two of them full, and ended with all 51, fifty of them full. Texas revised a document these pages quote, and three states moved documents to new addresses. Fifteen pages were corrected for errors of this project's own.</summary>
+</entry>
+</feed>

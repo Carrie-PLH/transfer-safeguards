@@ -598,6 +598,18 @@ else
     say "      note: $(printf '%s\n' "$fid_out" | grep 'open drift')"
 fi
 
+# The change record's Atom feed and the homepage's change-record section match the issues on
+# changes.html. tools/build-feed.py writes them from the page; run it after
+# an issue is added or edited. Ported from Rules & Record's check 14,
+# 2026-11-29, with the feed.
+if (cd .. && python3 tools/build-feed.py --check) >/tmp/feed-check.$$ 2>&1
+then
+  ok "feed.xml and the homepage section match the change record"
+else
+  bad "$(cat /tmp/feed-check.$$)"
+fi
+rm -f /tmp/feed-check.$$
+
 echo
 if [ "$fail" -eq 0 ]; then
   say "ALL CHECKS PASSED — safe to run: npx wrangler deploy"

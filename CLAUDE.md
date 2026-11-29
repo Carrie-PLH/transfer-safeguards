@@ -1238,3 +1238,19 @@ session's, commit them by path and run `bash deploy.sh` again. If they are
 not, leave them: do not stash, revert, delete or commit another session's
 files to get a deploy out. Tell Carrie which paths are in the way and wait.
 Never deploy around the check with a bare `npx wrangler deploy`.
+
+## The change record's feed and homepage section (added 2026-11-29)
+
+After an issue section is added to `site/changes.html` and committed, run
+`python3 tools/build-feed.py` and commit `site/feed.xml` and `site/index.html`.
+The tool writes two things from the page, as Rules & Record's does:
+
+- `site/feed.xml`, an Atom feed with one entry per issue. Each issue is dated
+  by the commit that first added its section, so build it after that commit,
+  not before.
+- The homepage's change-record section, between the `CHANGE-RECORD` markers
+  in `site/index.html`: the newest issue's heading and its opening paragraph,
+  word for word. Do not hand-edit it; edit the issue's opening paragraph and
+  run the tool.
+
+The predeploy gate fails while either is stale.
