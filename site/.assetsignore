@@ -5,3 +5,5 @@ predeploy-check.sh
 .DS_Store
 **/.DS_Store
 assets/roomandrecourse.png
+# anchors/ ships whole; upgrade debris there must not.
+*.bak

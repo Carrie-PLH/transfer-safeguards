@@ -610,6 +610,17 @@ else
 fi
 rm -f /tmp/feed-check.$$
 
+# The published anchor chain agrees with the working one. site/anchors/ is a
+# copy of anchors/ made by tools/publish-anchors.py; it may trail, but it may
+# not say anything the working chain does not. Added 2026-11-29.
+if (cd .. && python3 tools/publish-anchors.py --check) >/tmp/anchors-check.$$ 2>&1
+then
+  ok "published anchor chain: $(cat /tmp/anchors-check.$$)"
+else
+  bad "published anchor chain: $(cat /tmp/anchors-check.$$)"
+fi
+rm -f /tmp/anchors-check.$$
+
 echo
 if [ "$fail" -eq 0 ]; then
   say "ALL CHECKS PASSED — safe to run: npx wrangler deploy"

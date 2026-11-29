@@ -1254,3 +1254,28 @@ The tool writes two things from the page, as Rules & Record's does:
   run the tool.
 
 The predeploy gate fails while either is stale.
+
+## The published anchor chain and /verify/ (added 2026-11-29)
+
+`site/anchors/` is a published copy of `anchors/`, served at `/anchors/`, and
+`site/verify.html` (`/verify/`) explains it. `anchors/` is still the working
+chain: `tools/anchor.py`, the nightly review, the OpenTimestamps upgrade
+routine and the portfolio checkpoint read and write it there, unchanged.
+
+- `python3 tools/publish-anchors.py` copies `anchors/` into `site/anchors/`
+  and never writes to `anchors/`. Run it when a deploy is being made anyway,
+  and commit `site/anchors/` with it. It is not part of the nightly passes.
+- The copy may trail. The gate fails only if the published chain is not a
+  prefix of the working chain, a published entry or manifest differs from
+  its original, or a `.bak` file is in it. A copy that is merely behind
+  passes.
+- Never edit anything under `site/anchors/` by hand, and never copy in the
+  other direction.
+- The capture files the manifests hash are not published. `/verify/` says
+  (owner decision, 2026-11-29) that the retained capture nearest a requested
+  date is sent free, with its SHA-256, to anyone who writes to
+  hello@fieldassembly.net naming the page and the date. A request like that
+  goes to Carrie; do not answer one from a routine.
+- Next, not yet built (owner decision, 2026-11-29): a generated capture
+  history on every page listing each retained capture's date, result and
+  SHA-256. Capture text itself stays unpublished.
