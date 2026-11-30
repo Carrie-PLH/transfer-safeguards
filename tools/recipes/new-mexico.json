@@ -28,24 +28,25 @@
     },
     {
       "n": 3,
-      "title": "Office of Fair Hearings — FAQ",
-      "url": "https://www.hca.nm.gov/office-of-fair-hearings-faq/",
-      "source_date": "page's own JSON-LD metadata: datePublished 2024-09-09; no dateModified value present",
+      "title": "Frequently Asked Questions (FAQs), filtered to the Office of Fair Hearings (OFH)",
+      "url": "https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29",
+      "source_date": "none stated on page",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "html-text",
-      "scope": "body",
-      "notes": "DRAFT — replace before promoting."
+      "scope": "main",
+      "notes": "Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). This is the successor of the FAQ page: the agency's FAQ list with its own Division filter set to the Office of Fair Hearings, the address the Fair Hearings page's 'Frequently Asked Questions — Learn More' link opens (it redirects from /get-help/frequently-asked-questions to /about-us/frequently-asked-questions-faqs with the same query). Server-rendered; plain curl with a browser user-agent returns every question and answer. Scope main: the questions and answers, with the filter list above them. The answers read as the old page's did, without its 'Q:' and 'A:' labels."
     },
     {
       "n": 4,
-      "title": "Fair Hearing Request (form, PDF)",
-      "url": "https://www.hca.nm.gov/wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf",
-      "source_date": "none stated on the form's face; the file's own PDF metadata records a creation date of 2024-11-06",
+      "title": "OFH - Fair Hearing Request (web form)",
+      "url": "https://www.hca.nm.gov/form/ofh-fair-hearing-request",
+      "source_date": "none stated on page",
       "transport": "curl",
       "user_agent": "browser",
-      "extractor": "pdftotext-layout",
-      "notes": "DRAFT — replace before promoting."
+      "extractor": "html-text",
+      "notes": "Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). The English request form is no longer a PDF; the Fair Hearings page links this web form in its place (a Spanish PDF remains). The form carries the same Sections A through F as the PDF, including Section C's program list and Section E, Continuation of Benefits. Scope main captures the form's labels and option text; the long state and country option lists are part of the form as served and are left in. Nothing is submitted: the capture is a GET of the form page.",
+      "scope": "main"
     },
     {
       "n": 5,
@@ -68,6 +69,17 @@
       "extractor": "html-text",
       "scope": "body",
       "notes": "DRAFT — replace before promoting."
+    },
+    {
+      "n": 7,
+      "title": "Fair Hearings",
+      "url": "https://www.hca.nm.gov/get-help/fair-hearings",
+      "source_date": "none stated on page",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "html-text",
+      "scope": "main",
+      "notes": "Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). New source: the Office of Fair Hearings' page on the rebuilt site, which states the process, links the request form and the FAQ list, and prints the office's mailing address, email and phone numbers."
     }
   ]
 }

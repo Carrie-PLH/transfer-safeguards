@@ -33,15 +33,15 @@
     {
       "n": 3,
       "title": "Title 23 Part 207, Institutional Long Term Care Services — Rule 2.20, Facility Initiated Discharges",
-      "url": "https://medicaid.ms.gov/wp-content/uploads/2026/07/Title-23-Part-207-Institutional-LTC-eff-8.1.26.pdf",
-      "source_date": "effective 8.1.26; rule history New Rule eff. 09/01/19",
+      "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf",
+      "source_date": "rule history New Rule eff. 09/01/19; Secretary of State file dated 2026-08-03",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
-      "notes": "Medicaid publishes Title 23 Part 207 as one PDF; the slice runs from Rule 2.20 to the start of Chapter 3, which is where the ICF/IID rules begin and this rule ends.",
+      "notes": "Medicaid publishes Title 23 Part 207 as one PDF; the slice runs from Rule 2.20 to the start of Chapter 3, which is where the ICF/IID rules begin and this rule ends. 2026-11-29 (owner approved re-sourcing): moved from the Division of Medicaid's own PDF to the Secretary of State's Administrative Code copy. medicaid.ms.gov was rebuilt; its old /wp-content PDFs time out (HTTP 524) and its new Resources page links 'Administrative Code' to the Secretary of State. The Secretary of State's copy carries the same rule text; every quotation on the page traces to it. The slice's closing anchor lost its 'Part 207' prefix: this copy heads the chapter 'Chapter 3: Intermediate Care Facility...' in the body and keeps the prefixed form only in its table of contents.",
       "slice": {
         "from": "Rule 2.20: Facility Initiated Discharges A. A",
-        "to": "Part 207 Chapter 3: Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID) Rule"
+        "to": "Chapter 3: Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID) Rule"
       }
     },
     {
@@ -58,12 +58,12 @@
     {
       "n": 5,
       "title": "Title 23 Part 207, Institutional Long Term Care Services — Rule 2.8, Temporary Leave",
-      "url": "https://medicaid.ms.gov/wp-content/uploads/2026/07/Title-23-Part-207-Institutional-LTC-eff-8.1.26.pdf",
-      "source_date": "effective 8.1.26; rule history Revised eff. 11/01/2019",
+      "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf",
+      "source_date": "rule history Revised eff. 11/01/2019; Secretary of State file dated 2026-08-03",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
-      "notes": "Added deepening the page to full: the Division of Medicaid's bed-hold provision, in the same Part 207 PDF as source 3 but not inside its Rule 2.20 slice. The slice runs from Rule 2.8's own heading to the next rule's heading.",
+      "notes": "Added deepening the page to full: the Division of Medicaid's bed-hold provision, in the same Part 207 PDF as source 3 but not inside its Rule 2.20 slice. The slice runs from Rule 2.8's own heading to the next rule's heading. 2026-11-29 (owner approved re-sourcing): moved from the Division of Medicaid's own PDF to the Secretary of State's Administrative Code copy. medicaid.ms.gov was rebuilt; its old /wp-content PDFs time out (HTTP 524) and its new Resources page links 'Administrative Code' to the Secretary of State. The Secretary of State's copy carries the same rule text; every quotation on the page traces to it.",
       "slice": {
         "from": "Rule 2.8: Temporary Leave A. The Division of Medicaid defines temporary leave",
         "to": "Rule 2.9: Resident Assessment Instrument (RAI)"
@@ -72,12 +72,12 @@
     {
       "n": 6,
       "title": "Title 23 Part 300, Appeals — Rule 2.3 through Rule 2.9, Beneficiary Hearing Rights and Requests",
-      "url": "https://medicaid.ms.gov/wp-content/uploads/2025/07/Title-23-Part-300-Appeals-eff.-7.1.2025.pdf",
-      "source_date": "effective 7.1.2025",
+      "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf",
+      "source_date": "Secretary of State file dated 2025-07-01",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
-      "notes": "Added deepening the page to full: Part 300 is the Division of Medicaid's general appeals and fair-hearing rule, and Rule 2.3.A.4 names beneficiaries facing a nursing-facility transfer or discharge as one of the categories it covers, which is what makes this the hearing-office source the Rule 2.20 notice's own appeal-rights line points to without naming. Part 300 prints its own table of contents on pages 1-2, so the from anchor takes from_occurrence 2 to land in the body rather than the contents list (the trap CLAUDE.md names for long documents); the to anchor needs no occurrence key because the slice search only runs over the text after that body heading, where the contents-list hit has already passed. The slice runs Rule 2.3 through Rule 2.9 (appeal rights, hearing types, filing routes, the 30-day time limit, and the 90-day decision timeframe), stopping before Rule 2.10, which turns to hearing logistics outside this page's scope.",
+      "notes": "Added deepening the page to full: Part 300 is the Division of Medicaid's general appeals and fair-hearing rule, and Rule 2.3.A.4 names beneficiaries facing a nursing-facility transfer or discharge as one of the categories it covers, which is what makes this the hearing-office source the Rule 2.20 notice's own appeal-rights line points to without naming. Part 300 prints its own table of contents on pages 1-2, so the from anchor takes from_occurrence 2 to land in the body rather than the contents list (the trap CLAUDE.md names for long documents); the to anchor needs no occurrence key because the slice search only runs over the text after that body heading, where the contents-list hit has already passed. The slice runs Rule 2.3 through Rule 2.9 (appeal rights, hearing types, filing routes, the 30-day time limit, and the 90-day decision timeframe), stopping before Rule 2.10, which turns to hearing logistics outside this page's scope. 2026-11-29 (owner approved re-sourcing): moved from the Division of Medicaid's own PDF to the Secretary of State's Administrative Code copy. medicaid.ms.gov was rebuilt; its old /wp-content PDFs time out (HTTP 524) and its new Resources page links 'Administrative Code' to the Secretary of State. The Secretary of State's copy carries the same rule text; every quotation on the page traces to it.",
       "slice": {
         "from": "Rule 2.3: Appeal Rights of Applicants and Beneficiaries",
         "from_occurrence": 2,
@@ -87,12 +87,12 @@
     {
       "n": 7,
       "title": "Title 23 Part 300, Appeals — Rule 2.21, Continuation of Benefits",
-      "url": "https://medicaid.ms.gov/wp-content/uploads/2025/07/Title-23-Part-300-Appeals-eff.-7.1.2025.pdf",
-      "source_date": "effective 7.1.2025",
+      "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf",
+      "source_date": "Secretary of State file dated 2025-07-01",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
-      "notes": "Added deepening the page to full: the pendency provision, held apart from source 6 because it sits eleven rules later in the same PDF and the intervening rules (waiver and local-hearing logistics) are outside this page's scope. Same table-of-contents trap as source 6: the from anchor takes from_occurrence 2 and the to anchor needs none, for the same reason. The slice runs from Rule 2.21's own heading to the next rule's heading.",
+      "notes": "Added deepening the page to full: the pendency provision, held apart from source 6 because it sits eleven rules later in the same PDF and the intervening rules (waiver and local-hearing logistics) are outside this page's scope. Same table-of-contents trap as source 6: the from anchor takes from_occurrence 2 and the to anchor needs none, for the same reason. The slice runs from Rule 2.21's own heading to the next rule's heading. 2026-11-29 (owner approved re-sourcing): moved from the Division of Medicaid's own PDF to the Secretary of State's Administrative Code copy. medicaid.ms.gov was rebuilt; its old /wp-content PDFs time out (HTTP 524) and its new Resources page links 'Administrative Code' to the Secretary of State. The Secretary of State's copy carries the same rule text; every quotation on the page traces to it.",
       "slice": {
         "from": "Rule 2.21: Continuation of Benefits",
         "from_occurrence": 2,

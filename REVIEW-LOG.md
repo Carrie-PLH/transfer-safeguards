@@ -2449,3 +2449,29 @@ approved the Kentucky and Nevada results this date.
   failed at the slice anchors and was reverted.
 
 Gate: fails only on the review-pending line for kentucky. Not deployed.
+
+## 2026-11-29 — attended rebuilds on owner approval: mississippi, new-mexico (publishers relocated)
+
+- **mississippi: REBUILD, re-sourced.** Sources 3, 5, 6 and 7 (Title 23 Part
+  207 Rules 2.20 and 2.8; Part 300 Rules 2.3-2.9 and 2.21) moved from the
+  Division of Medicaid's own PDFs, which have timed out since 2026-10-29, to
+  the Secretary of State's Administrative Code files (ACCode/00000234c.pdf,
+  ACCode/00000252c.pdf). medicaid.ms.gov was rebuilt and its Resources page
+  now links "Administrative Code" to the Secretary of State. One slice anchor
+  adjusted (the chapter heading carries no "Part 207" prefix in the body).
+  Recipe digest 99e4226ac738; 7 of 7 sources; zero failures md + html; no
+  quotation changed. Source map and one prose date updated; checked date
+  2026-10-04 -> 2026-11-29. Retained as rebuild, promoted.
+- **new-mexico: REBUILD.** hca.nm.gov was rebuilt. Source 3 is now the FAQ
+  list filtered to the Office of Fair Hearings, source 4 the web form that
+  replaced the PDF request form, and source 7 (new) the Fair Hearings page.
+  Recipe digest f6fd8a5b3b46; 7 of 7 sources; zero failures md + html. Real
+  source movement, recorded in the page's change log: the office's
+  self-description no longer mentions nursing home care; the request route
+  is the web form or YES.NM.GOV, with email, fax and post stated for evidence
+  only; one FAQ sentence reworded. The office phone is quoted as printed,
+  with non-breaking hyphens, which PHONE_RE does not read; it verifies as a
+  quotation. Checked date 2026-11-03 -> 2026-11-29. Retained as rebuild,
+  promoted.
+
+Both change-log entries carry review pending. Not deployed.
