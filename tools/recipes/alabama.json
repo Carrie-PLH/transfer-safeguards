@@ -24,7 +24,7 @@
       "extractor": "html-text",
       "scope": "body",
       "filters": ["trim-lines", "collapse-blank-runs"],
-      "notes": "The 2026-08-30 capture recorded that this page refused plain curl and was taken through a rendered fetch instead. Re-tested 2026-09-04: it answers curl with a pinned browser user-agent normally, so the source is recipe-driven rather than agent-fetched from here on. That is a fact about the host's behaviour today, checked rather than assumed. The department's email obfuscation left two placeholders in the standing capture; decode_cfemail in the shared reader resolves them (FA-Q-20260902-01, FA-Q-20260904-04)."
+      "notes": "The 2026-08-30 capture recorded that this page refused plain curl and was taken through a rendered fetch instead. Re-tested 2026-09-04: it answers curl with a pinned browser user-agent normally, so the source is recipe-driven rather than agent-fetched from here on. That is a fact about the host's behaviour today, checked rather than assumed. Re-tested 2026-11-14 (FA-Q-20261114-06): the host also served four plain curl requests in a row at 200 with no user-agent set, which is how alabama-complaints reads this same address. The pinned agent is kept here because changing it would move this recipe's digest for no gain; it is no longer known to be required. The department's email obfuscation left two placeholders in the standing capture; decode_cfemail in the shared reader resolves them (FA-Q-20260902-01, FA-Q-20260904-04)."
     }
   ]
 }
