@@ -1,10 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: minnesota
-ASSEMBLED: 2026-10-04
+ASSEMBLED: 2026-11-28
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/minnesota.json (recipe digest 58989314ea0a). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 20e47bd89c95 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor html-text; scope #xtend; filters pipe-table-cells, trim-lines.
   Plain curl, no user-agent needed (200 with no UA, tested 2026-09-15). #xtend.statute is the Revisor template's own statute wrapper: narrower than main#legContainerMain, which also carries the breadcrumb, doc_nav prev/next links and the Resources sidebar card. #xtend holds every subdivision (1 through 29) plus the section's History block, so the captured text is a superset of the quoted subd. 29 -- that is expected, not a scope defect.
 - SOURCE 2: transport curl; extractor html-text; scope #xtend; filters pipe-table-cells, trim-lines.
@@ -18,7 +19,7 @@ CAPTURE NOTES:
 - SOURCE 6: transport curl; extractor html-text; scope #xtend; filters pipe-table-cells, trim-lines.
   Same Revisor template, scope, and transport reasoning as sources 1, 2 and 5. Plain curl, no user-agent needed, tested 2026-09-17. Captured to support the section 01 finding that Minnesota Rules chapter 4658 -- the state's nursing-home rule chapter, capture-pending since the baseline build -- does not enumerate transfer/discharge grounds anywhere in the chapter: the one part titled for the subject, 4658.0465, is a clinical-record documentation rule (what a discharge summary must contain, and that it be sent to a receiving facility), not a grounds provision. The chapter's other parts were read against the Revisor's own rule-listing page (https://www.revisor.mn.gov/rules/4658/, not itself captured as a source because nothing on the page quotes it) and none is titled or worded as a grounds provision either; that page's part titles are checked, not quoted.
 
-SOURCE 1: Minnesota Statutes § 144.651, Health Care Bill of Rights — subdivision 29, Transfers and discharges (excerpt) | https://www.revisor.mn.gov/statutes/cite/144.651 | source date: see the section's own history notes in the Revisor's page | retrieved: 2026-10-04
+SOURCE 1: Minnesota Statutes § 144.651, Health Care Bill of Rights — subdivision 29, Transfers and discharges (excerpt) | https://www.revisor.mn.gov/statutes/cite/144.651 | source date: see the section's own history notes in the Revisor's page | retrieved: 2026-11-28
 144.651 HEALTH CARE BILL OF RIGHTS.
 
 
@@ -46,6 +47,9 @@ Subd. 2.Definitions.
 
 
 (c) "Residential program" means (1) a hospital-based primary treatment program that provides residential treatment to minors with mental illness as defined by the Comprehensive Children's Mental Health Act in sections 245.487 to 245.4889, or (2) a facility licensed by the state under Minnesota Rules, parts 2960.0580 to 2960.0700, to provide services to minors on a 24-hour basis.
+
+
+[See Note.]
 
 
 
@@ -503,14 +507,14 @@ History:
 
 NOTE: The amendment to subdivision 2 by Laws 2021, chapter 30, article 17, section 4, is effective upon federal approval. The commissioner of human services shall notify the revisor of statutes when federal approval is obtained. Laws 2021, chapter 30, article 17, section 114.
 
-SOURCE 2: Minnesota Statutes § 144A.135, Transfer and discharge appeals | https://www.revisor.mn.gov/statutes/cite/144A.135 | source date: History line begins 1989 c 282 art 3 s 26 | retrieved: 2026-10-04
+SOURCE 2: Minnesota Statutes § 144A.135, Transfer and discharge appeals | https://www.revisor.mn.gov/statutes/cite/144A.135 | source date: History line begins 1989 c 282 art 3 s 26 | retrieved: 2026-11-28
 144A.135 TRANSFER AND DISCHARGE APPEALS.
 
 
 (a) The commissioner shall establish a mechanism for hearing appeals on transfers and discharges of residents by nursing homes or boarding care homes licensed by the commissioner. The commissioner may adopt permanent rules to implement this section.
 
 
-(b) Until federal regulations are adopted under sections 1819(f)(3) and 1919(f)(3) of the Social Security Act that govern appeals of the discharges or transfers of residents from nursing homes and boarding care homes certified for participation in Medicare or medical assistance, the commissioner shall provide hearings under sections 14.57 to 14.62 and the rules adopted by the Office of Administrative Hearings governing contested cases. To appeal the discharge or transfer, or notification of an intended discharge or transfer, a resident or the resident's representative must request a hearing in writing no later than 30 days after receiving written notice, which conforms to state and federal law, of the intended discharge or transfer.
+(b) Until federal regulations are adopted under sections 1819(f)(3) and 1919(f)(3) of the Social Security Act that govern appeals of the discharges or transfers of residents from nursing homes and boarding care homes certified for participation in Medicare or medical assistance, the commissioner shall provide hearings under sections 14.57 to 14.62 and the rules adopted by the Court of Administrative Hearings governing contested cases. To appeal the discharge or transfer, or notification of an intended discharge or transfer, a resident or the resident's representative must request a hearing in writing no later than 30 days after receiving written notice, which conforms to state and federal law, of the intended discharge or transfer.
 
 
 (c) Hearings under this section shall be held no later than 14 days after receipt of the request for hearing, unless impractical to do so or unless the parties agree otherwise. Hearings shall be held in the facility in which the resident resides, unless impractical to do so or unless the parties agree otherwise.
@@ -519,7 +523,7 @@ SOURCE 2: Minnesota Statutes § 144A.135, Transfer and discharge appeals | https
 (d) A resident who timely appeals a notice of discharge or transfer, and who resides in a certified nursing home or boarding care home, may not be discharged or transferred by the nursing home or boarding care home until resolution of the appeal. The commissioner can order the facility to readmit the resident if the discharge or transfer was in violation of state or federal law. If the resident is required to be hospitalized for medical necessity before resolution of the appeal, the facility shall readmit the resident unless the resident's attending physician, advanced practice registered nurse, or physician assistant documents, in writing, why the resident's specific health care needs cannot be met in the facility.
 
 
-(e) The commissioner and Office of Administrative Hearings shall conduct the hearings in compliance with the federal regulations described in paragraph (b), when adopted.
+(e) The commissioner and Court of Administrative Hearings shall conduct the hearings in compliance with the federal regulations described in paragraph (b), when adopted.
 
 
 (f) Nothing in this section limits the right of a resident or the resident's representative to request or receive assistance from the Office of Ombudsman for Long-Term Care or the Office of Health Facility Complaints with respect to an intended discharge or transfer.
@@ -535,12 +539,10 @@ SOURCE 2: Minnesota Statutes § 144A.135, Transfer and discharge appeals | https
 History:
 
 
-1989 c 282 art 3 s 26; 1991 c 286 s 7; 2005 c 136 art 3 s 2; 2007 c 147 art 7 s 75; 2020 c 115 art 4 s 56; 2022 c 58 s 62
+1989 c 282 art 3 s 26; 1991 c 286 s 7; 2005 c 136 art 3 s 2; 2007 c 147 art 7 s 75; 2020 c 115 art 4 s 56; 2022 c 58 s 62; 2025 c 39 art 2 s 68
 
-SOURCE 3: Minnesota Office of Ombudsman for Long-Term Care | https://mn.gov/ooltc/ | source date: page modified 2025-04-21 (meta dc.modified) | retrieved: 2026-10-04
+SOURCE 3: Minnesota Office of Ombudsman for Long-Term Care | https://mn.gov/ooltc/ | source date: page modified 2025-04-21 (meta dc.modified) | retrieved: 2026-11-28
 skip to content
-
-
 
 
 
@@ -564,14 +566,7 @@ Office of Ombudsman for Long-Term Care
 
 
 
-
-
-
-
 State of Minnesota
-
-
-
 
 
 
@@ -583,104 +578,7 @@ Search:
 
 
 
-
 submit
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- menuuse arrow keys to navigate the menu
- Menu help: you can navigate through the menu using your arrow keys or tab/shift-tab key. Use the spacebar to toggle and move to sub-menus.
-
-
-
-
-
-
-expand nav
-About Us
-
-
-
-
-
-expand nav
-Resident and Family Resources
-
-
-
-
-
-expand nav
-Know Your Rights
-
-
-
-
-
-expand nav
-Provider Resources
-
-
-
-
-Volunteer with Us
-
-
-
-Contact Us
-
-
-
-Frequently Asked Questions
-
-
-
-
-expand nav
-Legislative Advocacy
-
-
-
-
-
-expand nav
-Search
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -831,13 +729,6 @@ We advocate for residents, to ensure needs are met and dignity upheld. The offic
 
 
 
-
-
-
-
-
-
-
 The Office of Ombudsman for Long-Term Care
 
 
@@ -877,18 +768,9 @@ St. Paul, MN 55101
 
 
 
-
-
-
-
-
-
-
-
-
 Back to Top
 
-SOURCE 4: Minnesota Department of Health — Nursing Home Discharge Appeals | https://www.health.state.mn.us/facilities/regulation/ohfc/appeals/nhda.html | source date: Last Updated: 06/25/2026 (page footer) | retrieved: 2026-10-04
+SOURCE 4: Minnesota Department of Health — Nursing Home Discharge Appeals | https://www.health.state.mn.us/facilities/regulation/ohfc/appeals/nhda.html | source date: Last Updated: 06/25/2026 (page footer) | retrieved: 2026-11-28
 Topic Menu
 
 Office of Health Facility Complaints
@@ -913,7 +795,7 @@ Health Regulation Division
 
 651-201-4200
 
-health.fpc-web@state.mn.us
+health.hrd.appeals@state.mn.us
 
 Contact Info
 
@@ -921,7 +803,7 @@ Health Regulation Division
 
 651-201-4200
 
-health.fpc-web@state.mn.us
+health.hrd.appeals@state.mn.us
 
 Nursing Home Discharge Appeals
 
@@ -955,9 +837,9 @@ Tags
 
 regulation
 
-Last Updated: 06/25/2026
+Last Updated: 11/18/2026
 
-SOURCE 5: Minnesota Rules 9505.0415, Long-term care facilities; leave days | https://www.revisor.mn.gov/rules/9505.0415/ | source date: Published Electronically: October 21, 2014 | retrieved: 2026-10-04
+SOURCE 5: Minnesota Rules 9505.0415, Long-term care facilities; leave days | https://www.revisor.mn.gov/rules/9505.0415/ | source date: Published Electronically: October 21, 2014 | retrieved: 2026-11-28
 9505.0415 LONG-TERM CARE FACILITIES; LEAVE DAYS.
 
 
@@ -1363,7 +1245,7 @@ Published Electronically:
 
  October 21, 2014
 
-SOURCE 6: Minnesota Rules 4658.0465, Transfer, discharge, and death | https://www.revisor.mn.gov/rules/4658.0465/ | source date: Published Electronically: October 11, 2007 | retrieved: 2026-10-04
+SOURCE 6: Minnesota Rules 4658.0465, Transfer, discharge, and death | https://www.revisor.mn.gov/rules/4658.0465/ | source date: Published Electronically: October 11, 2007 | retrieved: 2026-11-28
 4658.0465 TRANSFER, DISCHARGE, AND DEATH.
 
 
