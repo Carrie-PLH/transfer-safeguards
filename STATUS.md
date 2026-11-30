@@ -28,7 +28,7 @@ the state's own published translation only.
 | [Indiana](site/states/indiana.html) | [x] | [x] | [ ] | Nov 22, 2026 |
 | [Iowa](site/states/iowa.html) | [x] | [x] | [ ] | Nov 22, 2026 |
 | [Kansas](site/states/kansas.html) | [x] | [x] | [ ] | Nov 24, 2026 |
-| [Kentucky](site/states/kentucky.html) | [x] | [x] | [ ] | Oct 1, 2026 |
+| [Kentucky](site/states/kentucky.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [Louisiana](site/states/louisiana.html) | [x] | [x] | [ ] | Nov 24, 2026 |
 | [Maine](site/states/maine.html) | [x] | [x] | [ ] | Nov 26, 2026 |
 | [Maryland](site/states/maryland.html) | [x] | [x] | [ ] | Nov 26, 2026 |
@@ -39,7 +39,7 @@ the state's own published translation only.
 | [Missouri](site/states/missouri.html) | [x] | [x] | [ ] | Nov 28, 2026 |
 | [Montana](site/states/montana.html) | [x] | [x] | [ ] | Nov 28, 2026 |
 | [Nebraska](site/states/nebraska.html) | [x] | [x] | [ ] | Nov 29, 2026 |
-| [Nevada](site/states/nevada.html) | [x] | [x] | [ ] | Nov 1, 2026 |
+| [Nevada](site/states/nevada.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [New Hampshire](site/states/new-hampshire.html) | [x] | [x] | [ ] | Nov 1, 2026 |
 | [New Jersey](site/states/new-jersey.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [New Mexico](site/states/new-mexico.html) | [x] | [x] | [ ] | Nov 3, 2026 |

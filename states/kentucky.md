@@ -10,7 +10,7 @@
 
 **Ombudsman in these sources.** The Office of the State Long Term Care Ombudsman, in the Department for Aging and Independent Living: "The Kentucky Long-Term Care Ombudsman program advocates for residents of nursing homes, personal care homes and family care homes, improving care and encouraging positive change at all levels." The Cabinet publishes an ombudsman listing by county rather than a statewide telephone number on the page reviewed, and states the program "oversees 15 district programs affiliated with Area Agencies on Aging and Independent Living" and "does not charge for services."
 
-**Sources last checked.** 2026-10-01
+**Sources last checked.** 2026-11-29
 
 Reproduced from the agencies' own pages and documents quoted below — potentially relevant official sources, not a determination that any notice, ground, or deadline applies to any situation.
 
@@ -106,11 +106,13 @@ What any of these periods means for a particular case is for the cabinet or hear
 | --- | --- | --- | --- |
 | 900 KAR 2:050, Transfer and discharge rights | [Legislative Research Commission](https://apps.legislature.ky.gov/law/kar/titles/900/002/050/) | HISTORY ends 146 Ky.R. 1695, 2280; eff. 2-27-2020 | 2026-09-16 |
 | 900 KAR 2:060, Hearings concerning transfer and discharge rights | [Legislative Research Commission](https://apps.legislature.ky.gov/law/kar/titles/900/002/060/) | see the regulation's own HISTORY line | 2026-09-16 |
-| Long-Term Care Ombudsman | [Cabinet for Health and Family Services, DAIL](https://www.chfs.ky.gov/agencies/dail/Pages/ltcomb.aspx) | none stated on page | 2026-09-16 |
+| Long-Term Care Ombudsman | [Cabinet for Health and Family Services, DAIL](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx) | none stated on page | 2026-11-29 |
 
 Captured: all three, in tools/packets/kentucky-packet.txt (recipe tools/recipes/kentucky.json, digest 7e78656624fa). Pending: KRS 216.515 itself (not separately captured; quoted only as cross-referenced by the regulations), the cabinet office's own published filing address for an appeal (Section 2(5)(e) requires the notice to carry it, but no first-party cabinet page stating it was captured), a statewide ombudsman contact, and a first-party Medicaid statement of the bed-hold period's own length — per the packet's pending list.
 
 ## 04 — Change log
+
+2026-11-29 — Correction: the ombudsman page moved, and this page's link now goes to the new address. The Department for Aging and Independent Living's "Long-Term Care Ombudsman" page returned HTTP 404 at chfs.ky.gov/agencies/dail/Pages/ltcomb.aspx on the scheduled reviews of 2026-10-27 and 2026-11-24, and again on 2026-11-29 by curl and in a browser. The department now lists the page under its Division of Quality Living, at chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx. All three recipe sources were captured from the current addresses on 2026-11-29, and every quotation and contact on this page traces to that capture with zero failures, so no quotation changed. Changed on this page: the ombudsman page's link, and "Sources last checked", which moves from 2026-10-01 to 2026-11-29. The Internet Archive capture recorded below is of the old address and stays as recorded. Recipe: tools/recipes/kentucky.json source 3 repointed; recipe digest 9c991118c4a6. Internet Archive: not submitted for the new address. Reviewer: Carrie Schluter; review pending before publication. Corrections: hello@fieldassembly.net.
 
 2026-10-16 — Internet Archive captures recorded. Captures requested this date by an automated capture pass; no human review is claimed for this entry. No quotation, date, finding or link above was changed by it. Each capture below was requested through Save Page Now and then confirmed to play back. Captures added: Legislative Research Commission → [https://web.archive.org/web/20261016050407/https://apps.legislature.ky.gov/law/kar/titles/900/002/050/](https://web.archive.org/web/20261016050407/https://apps.legislature.ky.gov/law/kar/titles/900/002/050/); Legislative Research Commission → [https://web.archive.org/web/20261016050531/https://apps.legislature.ky.gov/law/kar/titles/900/002/060/](https://web.archive.org/web/20261016050531/https://apps.legislature.ky.gov/law/kar/titles/900/002/060/).
 

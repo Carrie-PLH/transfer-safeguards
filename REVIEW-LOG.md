@@ -2418,3 +2418,34 @@ limit, not unreachability — none queued.
 Gate: not run; not deployed (scheduled pass). Work requiring a human
 session: new-hampshire needs an attended pass with a session browser for
 its three dhhs.nh.gov sources.
+
+## 2026-11-29 — attended: unreachable sources worked from this log (kentucky, nevada; new-mexico and mississippi scoped)
+
+No rr entry was open in the queue; these four were below the threshold. Owner
+approved the Kentucky and Nevada results this date.
+
+- **nevada: CONFIRMED.** The 11-29 nightly 503s on leg.state.nv.us (sources
+  1-4) were a passing outage. Recipe capture (digest dc167f8f2e6b), 9 of 9
+  sources, zero failures md + html with nevada-packet-moved.txt. Retained
+  unchanged since 2026-10-06-b, promoted. Checked date -> 2026-11-29.
+- **kentucky: REBUILD, address moved.** Source 3, the DAIL Long-Term Care
+  Ombudsman page, is a 404 at /agencies/dail/Pages/ltcomb.aspx by curl and in
+  a browser (third occurrence: 10-27, 11-24, 11-29). The department's
+  Division of Quality Living page lists it at
+  /agencies/dail/dql/Pages/ltcomb.aspx. Recipe repointed (digest
+  9c991118c4a6); 3 of 3 sources, zero failures md + html; no quotation
+  changed. Source-map link and change-log entry updated, review pending.
+  Retained as rebuild, promoted. Checked date 2026-10-01 -> 2026-11-29.
+- **new-mexico: needs a rebuild.** hca.nm.gov was rebuilt; sources 3 and 4
+  (the Office of Fair Hearings FAQ and the 2024 request-form PDF) are 404 by
+  curl and in a browser. Replacements located: /get-help/fair-hearings, the
+  FAQ list filtered to the Office of Fair Hearings, and a web form at
+  /form/ofh-fair-hearing-request. Eleven quotations and the office contacts
+  rest on the two gone sources.
+- **mississippi: needs re-sourcing.** medicaid.ms.gov was rebuilt; the old
+  Title 23 PDFs time out and the new Resources page links "Administrative
+  Code" to the Secretary of State, which publishes Part 207
+  (ACCode/00000234c.pdf) and Part 300 (ACCode/00000252c.pdf). A test repoint
+  failed at the slice anchors and was reverted.
+
+Gate: fails only on the review-pending line for kentucky. Not deployed.

@@ -1,10 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: kentucky
-ASSEMBLED: 2026-10-01
+ASSEMBLED: 2026-11-29
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/kentucky.json (recipe digest 7e78656624fa). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/kentucky.json (recipe digest 9c991118c4a6). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 20e47bd89c95 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor html-text; scope body; filters none.
   Server-rendered; plain curl with a browser user-agent returns the whole document. Scope 'body' rather than a narrower selector because the Legislative Research Commission serves each regulation twice on one page — the current text, then the pre-engrossment version under an ALTERNATE VIEW heading — and the standing packet holds both as served. Narrowing to the first block would drop half of what the packet records. The site runs each subsection number straight into the text that follows it, with the paragraph break falling after the number rather than before; that is the site's own markup and survives the extractor unchanged.
 - SOURCE 2: transport curl; extractor html-text; scope body; filters none.
@@ -12,7 +13,7 @@ CAPTURE NOTES:
 - SOURCE 3: transport curl; extractor html-text; scope body; filters none.
   Server-rendered SharePoint page reached by plain curl with a browser user-agent. The page renders its site navigation twice and the standing packet carries both passes; scope 'body' reproduces that rather than narrowing to a content wrapper. This page publishes an ombudsman listing by county and no single statewide telephone contact — an absence the page records as a finding, and one a narrower scope could be mistaken for having caused.
 
-SOURCE 1: 900 KAR 2:050, Transfer and discharge rights | https://apps.legislature.ky.gov/law/kar/titles/900/002/050/ | source date: HISTORY line ends 146 Ky.R. 1695, 2280; eff. 2-27-2020 | retrieved: 2026-10-01
+SOURCE 1: 900 KAR 2:050, Transfer and discharge rights | https://apps.legislature.ky.gov/law/kar/titles/900/002/050/ | source date: HISTORY line ends 146 Ky.R. 1695, 2280; eff. 2-27-2020 | retrieved: 2026-11-29
 •
 
 Kentucky
@@ -885,7 +886,7 @@ Disclaimer
 
 Accessibility
 
-SOURCE 2: 900 KAR 2:060, Hearings concerning transfer and discharge rights | https://apps.legislature.ky.gov/law/kar/titles/900/002/060/ | source date: see the regulation's own HISTORY line in the capture | retrieved: 2026-10-01
+SOURCE 2: 900 KAR 2:060, Hearings concerning transfer and discharge rights | https://apps.legislature.ky.gov/law/kar/titles/900/002/060/ | source date: see the regulation's own HISTORY line in the capture | retrieved: 2026-11-29
 •
 
 Kentucky
@@ -1446,7 +1447,7 @@ Disclaimer
 
 Accessibility
 
-SOURCE 3: Kentucky Cabinet for Health and Family Services, Department for Aging and Independent Living — Long-Term Care Ombudsman | https://www.chfs.ky.gov/agencies/dail/Pages/ltcomb.aspx | source date: none stated on page | retrieved: 2026-10-01
+SOURCE 3: Kentucky Cabinet for Health and Family Services, Department for Aging and Independent Living — Long-Term Care Ombudsman | https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx | source date: none stated on page | retrieved: 2026-11-29
 Skip to main navigationSkip to main content
 
 
@@ -1648,12 +1649,12 @@ Employment
 
 
 In this section
- Department for Aging and Independent Living
+ Division of Quality Living
  
 
 
 In this section
- Department for Aging and Independent Living
+ Division of Quality Living
  
 
 
@@ -1661,12 +1662,12 @@ In this section
 
 
 
-Recent
+Certification and Surveillance Branch
 
 
 
 
-Emergency Preparedness
+Specialized Community Services Branch
 
 
 
@@ -1676,12 +1677,12 @@ Aging and Disability Resource Center
 
 
 
-Alzheimer’s Disease and Related Disorders Council
-
-
-
-
 Area Agencies on Aging and Independent Living
+
+
+
+
+Brain Injury Services Section
 
 
 
@@ -1696,6 +1697,11 @@ Chronic Disease Self Management Program
 
 
 
+Commonwealth Community Living Programs Section
+
+
+
+
 Emergency Preparedness
 
 
@@ -1706,7 +1712,7 @@ Hart-Supported Living Program
 
 
 
-HCB Waiver Provider Directory
+Home and Community Based Services Waiver
 
 
 
@@ -1726,16 +1732,6 @@ Nutrition Program for the Elderly
 
 
 
-Office of Dementia Services
-
-
-
-
-Office of the Commissioner
-
-
-
-
 Participant Directed Services
 
 
@@ -1751,17 +1747,12 @@ Programs of All-Inclusive Care for the Elderly
 
 
 
-Respite Services
+Respite Care Services
 
 
 
 
 Senior Community Service Employment Program
-
-
-
-
-Standard Operating Procedures Manual
 
 
 
@@ -1800,6 +1791,11 @@ Department for Aging and Independent Living
 
 
 
+
+Division of Quality Living
+
+
+
 Long-Term Care Ombudsman
 
 
@@ -1819,7 +1815,7 @@ Long-Term Care Ombudsman
 
 
 
-​​​​​The Kentucky Long-Term Care Ombudsman program advocates for residents of nursing homes, personal care homes and family care homes, improving care and encouraging positive change at all levels.
+​​​​The Kentucky Long-Term Care Ombudsman program advocates for residents of nursing homes, personal care homes and family care homes, improving care and encouraging positive change at all levels.
 
 
 
@@ -1827,11 +1823,11 @@ Far too many long-term-care residents suffer psychological, physical and other t
 
 
 
-Use the ​ombudsman listing by county to find a LTC ombudsman in your area.
+Use the ​ombudsman listing by county to find a LTC ombudsman in your area.
 
 
 
-Long-term care ombudsman services are coordinated through the Office of the State Long Term Care Ombudsman. The program also oversees 15 district programs affiliated with Area Agencies on Aging and Independent Living. The program receives federal, state and local funding and does not charge for services.
+Long-term care ombudsman services are coordinated through the Office of the State Long Term Care Ombudsman. The program also oversees 15 district programs affiliated with Area Agencies on Aging and Independent Living. The program receives federal, state and local funding and does not charge for services.
 
 Responsibilities​
 
@@ -1941,23 +1937,7 @@ Standard Operating Procedures
 
 
 
-
-
-
-
-
-
-
-
-​LTCO Regions
-
-
-
-​Ombudsman listing by county
-
-
-
-
+​​
 
 
 
@@ -1972,6 +1952,17 @@ Standard Operating Procedures
 
 
 Additional Information
+
+
+
+
+LTCO Regions
+
+
+
+​Ombudsman listing by county
+
+
 
 
 
@@ -2023,7 +2014,40 @@ U.S. Administration on Aging
 
 U.S. Centers for Medicare and Medicaid Services
 
-U.S. Social Security Administration (SSA)
+U.S. Social Security Administration (SSA)​
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Additional Information
+
+
 
 
 
@@ -2053,7 +2077,7 @@ Contact Information
 
 
 
- 45
+  
 
 
 
@@ -2077,7 +2101,12 @@ Department for Aging and Independent Living
 
 
 
-Division of Quality Living
+Office of Dementia Services
+
+
+
+
+Office of the Commissioner
 
 
 
