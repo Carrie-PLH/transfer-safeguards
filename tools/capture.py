@@ -63,6 +63,7 @@ Exit codes: 0 clean, 1 capture failure, 2 usage or recipe error,
 
 import argparse
 import hashlib
+import html as _html
 import importlib.util
 import json
 import os
@@ -675,6 +676,19 @@ def lint(rec, slug=None):
                         f'({", ".join(sorted(known_ca_bundles())) or "none present"})')
         if s.get('ca_bundle') and s.get('transport') != 'curl':
             errs.append(f'{w}: ca_bundle applies to the curl transport only')
+        pb = s.get('postback')
+        if pb is not None:
+            if not (isinstance(pb, dict)
+                    and set(pb) == {'event_target', 'expect'}
+                    and all(isinstance(v, str) and v.strip()
+                            for v in pb.values())):
+                errs.append(f'{w}: postback must be {{"event_target": '
+                            f'"<control id>", "expect": "<row text>"}}, both '
+                            f'non-empty strings')
+            if s.get('transport') != 'curl' or s.get('attended') \
+                    or s.get('urls'):
+                errs.append(f'{w}: postback applies to a single-address, '
+                            f'unattended curl source only')
         if s.get('pages') is not None:
             pg = s['pages']
             if s.get('extractor') not in ('pdftotext-raw', 'pdftotext-layout',
@@ -780,6 +794,8 @@ def digest(rec):
             m['ca_bundle'] = s['ca_bundle']
         if s.get('pages'):
             m['pages'] = s['pages']
+        if s.get('postback'):
+            m['postback'] = {k: s['postback'][k] for k in sorted(s['postback'])}
         # Same opt-in rule as the fields above: a source with no slice hashes
         # exactly as it did before slicing existed, so no capture already taken
         # is invalidated. A recipe that changes its anchors is capturing a
@@ -850,6 +866,117 @@ def fetch_curl(url, binary, user_agent='none', ca_bundle=None,
     blob, code = r.stdout[:-3], r.stdout[-3:].decode('ascii', 'replace')
     if code != '200':
         raise RuntimeError(f'HTTP {code}')
+    return blob if binary else decode_fetched(blob, encoding)
+
+
+# --- postback: a document served only in answer to its own page's form --------
+#
+# The D.C. Municipal Regulations portal lists a section's rulemaking history at
+# an ordinary address and serves each rule's text only when the page's own
+# form is posted back with a named control: ASP.NET Web Forms. One GET cannot
+# reach the text, which is why 29 DCMR 950 sat in a hand-captured supplement no
+# pass could re-read from 2026-09-27 (FA-Q-20261105-04). Two requests in one
+# cookie jar can. No login is involved; the second request needs the first
+# one's hidden fields and nothing else.
+#
+#   "postback": {"event_target": "<control id>", "expect": "<row text>"}
+#
+# `url` is fetched first and stays the citable address. Every hidden input on
+# that page is read and sent back unchanged, with __EVENTTARGET set to
+# event_target and __EVENTARGUMENT empty, to the same address, carrying the
+# cookie jar and a Referer of `url`. The captured bytes are the answer to
+# that POST.
+#
+# `expect` is required, and it is what keeps this honest. A control id names a
+# position in a list, not a document: when the publisher files a new rule the
+# rows shift and the same id fetches something else. So the table row holding
+# the control must contain `expect` (D.C.: the rule's own filing number). If it
+# does not, the capture stops and says the listing changed. That is a finding
+# about the source to be read by a person, never a control id to re-point until
+# the capture passes again.
+#
+# Opt-in per source, curl only, and in the digest only when set, like every
+# transport field above it.
+HIDDEN_INPUT_RE = re.compile(r'<input\b[^>]*\btype="hidden"[^>]*>', re.I)
+ATTR_RE = re.compile(r'\b(name|value)="([^"]*)"')
+
+
+def postback_fields(page, event_target, expect):
+    """The form fields to post back, as an ordered list of (name, value).
+
+    Raises when the control is not on the page or its row does not carry
+    `expect`."""
+    at = page.find(_html.escape(event_target, quote=True))
+    if at < 0:
+        at = page.find(event_target)
+    if at < 0:
+        raise RuntimeError(
+            f'postback: the control {event_target!r} is not on the listing '
+            f'page. The page has been rebuilt or the history renumbered; read '
+            f'the listing before changing the recipe.')
+    start = page.rfind('<tr', 0, at)
+    end = page.find('</tr>', at)
+    row = page[start if start >= 0 else 0:end if end >= 0 else len(page)]
+    row_text = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', row)))
+    if expect not in row_text:
+        raise RuntimeError(
+            f'postback: the row holding {event_target!r} does not contain '
+            f'{expect!r}. It reads: {row_text.strip()[:160]!r}. The listing '
+            f'has changed, so this control now names a different document. '
+            f'That is a finding about the source; read the listing before '
+            f'changing the recipe.')
+    fields = []
+    for tag in HIDDEN_INPUT_RE.findall(page):
+        attrs = dict(ATTR_RE.findall(tag))
+        if attrs.get('name'):
+            fields.append((attrs['name'], _html.unescape(attrs.get('value', ''))))
+    if not any(n == '__VIEWSTATE' for n, _ in fields):
+        raise RuntimeError('postback: the listing page carries no __VIEWSTATE '
+                           'field, so there is no form state to post back')
+    fields = [(n, v) for n, v in fields
+              if n not in ('__EVENTTARGET', '__EVENTARGUMENT')]
+    return [('__EVENTTARGET', event_target), ('__EVENTARGUMENT', '')] + fields
+
+
+def fetch_postback(url, postback, binary, user_agent='none', ca_bundle=None,
+                   compressed=True, http_version=None, encoding=None):
+    import tempfile
+    ua = USER_AGENTS[user_agent]
+    common = (['-A', ua] if ua else []) \
+        + (['--http1.1'] if http_version == '1.1' else []) \
+        + (['--cacert', ca_bundle_path(ca_bundle)] if ca_bundle else [])
+    with tempfile.TemporaryDirectory() as td:
+        jar = os.path.join(td, 'cookies.txt')
+
+        def run(extra):
+            r = subprocess.run(['curl'] + curl_args(compressed) + common
+                               + extra + ['-w', '%{http_code}', '-o', '-', url],
+                               capture_output=True, timeout=180)
+            if r.returncode != 0:
+                raise RuntimeError(f'curl failed ({r.returncode}): '
+                                   f'{r.stderr.decode("utf-8", "replace").strip()}')
+            blob, code = r.stdout[:-3], r.stdout[-3:].decode('ascii', 'replace')
+            if code != '200':
+                raise RuntimeError(f'HTTP {code}')
+            return blob
+
+        page = run(['-c', jar]).decode('utf-8', 'replace')
+        fields = postback_fields(page, postback['event_target'],
+                                 postback['expect'])
+        data = []
+        for i, (name, value) in enumerate(fields):
+            # Each value goes through a file: a view state runs to kilobytes
+            # and must not be read by curl as a file reference or split by a
+            # shell. --data-urlencode name@file encodes the file's content.
+            fp = os.path.join(td, f'field{i}')
+            with open(fp, 'w', encoding='utf-8', newline='') as fh:
+                fh.write(value)
+            data += ['--data-urlencode', f'{name}@{fp}']
+        blob = run(['-b', jar, '-e', url] + data)
+    if blob.lstrip()[:15].lower().startswith((b'<!doctype html', b'<html')) \
+            and binary:
+        raise RuntimeError('postback: the answer is an HTML page, not a '
+                           'document. The form state was not accepted.')
     return blob if binary else decode_fetched(blob, encoding)
 
 
@@ -1474,6 +1601,13 @@ def _extract_by_kind(raw, src):
 
 
 def _fetch(src, url, needs_binary):
+    if src.get('postback'):
+        return fetch_postback(url, src['postback'], binary=needs_binary,
+                              user_agent=src.get('user_agent', 'none'),
+                              compressed=src.get('compressed', True),
+                              ca_bundle=src.get('ca_bundle'),
+                              http_version=src.get('http_version'),
+                              encoding=src.get('encoding'))
     return fetch_curl(url, binary=needs_binary,
                       user_agent=src.get('user_agent', 'none'),
                       compressed=src.get('compressed', True),
@@ -1615,6 +1749,11 @@ def render_packet(rec, bodies, day, supplied_ns=(), supplied_files=None):
             bits.append(f'scope {s["scope"]}')
         if s.get('pages'):
             bits.append(f'pages {s["pages"][0]}-{s["pages"][1]}')
+        if s.get('postback'):
+            bits.append(f'postback: the source address fetched first, then its '
+                        f'own form posted back with event target '
+                        f'{s["postback"]["event_target"]} (row checked for '
+                        f'"{s["postback"]["expect"]}")')
         if s.get('slice'):
             bits.append(slice_note(s['slice']))
         if s.get('ca_bundle'):
@@ -1954,6 +2093,70 @@ def self_test():
         check('legacy' in str(e), f'legacy .doc refusal reads wrongly: {e}')
     else:
         check(False, 'a legacy .doc accepted a headers- scope')
+
+    # postback (D.C., FA-Q-20261105-04): opt-in, curl-only, in the digest only
+    # when set, and refused when the row under the control is not the one the
+    # recipe expects.
+    pb_set = copy.deepcopy(ua_none)
+    pb_set['sources'][0]['postback'] = {'event_target': 'ctl00$rpt$ctl02$lnkFile',
+                                        'expect': 'R0035043'}
+    check(digest(pb_set) != digest(ua_none),
+          'setting postback did not move the digest')
+    pb_other = copy.deepcopy(pb_set)
+    pb_other['sources'][0]['postback']['expect'] = 'R0099999'
+    check(digest(pb_other) != digest(pb_set),
+          'a different expect did not move the digest')
+    check(not any('postback' in e for e in lint(pb_set, 'testland')),
+          'lint rejected a valid postback')
+    for bad in ({'event_target': 'x'}, {'event_target': 'x', 'expect': ''},
+                {'event_target': 'x', 'expect': 'y', 'row': 2}, 'ctl02'):
+        b = copy.deepcopy(pb_set)
+        b['sources'][0]['postback'] = bad
+        check(any('postback' in e for e in lint(b, 'testland')),
+              f'lint accepted a malformed postback: {bad!r}')
+    pb_agent = copy.deepcopy(pb_set)
+    pb_agent['sources'][0]['transport'] = 'web_fetch'
+    check(any('postback' in e for e in lint(pb_agent, 'testland')),
+          'lint accepted postback on a non-curl transport')
+    listing = ('<form><input type="hidden" name="__EVENTTARGET" value="" />'
+               '<input type="hidden" name="__EVENTARGUMENT" value="" />'
+               '<input type="hidden" name="__VIEWSTATE" value="abc&amp;def" />'
+               '<input type="hidden" name="__VIEWSTATEGENERATOR" value="1F" />'
+               '<input type="hidden" name="__EVENTVALIDATION" value="xyz" />'
+               '<table><tr><td>N0065815 Notice</td><td><a href="javascript:'
+               '__doPostBack(&#39;ctl00$rpt$ctl01$lnkFile&#39;,&#39;&#39;)">'
+               'View Text</a></td></tr><tr><td>R0035043 Adopted Rule</td><td>'
+               '<a href="javascript:__doPostBack(&#39;ctl00$rpt$ctl02$lnkFile'
+               '&#39;,&#39;&#39;)">View Text</a></td></tr></table></form>')
+    got = postback_fields(listing, 'ctl00$rpt$ctl02$lnkFile', 'R0035043')
+    check(got[:2] == [('__EVENTTARGET', 'ctl00$rpt$ctl02$lnkFile'),
+                      ('__EVENTARGUMENT', '')],
+          f'postback did not lead with the event target: {got[:2]!r}')
+    check(('__VIEWSTATE', 'abc&def') in got and ('__EVENTVALIDATION', 'xyz') in got
+          and len(got) == 5,
+          f'postback did not carry the page\'s hidden fields once each: {got!r}')
+    for target, expect, why in (
+            ('ctl00$rpt$ctl01$lnkFile', 'R0035043',
+             'a control whose row holds a different document'),
+            ('ctl00$rpt$ctl09$lnkFile', 'R0035043',
+             'a control that is not on the page')):
+        try:
+            postback_fields(listing, target, expect)
+        except RuntimeError:
+            pass
+        else:
+            check(False, f'postback accepted {why}')
+    try:
+        postback_fields(listing.replace('__VIEWSTATE"', '__VS"'),
+                        'ctl00$rpt$ctl02$lnkFile', 'R0035043')
+    except RuntimeError:
+        pass
+    else:
+        check(False, 'postback accepted a page with no view state')
+    pb_note = render_packet(pb_set, {1: 'x'}, '2026-11-30')
+    check('postback: the source address fetched first' in pb_note
+          and 'R0035043' in pb_note,
+          'packet notes do not record the postback')
 
     # pages: the PDF scope field. It moves the digest, because a capture of
     # pages 1-14 and a capture of the whole file are different evidence.

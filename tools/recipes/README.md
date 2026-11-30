@@ -66,7 +66,8 @@ numbered `1..n` in order and must match the standing packet's numbering and
 titles — the sources are whatever the standing packet says they are.
 
 Per source, optional: `source_date`, `scope`, `filters`, `notes`, `slice`,
-`pages`, `user_agent`, `http_version`, `compressed`, `ca_bundle`, `attended`.
+`pages`, `user_agent`, `http_version`, `compressed`, `ca_bundle`, `attended`,
+`postback`.
 Each is described below. Nothing else is read.
 
 `title`, `url` (or every entry of `urls`, joined with ` ; `) and
@@ -144,6 +145,19 @@ puts the human step at the transport and never at the extraction:
   packet is still written; do not promote it, because it is short. `transport`
   still records how the bytes are obtained (`chrome` for a browser download).
   `attended` is not in the digest: who fetched the bytes does not change them.
+- **`postback`** (added 2026-11-30, FA-Q-20261105-04) is for a document a site
+  serves only when its own page's form is posted back: ASP.NET Web Forms.
+  `"postback": {"event_target": "<control id>", "expect": "<row text>"}`, curl
+  only, single address, unattended. `url` is fetched first with a cookie jar
+  and stays the citable address. Every hidden field on that page is sent back
+  to the same address with `__EVENTTARGET` set to `event_target`, and the
+  answer to that POST is what the extractor reads. Both keys are required.
+  `expect` must appear in the table row that holds the control, and the capture
+  stops if it does not: a control id names a position in a list, so when the
+  publisher adds a row the same id fetches a different document. A failed
+  `expect` is a finding about the source for a person to read. Do not re-point
+  the control to make the capture pass. In the digest when set.
+  `district-of-columbia-bedhold.json` is the one recipe using it.
 - **`--supply-file N=PATH --supply-sha256 N=HEX`** hands `capture.py` the bytes
   from disk. They go through exactly the path a curl fetch's bytes would: the
   pinned pdftotext modes, pdfplumber or docx for binary extractors, and the
@@ -312,7 +326,7 @@ source, and is a failed fetch. `capture.py` fails on any status other than 200.
 
 `--digest <slug>` prints a 12-hex hash over `n`, `url`, `transport`,
 `extractor`, `scope`, `filters`, and the optional fields above when set, plus
-`urls`, `slice` and `pages`. Title, `source_date`, `notes` and `attended` are
+`urls`, `slice`, `pages` and `postback`. Title, `source_date`, `notes` and `attended` are
 excluded: a digest
 that moves when prose moves teaches people to ignore it. The packet's capture
 notes record it, and `retain-packet.py` refuses a `--transport` naming a digest
@@ -392,7 +406,7 @@ Checked against the code on 2026-09-22. Present in a sibling, absent here:
 the `curl-cffi` transport and its `impersonate`, `warm` and `pace` fields and
 `crawl_delay` (Board & Border); the `pdftotext-plain` extractor (both); the
 `links` field on `html-text`/`next-data` (both); and `body_url` with the
-`document` scope (Rules & Record). Present here and in neither sibling:
+`document` scope (Rules & Record). Present here and in neither sibling (`postback`, added 2026-11-30, is also here only):
 `http_version`, `urls`, `attended`, and `--supply-file`/`--supply-sha256`
 (written here first on 2026-09-22 to be ported verbatim, FA-D-20260922-01/-02). `json-doc` was
 ported from Board & Border on 2026-09-22 without its `links` pass-through;

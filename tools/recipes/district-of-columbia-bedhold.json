@@ -1,0 +1,24 @@
+{
+  "recipe_version": 1,
+  "state": "district-of-columbia-bedhold",
+  "sources": [
+    {
+      "n": 1,
+      "title": "29 DCMR § 950, Payment for Reserved Beds — adopted-rule text, D.C. Office of Documents and Administrative Issuances (DCMR portal)",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=29-950",
+      "source_date": "Effective Date: 3/9/2018, per the rule's own \"SOURCE:\" line and the section listing",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "docx",
+      "postback": {
+        "event_target": "ctl00$MainContent$rpt_RuleList$ctl02$lnkFile",
+        "expect": "R0035043"
+      },
+      "filters": [
+        "trim-lines",
+        "collapse-blank-runs"
+      ],
+      "notes": "Recipe written 2026-11-30 for tools/packets/district-of-columbia-packet-bedhold.txt, hand-captured on 2026-09-27 and not re-readable by any pass until now (FA-Q-20261105-04). The DCMR portal serves a rule's text only when the section listing's own form is posted back, so this source uses postback: the listing address is fetched with a cookie jar, its hidden form fields are sent back to the same address with the event target below, and the answer is a download named 29950.doc, a legacy Word 6.0/95 binary. The docx extractor converts that with textutil, the same converter the hand capture used. The event target is the View Text control on the listing row for filing R0035043, Adopted Rule, Effective 3/9/2018, the most recent adopted rule on 2026-11-30. It names a row position, not a document. The capture checks that the row still contains R0035043 and stops if it does not. When that happens the Office of Documents has filed something new for section 950 or reordered the history: read the listing (main recipe source 12 captures it) and treat a newer adopted rule as a change to the source, to go through a page rebuild. Do not re-point the control just to make the capture pass. The file's own metadata carries an unrelated title (\"5 DCMR 2100\"); that is the publisher's leftover and is not captured."
+    }
+  ]
+}
