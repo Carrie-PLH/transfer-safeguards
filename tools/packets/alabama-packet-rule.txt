@@ -1,173 +1,1249 @@
-CANARY: captured source packet — the text under each SOURCE header is the publisher's own, appended mechanically; do not edit, retype, or annotate inside source bodies.
-STATE: Alabama
-SLUG: alabama
-ASSEMBLED: 2026-08-30
-SUPPLEMENT TO: alabama-packet.txt — this packet holds the operative rule text that the first Alabama packet recorded as capture-blocked.
-CAPTURE NOTES: Both sources are rules of the Alabama State Board of Health, captured from the Alabama Administrative Code published by the Legislature. The code site at admincode.legislature.state.al.us renders its pages only to a scripted client, and the Department of Public Health publishes the same chapter only as a scanned PDF with no text layer, so neither serves the rule text to a plain fetch. The site is backed by a public GraphQL endpoint that does, and these captures were taken from that endpoint by curl with a browser user-agent and an `accept: application/json` header. This is the site's API, not its pages: the URL below is the full request, and the sha256Hash it carries is the site's own persisted-query identifier, an implementation detail of the application rather than a location of the document. If that hash changes when the site is redeployed, the request will stop returning the rule; the reviewer should treat that as capture drift to be re-established, not as the document having moved or been withdrawn. Each capture is the JSON response's `description` field, converted to text mechanically (paragraph and break tags to newlines, remaining tags stripped, entities unescaped), preceded by the response's own title, author, authority, history and createdAt fields as the API returns them; the publisher's own typographic errors ("a family members", "and upright position means") stand as served.
-PENDING: A first-party statement of where a resident sends a transfer or discharge appeal and by when. Rule 420-5-10-.06(1)(f)4 requires the notice to carry "A statement that the resident has the right to appeal the action to the State;" and names no office, address, form or deadline; rule 420-5-10-.05 (Source 2) requires the facility to give residents the contacts of state advocacy bodies but states no appeal route; and rule 420-5-10-.02, captured and searched, provides hearings for licensees rather than residents. Also pending: any first-party statement of the Alabama Medicaid bed-hold period — rule 420-5-10-.06(2)(a)1 requires the facility to state "The duration of the bed-hold policy under the State plan, if any" and states no period; and the Department of Senior Services' own ombudsman page.
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
-SOURCE 1: Alabama Administrative Code, Rule 420-5-10-.06, Admission, Transfer, Transport And Discharge Rights (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.06%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22b72bac93737153227218ba9055454a07afe68f2d%22%2C%22version%22%3A1%7D%7D | source's own date: history: Amended: Filed June 23, 2004; effective July 28, 2004 | retrieved: 2026-08-30
-title: Admission, Transfer, Transport And Discharge Rights
-author: Rick Harris 
-authority: Code of Ala. 1975, §§22-21-20, et seq.
-history: Repealed and Replaced: Filed July 19, 1996; effective  August 23, 1996. Amended: Filed July 20, 1998; effective  August 25, 1998. Amended: Filed June 23, 2004; effective  July 28, 2004.
-createdAt: 2023-03-28T16:17:32.052-05:00
+STATE: alabama-rule
+ASSEMBLED: 2026-11-30
 
-(1) Admissions, transfers, transport and discharge.
-(a) Transfer and discharge includes movement of a resident to a bed outside of the certified facility whether that bed is in the same physical plant or not. Transfer and discharge does not refer to movement of a resident to a bed within the same certified facility.
-(b) The facility must permit each resident to remain in the facility, and not transfer or discharge the resident from the facility unless--
-1. The transfer or discharge is necessary for the resident's welfare and the resident's needs cannot be met in the facility; 
-2. The transfer or discharge is appropriate because the resident's health has improved sufficiently so the resident no longer needs the services provided by the facility; 
-3. The safety of individuals in the facility is endangered; 
-4. The health of individuals in the facility would otherwise be endangered; 
-5. The resident has failed, after reasonable and appropriate notice, to pay for (or to have paid under Medicare or Medicaid) a stay at the facility. For a resident who becomes eligible for Medicaid after admission to a nursing facility, the nursing facility may charge a resident only allowable charges under Medicaid; or 
-6. The facility ceases to operate. 
-(c) Documentation. When the facility transfers or discharges a resident under any of the circumstances specified in this section, the resident's clinical record must be documented. The documentation must be made by-- 
-1. The resident's physician when transfer or discharge is necessary under paragraph (1)(b)1 or paragraph (1)(b)2 of this section; and 
-2. A physician when transfer or discharge is necessary under paragraph (1)(b)4 of this section. 
-(d) Notice before transfer. Before a facility transfers or discharges a resident, the facility must-- 
-1. Notify the resident and, if known, a family members or legal representative of the resident of the transfer or discharge and the reasons for the move in writing and in a language and manner they understand. 
-2. Record the reasons in the resident's clinical record; and
-3. Include in the notice the items described in paragraph (f)l of this section. 
-(e) Timing of the notice. Except when specified in paragraph (e)1 of this section, the notice of transfer or discharge required under paragraph (d) 1 of this section must be made by the facility at least 30 days before the resident is transferred or discharged. 
-1. Notice may be made as soon as practicable before transfer or discharge when-- 
-(i) The safety of individuals in the facility would be endangered, under paragraph (1) (b)3 of this section. 
-(ii) The health of individuals in the facility would be endangered, under (1)(b)4 of this section. 
-(iii) The resident's health improves sufficiently to allow a more immediate transfer or discharge, under paragraph (1)(b)2 of this section; 
-(iv) An immediate transfer or discharge is required by the resident's urgent medical needs, under paragraph (1)(b)1 of this section; or 
-(v) A resident has not resided in the facility for 30 days. 
-(f) Contents of the notice. The written notice specified in paragraph (d) of this section must include the following: 
-1. The reason for transfer or discharge; 
-2. The effective date of transfer or discharge; 
-3. The location to which the resident is transferred or discharged; 
-4. A statement that the resident has the right to appeal the action to the State; 
-5. The name, address and telephone number of the State long term care ombudsman;
-6. For nursing facility residents with developmental disabilities, or are mentally ill, the mailing address and telephone number of the Alabama Developmental Disabilities Advocacy Program (ADDAP) at the University of Alabama School of Law; and 
-(g) Orientation for transfer or discharge. A facility must provide sufficient preparation and orientation to residents to ensure safe and orderly transfer or discharge from the facility. 
-(h) Resident Transport. If a resident is unable to ride in an upright position or if such resident’s condition is such that he or she needs observation or treatment by Emergency Medical Services personnel, or if the resident requires transportation on a stretcher, gurney or cot, the facility shall arrange or request transportation services only from providers who are ambulance service operators licensed by the Alabama State Board of Health. If such resident is being transported to or from a health care facility in another state, transportation services may be arranged with a transport provider licensed as an ambulance service operator in that state. For the purposes of this rule, and upright position means no more than 20 degrees from vertical. 
-(2) Notice of bed-hold policy and readmission-- 
-(a) Notice before transfer. Before a nursing facility transfers a resident to a hospital or allows a resident to go on therapeutic leave, the nursing facility must provide written information to the resident and a family member or legal representative that specifies-- 
-1. The duration of the bed-hold policy under the State plan, if any, during which the resident is permitted to return and resume residence in the nursing facility; and 
-2. The nursing facility's policies regarding bed-hold periods, which must be consistent with paragraph (2)(c) of this section, permitting a resident to return. 
-(b) Bed-hold notice upon transfer. At the time of a transfer of a resident for hospitalization or therapeutic leave, a nursing facility must provide to the resident and a family member or legal representative written notice which specifies the duration of the bed hold policy described in paragraph (2)(a)1 and 2 of this section. 
-(c) Permitting resident to return to facility. A nursing facility must establish and follow a written policy under which a resident whose hospitalization or therapeutic leave exceeds the bed-hold period under the State plan, is readmitted to the facility immediately upon the first availability of a bed in a semi-private room if the resident-- 
-1. Requires the services provided by the facility; and 
-2. Is eligible for Medicaid nursing facility services. 
-(3) Equal access to quality care. 
-(a) A facility must establish and maintain identical policies and practices regarding transfer, discharge, and the provision of services under the State plan for all individuals regardless of source of payment; 
-(b) The facility may charge any amount for services furnished to non-Medicaid residents consistent with the notice requirement in 420-5-10.05(3)(a)(e) and (f) describing the charges; and 
-(c) The State is not required to offer additional services on behalf of a resident other than services provided in the State plan. 
-(4) Admissions policy. 
-(a) The facility must-- 
-1. Not require residents or potential residents to waive their rights to Medicare or Medicaid; and 
-2. Not require oral or written assurance that residents or potential residents are not eligible for, or will not apply for, Medicare or Medicaid benefits. 
-(b) Medicare/Medicaid facilities must not require a third party guarantee of payment to the facility as a condition of admission or expedited admission, or continued stay in the facility. However, the facility may require an individual who has legal access to a resident's income or resources available to pay for facility care to sign a contract, without incurring personal financial liability, to provide facility payment from the resident's income or resources.
-(c) In the case of a person eligible for Medicaid, a nursing facility must not charge, solicit, accept, or receive, in addition to any amount otherwise required to be paid under the State plan, any gift, money, donation, or other consideration as a precondition of admission, expedited admission or continued stay in the facility. However,--
-1. A nursing facility may charge a resident who is eligible for Medicaid for items and services the resident has requested and received, and that are not specified in the State plan as included in the term "nursing facility services" so long as the facility gives proper notice of the availability and cost of these services to residents and does not condition the resident's admission or continued stay on the request for and receipt of such additional services; and
-2. A nursing facility may solicit, accept, or receive a charitable, religious, or philanthropic contribution from an organization or from a person unrelated to a Medicaid eligible resident or potential resident, but only to the extent that the contribution is not a condition of admission, expedited admission, or continued stay in the facility for a Medicaid eligible resident.
-(d) States or political subdivisions may apply stricter admissions standards under State or local laws than are specified in this section, to prohibit discrimination against individuals entitled to Medicaid.
-END SOURCE 1
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/alabama-rule.json (recipe digest b397ae537a70). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 20e47bd89c95 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport curl; extractor json-doc; scope ['data.document.idText', 'data.document.title', 'data.document.author', 'data.document.authority', 'data.document.history', 'data.document.description']; filters trim-lines, collapse-blank-runs.
+  Recipe written 2026-11-30 for tools/packets/alabama-packet-rule.txt, which had none since 2026-08-30, so no pass could re-read it (FA-Q-20261105-04). The code site at admincode.legislature.state.al.us renders its pages only to a scripted client; the page's own script reads this GraphQL endpoint, which returns the rule as JSON. Tested 2026-11-30: it answers plain curl with no user-agent and no Accept header, so neither is set. json-doc reads six fields in order: the rule number, title, author, authority and history as plain strings, then description, the rule text, as HTML. THE IDENTIFIER WILL ROTATE. The sha256Hash in the address is the site's persisted-query identifier, not a location of the document. The 2026-08-30 capture used b72bac93737153227218ba9055454a07afe68f2d; by 2026-11-30 that returned {"errors":[{"message":"PersistedQueryNotFound"}]} and the site was sending c52429b25c0c23d9715df4c725c8d9770207fedb. When it rotates again this recipe fails at the first scope path, on all four sources at once. That is capture drift, not the rule moving. To re-establish it, open https://admincode.legislature.state.al.us/administrative-code/420-5-10-.07 in a browser and read the publicCode request the page makes; its extensions parameter carries the current identifier. Put it in all four addresses. What this recipe exists to catch: the Board repealed and replaced all of Chapter 420-5-10 effective November 14, 2026, moving transfer and discharge from Rule .06 to Rule .07 with new wording, and for sixteen days nothing noticed, because the supplement had no recipe. The repealed text is kept in tools/packets/alabama-packet-repealed.txt.
+- SOURCE 2: transport curl; extractor json-doc; scope ['data.document.idText', 'data.document.title', 'data.document.author', 'data.document.authority', 'data.document.history', 'data.document.description']; filters trim-lines, collapse-blank-runs.
+  Same endpoint, identifier and scope as source 1.
+- SOURCE 3: transport curl; extractor json-doc; scope ['data.document.idText', 'data.document.title', 'data.document.author', 'data.document.authority', 'data.document.history', 'data.document.description']; filters trim-lines, collapse-blank-runs.
+  Same endpoint, identifier and scope as source 1.
+- SOURCE 4: transport curl; extractor json-doc; scope ['data.document.idText', 'data.document.title', 'data.document.author', 'data.document.authority', 'data.document.history', 'data.document.description']; filters trim-lines, collapse-blank-runs.
+  Same endpoint, identifier and scope as source 1.
 
-SOURCE 2: Alabama Administrative Code, Rule 420-5-10-.05, Resident Rights (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.05%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22b72bac93737153227218ba9055454a07afe68f2d%22%2C%22version%22%3A1%7D%7D | source's own date: see the history line in the capture | retrieved: 2026-08-30
-title: Resident Rights
-author: Patricia E. Ivie
-authority: Code of Ala. 1975, §§22-21-20, et seq.
-history: Repealed and Replaced: Filed July 19, 1996; effective  August 23, 1996.
-createdAt: 2023-03-28T16:16:50.940-05:00
+SOURCE 1: Alabama Administrative Code, Rule 420-5-10-.07, Admission, Transfer, and Discharge (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.07%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D | source date: history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026 | retrieved: 2026-11-30
+420-5-10-.07
 
-(1) Resident rights. The resident has a right to a dignified existence, self-determination, and communication with and access to persons and services inside and outside the facility. A facility must protect and promote the rights of each resident, including each of the following rights
-(2) Exercise of rights.
-(a) The resident has the right to exercise his or her rights as a resident of the facility and as a citizen or resident of the United States
-(b) The resident has the right to be free of interference, coercion, discrimination, and reprisal from the facility in exercising his or her rights
-(c) In the case of a resident adjudged incompetent under the laws of a State by a court of competent jurisdiction, the rights of the resident are exercised by the person appointed under State law to act on the resident's behalf.
-(d) In the case of a resident who has not been judged incompetent by the State court, any legal-surrogate designated in accordance with State law may exercise the resident's right to the extent provided by State law.
-(3) Notice of rights and services
-(a) The facility must inform the resident both orally and in writing in a language that the resident understands of his or her rights and all rules and regulations governing resident conduct and responsibilities during the stay in the facility. Such notification must be made prior to or upon admission and during the resident's stay. Receipt of such information, and many amendments to it, must be acknowledged in writing.
-(b) The resident or his or her legal representative has the right:
-1. Upon an oral or written request, to access all records pertaining to himself or herself including current clinical records within 24 hours(excluding weekends and holidays); and
-2. After receipt of his or her records for inspection, to purchase at a cost not to exceed the community standard photocopies of the records or any portions of them upon request and two working days advance notice of the facility.
-(c) The resident has the right to be fully informed in language that he or she can understand of his or her total health status, including but not limited to, his or her medical condition.
-(d) The resident has the right to refuse treatment, to refuse to participate in experimental research, and to formulate an advance directive as specified in paragraph (h) of this section; and
-(e) The facility must:
-1. Inform each resident who is entitled to Medicaid benefits, in writing, at the time of admission to the nursing facility or, when the resident becomes eligible for Medicaid of:
-(i) The items and services that are included in nursing facility services under the State plan for which the resident may not be charged.
-(ii) Those other items and services that the facility offers and for which the resident may be charged, and the amount of charges for those services; and
-2. Inform each resident when changes are made to the items and services specified in paragraphs (e)1(i) & (ii) above.
-(f) The facility must inform each resident before, or at the time of admission, and periodically during the resident's stay, of services available in the facility and of charges for those services, including any charges for services not covered under Medicare or by the facility's per diem rate.
-(g) The facility must furnish a written description of legal rights which includes:
-1. A description of the manner of protecting personal funds.
-2. A description of the requirements and procedures for establishing eligibility for Medicaid, including the right to request an assessment by the State Medicaid Agency to determine the extent of a couple's non-exempt resources at the time of institutionalization and attributes to the community spouse an equitable share of resources which cannot be considered available for payment toward the cost of the institutionalized spouse's medical care in his or her process of spending down to Medicaid eligibility levels;
-3. A posting of names, addresses, and telephone numbers of all pertinent State client advocacy groups such as the State survey and certification agency, the State licensure office, the State ombudsman program, the protection and advocacy network, and the Medicaid fraud control unit; and
-4. A statement that the resident may file a complaint with the State survey and certification agency concerning resident abuse, neglect, and misappropriation of resident property in the facility.
-(h) The facility must maintain written policies and procedures regarding advance directives. These requirements include provisions to inform and provide written information to all adult residents concerning the right to accept or refuse medical or surgical treatment and, at the individual's option, formulate an advance directive. This includes a written description of the facility's policies to implement advance directives.
-(i) The facility must inform each resident of the name, specialty, and a way of contacting the physician responsible for his or her care.
-(j) The facility must prominently display in the facility written information, and provide to residents and applicants for admission oral and written information about how to apply for and use Medicare and Medicaid benefits, and how to receive refunds for previous payments covered by such benefits.
-(k) Notification of changes. A facility must immediately inform the resident; consult with the resident's physician; and if known, notify the resident's legal representative or an interested family member when there is:
-1. An accident involving the resident which results in injury and has the potential for requiring physician intervention;
-2. A significant change in the resident's physical, mental, or psychosocial status (i.e., a deterioration in health, mental, or psychosocial status in either life-threatening conditions or clinical complications);
-3. A need to alter treatment significantly (i.e., a need to discontinue an existing form of treatment due to adverse consequences, or to commence a new form of treatment); or
-4. A decision to transfer or discharge the resident from the facility as specified in Section 420-5-10-.06.
-(l) The facility must also promptly notify the resident and, if known, the resident's legal representative or interested family member where there is:
-1. A change in room or roommate assignment; or
-2. A change in resident rights under Federal or State law or regulations.
-(m) The facility must record and periodically update the address and phone number of the resident's legal representative or interested family member.
-(n) Protection of Resident Funds. The resident has the right to manage his or her financial affairs, and the facility may not require residents to deposit their personal funds with the facility.
-(o) Management of personal funds. Upon written authorization of a resident, the facility must hold, safeguard, manage, and account for the personal funds of the resident deposited with the facility.
-(p) Deposit of funds.
-1. Funds in excess of $50. The facility must deposit any resident's personal funds in excess of $50 in an interest bearing account (or accounts) that is separate from any of the facility's operating accounts, and that credits all interest earned on residents funds to that account. (In pooled accounts, there must be a separate accounting for each resident's share).
-2. Funds less than $50. The facility must maintain a residents personal funds that do not exceed $50 in a non-interest bearing account, interest-bearing account, or petty cash fund.
-(q) Accounting and records. The facility must establish and maintain a system that assures a full and complete and separate accounting, according to generally accepted accounting principles, of each resident's personal funds entrusted to the facility on the resident's behalf.
-1. The system must preclude any co-mingling of resident funds with facility funds or with the funds of any person other than another resident.
-2. The individual financial records must be available through quarterly statements and on request to the resident or his or her legal representative.
-(r) Notice of certain balances. The facility must notify each resident that receives Medicaid benefits:
-1. When the amount in the resident's account reaches $200 less than the SSI resource limit for one person; and
-2. That, if the amount in the account, in addition to the value of the resident's other nonexempt resources, reaches the SSI resource limit for one person, the resident may lose eligibility for Medicaid or SSI.
-(s) Conveyance upon death. Upon the death of a resident with a personal fund deposited with the facility, the facility must convey within 30 days the resident's funds, and a final accounting of those funds, to the individual or probate jurisdiction administering the resident's estate.
-(t) Assurance of financial security. The facility must purchase a surety bond, or otherwise provide assurance satisfactory to the Secretary, to assure the security of all personal funds of residents deposited with the facility.
-(u) Limitation on charges to personal funds. The facility may not impose a charge against the personal funds of a resident for any item or service for which payment is made under Medicaid and Medicare.
-(v) Free choice. The resident has the right to:
-1. Choose a personal attending physician;
-2. Be fully informed in advance about care and treatment and of any changes in that care or treatment that may affect the resident's well-being; and
-3. Unless adjudged incompetent or otherwise found to be incapacitated under the laws of the State, participate in planning care and treatment or changes in care and treatment.
-(w) Privacy and confidentiality. The resident has the right to personal privacy and confidentiality of his or her personal and clinical records.
-1. Personal privacy includes accommodations, medical treatment, written and telephone communications, personal care, visits, and meetings of family and resident groups, but this does not require the facility to provide a private room for each resident;
-2. Except as provided in paragraph (i)(ii) below, the resident may approve or refuse the release of personal and clinical records to any individual outside the facility;
-3. The resident's right to refuse release of personal and clinical records does not apply when:
-(i) The resident is transferred to another health care institution; or
-(ii) Record release is required by law.
-(x) Grievances. A resident has the right to:
-1. Voice grievances without discrimination or reprisal. Such grievances include those with respect to treatment which has been furnished as well as that which has not been furnished; and
-2. Prompt efforts by the facility to resolve grievances the resident may have, including those with respect to the behavior of other residents.
-(y) Examination of survey results. A resident has the right to:
-1. Examine the results of the most recent survey of the facility conducted by Federal or State surveyors and any plan of correction in effect with respect to the facility.
-2. In a place readily accessible to residents, the facility must make the results available for examination and must post either the results themselves or a notice of their availability; and
-3. Receive information from agencies acting as client advocates, and be afforded the opportunity to contact these agencies.
-(z) Work. The resident has the right to:
-1. Refuse to perform services for the facility;
-2. Perform services for the facility, if he or she chooses, when:
-(i) The facility has documented the need or desire for work in the plan of care;
-(ii) The plan specifies the nature of the services performed and whether the services are voluntary or paid;
-(iii) Compensation for paid services is at or above prevailing rates; and
-(iv) The resident agrees to the work arrangement described in the plan of care.
-(aa) Mail. The resident has the right to privacy in written communications, including the right to:
-1. Send and promptly receive mail that is unopened; and
-2. Have access to stationery, postage, and writing implements at the resident's own expense.
-(bb) Access and visitation reports. The resident has the right and the facility must provide immediate access to any resident by the following:
-1. Any representative of the Secretary;
-2. Any representative of the State;
-3. The resident's individual physician;
-4. The State long term care ombudsman (established under Section 712 of the Older Americans Act of 1965 as amended);
-5, The Alabama Developmental Disabilities Advocacy Program (ADDAP) at the University of Alabama School of Law.
-6. Subject to the resident's right to deny or withdraw consent at any time, immediate family or other relatives of the resident; and
-7. Subject to reasonable restrictions and the resident's right to deny or withdraw consent at any time, others who are visiting with the consent of the resident.
-(cc) The facility must provide reasonable access to any resident by any entity or individual that provides health, social, legal, or other services to the resident, subject to the resident's right to deny or withdraw consent at any time.
-(dd) The facility must allow representatives of the State Ombudsman, described in paragraph (bb)4 above of this section, to examine a resident's clinical records with the
-permission of the resident or the resident's legal representative, and consistent with State law.
-(ee) Telephone. The resident has the right to have reasonable access to the use of a telephone where calls can be made without being overheard.
-(ff) Personal property. The resident has the right to retain and use personal possessions, including some furnishings, and appropriate clothing, as space permits, unless to do so would infringe upon the rights or health and safety of other residents.
-(gg) Married couples. The resident has the right to share a room with his or her spouse when married residents live in the same facility and both spouses consent to the arrangement.
-(hh) Self-Administration of Drugs. An individual resident may self-administer drugs if the interdisciplinary team, has determined that this practice is safe.
-(ii) Refusal of Certain Transfers. An individual has the right to refuse a transfer to another room within the facility, if the purpose of the transfer is to relocate.
-END SOURCE 2
+Admission, Transfer, and Discharge
 
-END OF PACKET — 2 sources
+Rick Harris, Nancy L. Eady
+
+Code of Ala. 1975, §§22-21-20, et seq.
+
+Repealed and Replaced: Filed July 19, 1996; effective August 23, 1996. Repealed and New Rule: Published September 30, 2026; effective November 14, 2026.
+
+(1) The facility must establish and implement an admissions policy.
+
+(2) The facility must:
+
+(a) Not request or require residents or potential residents to waive their rights as set forth in this subpart and in applicable state, federal or local licensing or certification laws, including but not limited to their rights to Medicare or Medicaid.
+
+(b) Not request or require oral or written assurance that residents or potential residents are not eligible for, or will not apply for, Medicare or Medicaid benefits.
+
+(c) Not request or require residents or potential residents to waive potential facility liability for losses of personal property.
+
+(d) Ensure the facility must have physician orders for the resident’s immediate care at time of admission to the facility.
+
+(3) The facility must not request or require a third-party guarantee of payment to the facility as a condition of admission or expedited admission or continued stay in the facility. However, the facility may request and require a resident representative who has legal access to a resident’s income or resources available to pay for facility care to sign a contract, without incurring personal financial liability, to provide facility payment from the resident’s income or resources.
+
+(4) In the case of a person eligible for Medicaid, a nursing facility must not charge, solicit, accept, or receive, in addition to any amount otherwise required to be paid under the state plan, any gift, money, donation, or other consideration as a precondition of admission, expedited admission, or continued stay in the facility.
+
+(a) A nursing facility may charge a resident who is eligible for Medicaid for items and services the resident has requested and received, and that are not specified in the state plan as included in the term “nursing facility services” so long as the facility gives proper notice of the availability and cost of these services to residents and does not condition the resident’s admission or continued stay on the request for and receipt of such additional services.
+
+(b) A nursing facility may solicit, accept, or receive a charitable, religious, or philanthropic contribution from an organization or from a person unrelated to a Medicaid eligible resident or potential resident, but only to the extent that the contribution is not a condition of admission, expedited admission, or continued stay in the facility for a Medicaid eligible resident.
+
+(5) States or political subdivisions may apply stricter admissions standards under state or local laws than are specified in this section, to prohibit discrimination against individuals entitled to Medicaid.
+
+(6) A nursing facility must disclose and provide to a resident or potential resident prior to time of admission, notice of special characteristics or service limitations of the facility.
+
+(7) A nursing facility that is a composite distinct part must disclose in its admission agreement its physical configuration, including the various locations that comprise the composite distinct part, and must specify the policies that apply to room changes between its different locations.
+
+(8) Equal Access to Quality Care.
+
+(a) A facility must establish, maintain and implement identical provision of services for all individuals regardless of source of payment.
+
+(b) The facility may charge any amount for services furnished to non-Medicaid residents unless otherwise limited by state law and consistent with the notice requirement describing the charges.
+
+(c) The state is not required to offer additional services on behalf of a resident other than services provided in the state plan.
+
+(d) Room changes in a composite distinct part. Room changes in a facility that is a composite distinct part are subject to the requirements of 420-5-10-.04 and must be limited to moves within the building in which the resident resides, unless the resident voluntarily agrees to move to another of the composite distinct part’s locations.
+
+(9) Transfer and Discharge Requirements.
+
+(a) The facility must permit each resident to remain in the facility, and not transfer or discharge the resident from the facility unless:
+
+1) The transfer or discharge is necessary for the resident's welfare and the resident's needs cannot be met in the facility.
+
+2) The transfer or discharge is appropriate because the resident's health has improved sufficiently so the resident no longer needs the services provided by the facility.
+
+3) The safety of individuals in the facility is endangered due to the clinical or behavioral status of the resident.
+
+4) The health of individuals in the facility would otherwise be endangered.
+
+5) The resident has failed, after reasonable and appropriate notice, to pay for (or to have paid under Medicare or Medicaid) a stay at the facility. Nonpayment applies if the resident does not submit necessary paperwork for the third-party payment or after the third party, including Medicare and Medicaid, denies the claim and the resident refuses to pay for his or her stay. For a resident who becomes eligible for Medicaid after admission to a nursing facility, the nursing facility may charge a resident only allowable charges under Medicaid; or
+
+6) The facility ceases to operate.
+
+(b) The facility may not transfer or discharge the resident while the appeal is pending, when a resident exercises his or her right to appeal a transfer or discharge notice from the facility, unless the failure to discharge or transfer would endanger the health or safety of the resident or other individuals in the facility. The facility must document the danger that failure to transfer or discharge would pose.
+
+(c) Documentation. When the facility transfers or discharges a resident under any of the circumstances specified in this section, the facility must ensure that the transfer and discharge is documented in the resident’s medical record and appropriate information is communicated to the receiving healthcare institution or provider.
+
+1) Documentation in the resident’s medical record must include:
+
+a. The basis for the transfer.
+
+b. The specific resident need(s) that cannot be met, facility attempts to meet the resident needs, and the service available at the receiving facility to meet the need(s).
+
+2) The documentation must be made by:
+
+a. The resident's physician when transfer or discharge is necessary.
+
+b. A physician when transfer or discharge is necessary.
+
+(d) Information provided to the receiving provider must include a minimum of the following:
+
+1) Contact information of the practitioner responsible for the care of the resident.
+
+2) Resident representative information including contact information.
+
+3) Advance Directive information.
+
+4) All special instructions or precautions for ongoing care, as appropriate.
+
+5) Comprehensive care plan goals.
+
+6) All other necessary information, including a copy of the resident’s discharge summary, and any other documentation, as applicable, to ensure a safe and effective transition of care.
+
+(10) Notice Before Transfer.
+
+(a) Before a facility transfers or discharges a resident, the facility must:
+
+1) Notify the resident and the resident’s representative(s) of the transfer or discharge and the reasons for the move in writing and in a language and manner they understand. The facility must send a copy of the notice to a representative of the Office of the State Long-Term Care Ombudsman.
+
+     2) Record the reasons for the transfer or discharge in       the resident's medical record.
+
+3) Include in the notice the items described in this section.
+
+(b) Timing of the notice.
+
+1) Except when specified in this section, the notice of transfer or discharge required under this section must be made by the facility at least 30 days before the resident is transferred or discharged.
+
+2) Notice may be made as soon as practicable before transfer or discharge when:
+
+a. The safety of individuals in the facility would be endangered.
+
+b. The health of individuals in the facility would be endangered.
+
+c. The resident's health improves sufficiently to allow a more immediate transfer or discharge.
+
+d. An immediate transfer or discharge is required by the resident's urgent medical needs, or
+
+e. A resident has not resided in the facility for 30 days.
+
+(c) Contents of the notice.
+
+1) The written notice must include the following:
+
+a. The reason for transfer or discharge.
+
+b. The effective date of transfer or discharge.
+
+c. The location to which the resident is  transferred or discharged.
+
+d. A statement of the resident’s appeal rights, including the name, address (mailing and email), and telephone number of the entity which receives such requests; and information on how to obtain an appeal form and assistance in completing the form and submitting the appeal hearing request.
+
+e. The name, address (mail and email), and telephone number of the State Long Term Care Ombudsman.
+
+f. For nursing facility residents with intellectual and developmental disabilities, or related disabilities, the mailing address and telephone number of the Alabama Developmental Disabilities Advocacy Program (ADDAP) at the University of Alabama School of Law.
+
+g. For nursing facility residents with a mental disorder or related disabilities, the mailing and email address and telephone number of the agency responsible for the protection and advocacy of individuals with a mental disorder established under the Protection and Advocacy for Mentally Ill Individuals Act.
+
+(d) Changes to the Notice. If the information in the notice changes prior to affecting the transfer or discharge, the facility must update the recipients of the notice as soon as practicable once the updated information becomes available.
+
+(e) Notice in Advance of Facility Closure. In the case of facility closure, the individual who is the administrator of the facility must provide written notification prior to the impending closure to the state Survey Agency, the Office of the State Long-Term Care Ombudsman, residents of the facility, and the resident representatives, as well as the plan for the transfer and adequate relocation of the residents.
+
+(11) Orientation for Transfer or Discharge. A facility must provide sufficient preparation and orientation to residents to ensure safe and orderly transfer or discharge from the facility. This orientation must be provided in a form or manner that the resident can understand.
+
+(12) Notice of Bed-hold Policy and Return.
+
+(a) Notice Before Transfer. Before a nursing facility transfers a resident to a hospital or allows a resident to go on therapeutic leave, the nursing facility must provide written information to the resident and a family member or legal representative that specifies:
+
+1) The duration of the bed-hold policy under the state plan, if any, during which the resident is permitted to return and resume residence in the nursing facility.
+
+2) The reserve bed payment policy in the state plan, if any.
+
+3) The nursing facility's policies regarding bed-hold periods, which must be consistent with paragraph (2)(c) of this section, permitting a resident to return.
+
+4) The information specified in this section.
+
+(b) Bed-hold Notice Upon Transfer. At the time of a transfer of resident for hospitalization or therapeutic leave, a nursing facility must provide to the resident and the resident representative written notice which specifies the duration of the bed hold policy.
+
+(13) Permitting Residents to Return to Facility.
+
+(a) A facility must establish and follow a written policy permitting residents to return to the facility after they are hospitalized or placed on therapeutic leave. The policy must provide for the following:
+
+1) A resident whose hospitalization or therapeutic leave exceeds the bed-hold period under the state plan, returns to the facility to their previous room if available or immediately upon the first availability of a bed in a semi-private room, if the resident:
+
+a) Requires the services provided by the facility.
+
+b) Is eligible for Medicare skilled nursing facility services or Medicaid nursing facility services.
+
+2) If the facility determines that a resident who was transferred with an expectation of returning to the facility, cannot return to the facility, the facility must comply with the requirements as they apply to discharges.
+
+(b) Readmission to a Composite Distinct Part. When the facility to which a resident returns is a composite distinct part, the resident must be permitted to return to an available bed in the location of the composite distinct part in which he or she resided previously. If a bed is not available in that location at the time of return, the resident must be given the option to return to that location upon the first availability of a bed there.
+
+SOURCE 2: Alabama Administrative Code, Rule 420-5-10-.05, Resident Rights (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.05%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D | source date: history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026 | retrieved: 2026-11-30
+420-5-10-.05
+
+Resident Rights
+
+Patricia E. Ivie, Amber Clark-Brown, M.D., Nancy L. Eady
+
+Code of Ala. 1975, §§22-21-20, et seq.
+
+Repealed and Replaced: Filed July 19, 1996; effective August 23, 1996. Repealed and New Rule: Published September 30, 2026; effective November 14, 2026.
+
+(1) Resident Rights. The resident has a right to a dignified existence, self-determination, and communication with and access to persons and services inside and outside the facility, which include those specified in this section.
+
+(2) The facility must treat each resident with dignity and respect and care for each resident in a manner and in an environment that promotes maintenance or enhancement of his or her quality of life, recognizing each resident’s individuality. The facility must protect and promote the rights of the residents.
+
+(3) A facility must provide equal access to quality care regardless of diagnosis, severity of condition, or payment source. A facility must establish and maintain identical policies and practices regarding transfer, discharge, and the provision of services under the state plan for all residents regardless of payment source.
+
+(4) Exercise of Rights. The resident has the right to exercise his or her rights as a resident of the facility and as a citizen or resident of the United States.
+
+(5) The facility must ensure that the resident can exercise his or her rights without interference, coercion, discrimination, or reprisal from the facility.
+
+(6) The resident has the right to be free of interference, coercion, discrimination, and reprisal from the facility in exercising his or her rights and to be supported by the facility in the exercise of his or her rights.
+
+(7) In the case of a resident who has not been adjudged incompetent by the state court, the resident has the right to designate a representative, in accordance with state law and any legal surrogate so designated may exercise the resident’s rights to the extent provided by state law. The same-sex spouse of a resident must be afforded treatment equal to that afforded to an opposite-sex spouse if the marriage was valid in the jurisdiction in which it was celebrated.
+
+(a) The resident representative has the right to exercise the resident’s rights to the extent those rights are delegated to the representative.
+
+(b) The resident retains the right to exercise those rights not delegated to a resident representative, including the right to revoke a delegation of rights, except as limited by state law.
+
+(8) The facility must treat the decisions of a resident representative as the decisions of the resident to the extent required by the court or delegated by the resident, in accordance with applicable law.
+
+(9) The facility shall not extend the resident representative the right to make decisions on behalf of the resident beyond the extent required by the court or delegated by the resident, in accordance with applicable law.
+
+(10) If the facility has reason to believe that a resident representative is making decisions or taking actions that are not in the best interests of a resident, the facility shall report such concerns when and, in the manner, required under state law.
+
+(11) In the case of a resident adjudged incompetent under the laws of a state by a court of competent jurisdiction, the rights of the resident devolve to and are exercised by the resident representative appointed under state law to act on the resident’s behalf. The court-appointed resident representative exercises the resident’s rights to the extent judged necessary by a court of competent jurisdiction, in accordance with state law.
+
+(a) In the case of a resident representative whose decision-making authority is limited by state law or court appointment, the resident retains the right to make those decisions outside the representative’s authority.
+
+(b) The resident’s wishes and preferences must be considered in the exercise of rights by the representative.
+
+(c) To the extent practicable, the resident must be provided with opportunities to participate in the care planning process.
+
+(12) Planning and Implementing Care. The resident has the right to be informed of, and participate in, his or her treatment, including:
+
+(a) The right to be fully informed in language that he or she can understand his or her total health status, including but not limited to, his or her medical condition.
+
+(b) The right to be informed, in advance, of the care to be furnished and the type of care giver or professional that will furnish care.
+
+(c) The right to be informed in advance, by the physician or other practitioner or professional, of the risks and benefits of proposed care, of treatment and treatment alternatives or treatment options and to choose the alternative or option he or she prefers.
+
+(13) The right to participate in the development and implementation of his or her person-centered plan of care, including but not limited to:
+
+(a) The right to participate in the planning process, including the right to identify individuals or roles to be included in the planning process, the right to request meetings, and the right to request revisions to the person-centered plan of care.
+
+(b) The right to participate in establishing the expected goals and outcomes of care, the type, amount, frequency, and duration of care, and any other factors related to the effectiveness of the plan of care.
+
+(c) The right to be informed in advance of changes to the plan of care.
+
+(d) The right to receive the services and/or items included in the plan of care.
+
+(e) The right to see the care plan, including the right to sign after significant changes to the plan of care.
+
+(14) The facility shall inform the resident of the right to participate in his or her treatment and shall support the resident in this right. The planning process must:
+
+(a) Facilitate the inclusion of the resident and/or resident representative.
+
+(b) Include an assessment of the residents’ strengths and needs.
+
+(c)Incorporate the residents’ personal and cultural preferences in developing goals of care.
+
+(15) The right to self-administer medications if the interdisciplinary team has determined that this practice is clinically appropriate.
+
+(16) Choice of Attending Physician. The resident has the right to choose his or her attending physician.
+
+     (a) The physician must be licensed to practice.
+
+(b) If the physician chosen by the resident refuses to or does not meet requirements specified in this part, the facility may seek alternate physician participation to assure provision of appropriate and adequate care and treatment.
+
+(c) The facility must ensure that each resident remains informed of the name, specialty, and way of contacting the physician and other primary care professionals responsible for his or her care.
+
+(d) The facility must inform the resident if the facility determines that the physician chosen by the resident is unable or unwilling to meet requirements specified in this part and the facility seeks alternate physician participation to ensure provision of appropriate and adequate care and treatment. The facility must discuss the alternative physician participation with the resident and honor the resident’s preferences, if any, among options.
+
+(e) If the resident subsequently selects another attending physician who meets the requirements specified in this part, the facility must honor that choice.
+
+(17) Respect and Dignity. The resident has a right to be treated with respect and dignity, including: The right to retain and use personal possessions, including furnishings, and clothing, as space permits, unless to do so would infringe upon the rights or health and safety of other residents.
+
+(18) The right to reside and receive services in a facility with reasonable accommodation of resident needs and preferences except when to do so would endanger the health or safety of the resident or other residents.
+
+(19) The right to share a room with his or her spouse when married residents live in the same facility and both spouses’ consent to the arrangement.
+
+(20) The right to share a room with his or her roommate of choice when practicable, when both residents live in the same facility and both residents’ consent to the arrangement.
+
+(21) The right to receive written notice, including the reason for the change, before the resident’s room or roommate in the facility is changed.
+
+(22) The right to refuse to transfer to another room in the facility, if the purpose of the transfer is:
+
+(a) To relocate a resident of a skilled nursing facility (SNF) from the distinct part of the institution that is an SNF to a part of the institution that is not an SNF, or
+
+(b) To relocate a resident of a NF from the distinct part of the institution that is a NF to a distinct part of the institution that is an SNF.
+
+(c) Solely for the convenience of staff.
+
+(23) A resident's exercise of the right to refuse transfer does not affect the resident's eligibility or entitlement to Medicare or Medicaid benefits.
+
+(24) Self-determination. The resident has the right to, and the facility must promote and facilitate resident self-determination through support of resident choice, including but not limited to the rights specified in this section.
+
+(a) The resident has a right to choose activities, schedules (including sleeping and waking times), healthcare and providers of healthcare services consistent with his or her interests, assessments, and plan of care and other applicable provisions of this part.
+
+(b) The resident has a right to make choices about aspects of his or her life in the facility that are significant to the resident.
+
+(c) The resident has a right to interact with members of the community and participate in community activities both inside and outside the facility.
+
+(d) The resident has a right to participate in other activities, including social, religious, and community activities that do not interfere with the rights of other residents in the facility.
+
+(25) The facility must provide immediate access to any resident by:
+
+(a) Any representative of the federal Secretary of Health and Human Services.
+
+(b) Any representative of the state.
+
+(c) Any representative of the office of the state long term care ombudsman, (established under Section 712 of the Older Americans Act of 1965, as amended 2016 (42 U.S.C. § 3001 et seq.).
+
+(d) The resident’s individual physician.
+
+(e) Any representative of the protection and advocacy systems, as designated by the state, and as established under the Developmental Disabilities Assistance and Bill of Rights Act of 2000 (42 U.S.C. § 15001 et seq.).
+
+(f) Any representative of the agency responsible for the protection and advocacy system for individuals with mental disorder (established under the Protection and Advocacy for Mentally Ill Individuals Act of 2000 (42 U.S.C. § 10801, et seq.).
+
+(g) The resident representative.
+
+(26) The resident has a right to receive visitors of his or her choosing at the time of his or her choosing, subject to the resident’s right to deny visitation when applicable, and in a manner that does not impose on the rights of another resident.
+
+(a) The facility must provide immediate access to a resident by immediate family and other relatives of the resident, subject to the resident’s right to deny or withdraw consent at any time.
+
+(b) The facility must provide immediate access to a resident by others who are visiting with the consent of the resident, subject to reasonable clinical and safety restrictions and the resident’s right to deny or withdraw consent at any time.
+
+(c) The facility must provide reasonable access to a resident by any entity or individual that provides health, social, legal, or other services to the resident, subject to the resident’s right to deny or withdraw consent at any time.
+
+(d) The facility must have written policies and procedures regarding the visitation rights of residents, including those setting forth any clinically necessary or reasonable restriction or limitation or safety restriction or limitation, when such limitations may apply consistent with the requirements of this subpart, that the facility may need to place on such rights and the reasons for the clinical or safety restriction or limitation.
+
+(27) A facility must meet the following requirements:
+
+(a) Inform each resident (or resident representative, where appropriate) of his or her visitation rights and related facility policy and procedures, including any clinical or safety restriction or limitation on such rights, consistent with the requirements of this subpart, the reasons for the restriction or limitation, and to whom the restrictions apply, when he or she is informed of his or her other rights under this section.
+
+(b) Inform each resident of the right, subject to his or her consent, to receive the visitors whom he or she designates including, but not limited to, a spouse (including a same-sex spouse), a domestic partner (including a same-sex domestic partner), another family member, or a friend, and his or her right to withdraw or deny such consent at any time.
+
+(c) Not restrict, limit, or otherwise deny visitation privileges based on race, color, national origin, religion, sex, gender identity, sexual orientation, or disability.
+
+(d) Ensure that all visitors enjoy full and equal visitation privileges consistent with resident preferences.
+
+(28) The resident has a right to organize and participate in resident groups in the facility.
+
+(a) The facility must provide a resident or family group, if one exists, with private space; and take reasonable steps, with the approval of the group, to make residents and family members aware of upcoming meetings in a timely manner.
+
+(b) Staff, visitors, or other guests may attend resident group or family group meetings only at the respective group's invitation.
+
+(c) The facility must provide a designated staff person who is approved by the resident or family group and the facility and who is responsible for providing assistance and responding to written requests that result from group meetings.
+
+(d) The facility must consider the views of a resident or family group and act promptly upon the grievances and recommendations of such groups concerning issues of resident care and life in the facility.
+
+1) The facility must be able to demonstrate their response and rationale for such response.
+
+2) This should not be construed to mean that the facility must implement as recommended every request of the resident or family group.
+
+(e) The resident has a right to participate in family groups.
+
+(f) The resident has a right to have family member(s) or other resident representative(s) meet in the facility with the families or resident representative(s) of other residents in the facility.
+
+(29) The resident has a right to choose or refuse to perform services for the facility and the facility must not require a resident to perform services for the facility. The resident may perform services for the facility, if he or she chooses, when:
+
+(a) The facility has documented the resident’s need or desire for work in the plan of care.
+
+(b) The plan specifies the nature of the services performed and whether the services are voluntary or paid.
+
+(c) Compensation for paid services is at or above prevailing rates.
+
+(d) The resident agrees to the work arrangement described in the plan of care.
+
+(30) The resident has a right to manage his or her financial affairs. This includes the right to know, in advance, what charges a facility may impose against a resident's personal funds.
+
+(a) The facility must not require residents to deposit their personal funds with the facility. If a resident chooses to deposit personal funds with the facility, upon written authorization of a resident, the facility must act as a fiduciary of the resident's funds and hold, safeguard, manage, and account for the personal funds of the resident deposited with the facility, as specified in this section.
+
+(b) Deposit of Funds.
+
+1) In General. Except as set out in paragraph (B) below of this section, the facility must deposit any residents' personal funds in excess of $100 in an interest-bearing account (or accounts) that is separate from any of the facility's operating accounts, and that credits all interest earned on resident's funds to that account. (In pooled accounts, there must be a separate accounting for each resident's share.) The facility must maintain a resident's personal funds that do not exceed $100 in a non-interest bearing account, interest-bearing account, or petty cash fund.
+
+2) Residents whose care is funded by Medicaid: The facility must deposit the resident’s personal funds in excess of $50 in an interest-bearing account (or accounts) that is separate from any of the facility's operating accounts, and that credits all interest earned on resident's funds to that account. (In pooled accounts, there must be a separate accounting for each resident's share.) The facility must maintain personal funds that do not exceed $50 in a non-interest bearing account, interest-bearing account, or petty cash fund.
+
+(31) Accounting and Records.
+
+(a) The facility must establish and maintain a system that assures a full and complete and separate accounting, according to generally accepted accounting principles, of each resident’s personal funds entrusted to the facility on the resident’s behalf.
+
+(b) The system must preclude any commingling of resident funds with facility funds or with the funds of any person other than another resident.
+
+(c) The individual financial record must be available to the resident through quarterly statements and upon request.
+
+(32) Notice of Personal Funds.
+
+(a) Notice of Certain Balances. The facility must notify each resident that receives Medicaid benefits:
+
+1) When the amount in the resident’s account reaches $200 less than the SSI resource limit for one person, specified in Section 1611(a)(3)(B) of the Social Security Act.
+
+2) That, if the amount in the account, in addition to the value of the resident’s other nonexempt resources, reaches the SSI resource limit for one person, the resident may lose eligibility for Medicaid or SSI.
+
+(b) Conveyance Upon Discharge, Eviction, or Death. Upon the discharge, eviction, or death of a resident with a personal fund deposited with the facility, the facility must convey within 30 days the resident’s funds, and a final accounting of those funds, to the resident, or in the case of death, the individual or probate jurisdiction administering the resident’s estate, in accordance with state law.
+
+(33) Assurance of Financial Security. The facility must purchase a surety bond or otherwise provide assurance satisfactory to the secretary of the federal Department of Health and Human Services, to assure the security of all personal funds of residents deposited with the facility.
+
+(34) The facility must not impose a charge against the personal funds of a resident for any item or service for which payment is made under Medicaid or Medicare (except for applicable deductible and coinsurance amounts).
+
+(35) The facility may charge the resident for requested services that are more expensive than or more than covered services in accordance with 42 CFR § 489.32. (This does not affect the prohibition on facility charges for items and services for which Medicaid has paid. See, 42 CFR § 447.15, which limits participation in the Medicaid program to providers who accept, as payment in full, Medicaid payment plus any deductible, coinsurance, or copayment required by the plan to be paid by the individual.)
+
+(a) Services Included in Medicare or Medicaid payment. During a covered Medicare or Medicaid stay, facilities must not charge a resident for the following categories of items and services:
+
+     1) Nursing services.
+
+     2) Food and nutrition services.
+
+     3) An activity program.
+
+     4) Room/bed maintenance services.
+
+5) Routine personal hygiene items and services as required to meet the needs of residents, including, but not limited to, hair hygiene supplies, comb, brush, bath soap, disinfecting soaps, or specialized cleansing agents when indicated to treat special skin problems or to fight infection, razor, shaving cream, toothbrush, toothpaste, denture adhesive, denture cleaner, dental floss, moisturizing lotion, tissues, cotton balls, cotton swabs, deodorant, incontinence care and supplies, sanitary napkins and related supplies, towels, washcloths, hospital gowns, over the counter drugs, hair and nail hygiene services, bathing assistance, and basic personal laundry.
+
+     6) Medically related social services.
+
+7) Hospice services elected by the resident and paid for under the Medicare Hospice Benefit or paid for by Medicaid under a state plan.
+
+(b) Items and Services that may be Charged to Residents’ Funds. Paragraphs of this section are general categories and examples of items and services that the facility may charge to residents’ funds if they are requested by a resident, if they are not required to achieve the goals stated in the resident’s care plan, if the facility informs the resident that there will be a charge, and if payment is not made by Medicare or Medicaid:
+
+     1) Telephone, including a cellular phone.
+
+2) Television/radio, personal computer, or other electronic device for personal use.
+
+3) Personal comfort items, including smoking materials, notions and novelties, and confections.
+
+4) Cosmetic and grooming items and services more than those for which payment is made under Medicaid or Medicare.
+
+     5) Personal clothing.
+
+     6) Personal reading matter.
+
+     7) Gifts purchased on behalf of a resident.
+
+     8) Flowers and plants.
+
+9) Cost to participate in social events and entertainment outside the scope of the activities program.
+
+10) Non-covered special care services such as privately hired nurses or aides.
+
+11) Private room, except when therapeutically required (for example, isolation for infection control).
+
+12) Except as provided below in this section, specially prepared or alternative food requested instead of the food and meals generally prepared by the facility.
+
+13) The facility may not charge for special foods and meals, including medically prescribed dietary supplements, ordered by the resident’s physician, physician assistant or nurse practitioner.
+
+14) When preparing food and meals, a facility must take into consideration residents’ needs and preferences and the overall cultural and religious make-up of the facility’s population.
+
+(a) Requests for Items and Services.
+
+1. The facility can only charge a resident for any non-covered item or service if such item or service is specifically requested by the resident.
+
+(b) The facility must not require a resident to request any item or service as a condition of admission or continued stay.
+
+(c) The facility must inform, orally and in writing, the resident requesting an item or service for which a charge will be made that there will be a charge for the item or service and what the charge will be.
+
+(36) Information and Communication. The resident has the right to be informed of his or her rights and of all rules and regulations governing resident conduct and responsibilities during his or her stay in the facility.
+
+(37) The facility must provide a notice of rights and services to the resident prior to or upon admission and during the resident’s stay.
+
+(a) The facility must inform the resident both orally and in writing in a language that the resident understands his or her rights and all rules and regulations governing resident conduct and responsibilities during the stay in the facility.
+
+(b) The facility must also provide the resident with the state developed notice of Medicaid rights and obligations, if any.
+
+(c) Receipt of such information, and any amendments to it, must be acknowledged in writing.
+
+(38) The resident has the right to access personal and medical records pertaining to him or herself.
+
+(a) The facility must provide the resident with access to personal and medical records pertaining to him or herself, upon an oral or written request, in the form and format requested by the individual, if it is readily producible in such form and format (including in an electronic form or format when such records are maintained electronically), or, if not, in a readable hard copy form or such other form and format as agreed to by the facility and the individual, within 24 hours (excluding weekends and holidays).
+
+(b) The facility must allow the resident to obtain a copy of the records or any portions thereof including in an electronic form or format when such records are maintained electronically) upon request and 2 working days advance notice to the facility. The facility may impose a reasonable, cost-based fee on the provision of copies, provided that the fee includes only the cost of:
+
+1) Labor for copying the records requested by the individual, whether in paper or electronic form.
+
+2) Supplies for creating the paper copy or electronic media if the individual requests that the electronic copy be provided on portable media.
+
+3) Postage when the individual has requested the copy be mailed.
+
+(39) With the exception of information described in paragraphs 47 and 66 of this section, the facility must ensure that information is provided to each resident in a form and manner the resident can access and understand, including in an alternative format or in a language that the resident can understand. Summaries that translate information described in this section may be made available to the patient at their request and expense in accordance with applicable law.
+
+(40) The resident has the right to receive notices orally (meaning spoken) and in writing (including Braille) in a format and a language he or she understands, including:
+
+(a) Required notices as specified in this section. The facility must furnish to each resident a written description of legal rights which includes:
+
+1) A description of the manner of protecting personal funds, under paragraph 39 of this section.
+
+2) A description of the requirements and procedures for establishing eligibility for Medicaid, including the right to request an assessment of resources under Section 1924(c)of the Social Security Act.
+
+3) A list of names, addresses (mailing and email), and telephone numbers of all pertinent state regulatory and informational agencies, resident advocacy groups such as the State Survey Agency, the State Licensure Office, the State Long-Term Care Ombudsman Program, the protection and advocacy agency, adult protective services where state law provides for jurisdiction in long-term care facilities, the local contact agency for information about returning to the community, and the Medicaid Fraud Control Unit.
+
+4) A statement that the resident may file a complaint with the state Survey Agency concerning any suspected violation of state or federal nursing facility regulations, including but not limited to resident abuse, neglect, exploitation, misappropriation of resident property in the facility, non-compliance with the advance directives’ requirements, and requests for information regarding returning to the community.
+
+(b) Information and contact information for state and local advocacy organizations including but not limited to the State Survey Agency, the State Long-Term Care Ombudsman Program (established under Section 712 of the Older Americans Act of 1965, as amended 2016 (42 U.S.C. § 3001, et seq.) and the protection and advocacy system (as designated by the state, and as established under the Developmental Disabilities Assistance and Bill of Rights Act of 2000 (42 U.S.C. § 15001, et seq.)
+
+(c) Information regarding Medicare and Medicaid eligibility and coverage.
+
+(d) Contact information for the Aging and Disability Resource Center (established under Section 202(a)(20)(B)(iii) of the Older Americans Act), or other No Wrong Door Program.
+
+(e) Contact information for the Medicaid Fraud Control Unit.
+
+(f) Information and contact information for filing grievances or complaints concerning any suspected violation of state or federal nursing facility regulations, including but not limited to resident abuse, neglect, exploitation, misappropriation of resident property in the facility, non-compliance with the advance directives’ requirements, and requests for information regarding returning to the community.
+
+(41) The facility must post, in a form and manner accessible and understandable to residents and/or resident representatives:
+
+(a) A list of names, addresses (mailing and email), and telephone numbers of all pertinent state agencies and advocacy groups, such as the State Survey Agency, the State Licensure Office, adult protective services where state law provides for jurisdiction in long-term care facilities, the Office of the State Long-Term Care Ombudsman Program, the protection and advocacy network, home and community-based service programs, and the Medicaid Fraud Control Unit.
+
+(b) A statement that the resident may file a complaint with the state Survey Agency concerning any suspected violation of state or federal nursing facility regulation, including but not limited to resident abuse, neglect, exploitation, misappropriation of resident property in the facility, and non-compliance with the advanced directives requirements (42 CFR part 489 subpart I) and requests for information regarding returning to the community.
+
+(42) The resident has the right to have reasonable access to the use of a telephone, including TTY and TDD services, and a place in the facility where calls can be made without being overheard. This includes the right to retain and use a cellular phone at the resident's own expense.
+
+(43) The facility must protect and facilitate the resident's right to communicate with individuals and entities within and external to the facility, including reasonable access to:
+
+(a) A telephone, including TTY and TDD services.
+
+(b) The internet, to the extent available to the facility.
+
+(c) Stationery, postage, writing implements and the ability to send mail.
+
+(44) The resident has the right to send and receive mail, and to receive letters, packages and other materials delivered to the facility for the resident through a means other than a postal service, including the right to:
+
+(a) Privacy of such communications consistent with this section.
+
+(b) Access to stationery, postage, and writing implements at the resident's own expense.
+
+(45) The resident has the right to have reasonable access to and privacy in their use of electronic communications such as email and video communications and for internet research.
+
+     (a) If the access is available to the facility.
+
+(b) At the resident's expense, if any additional expense is incurred by the facility to provide such access to the resident.
+
+(c) Such use must comply with state and federal law.
+
+(46) The resident has the right to:
+
+(a) Examine the results of the most recent survey of the facility conducted by federal or state surveyors and any plan of correction in effect with respect to the facility.
+
+(b) Receive information from agencies acting as client advocates and be afforded the opportunity to contact these agencies.
+
+(47) The facility must:
+
+(a) Post in a place readily accessible to residents, and family members and legal representatives of residents, the results of the most recent survey of the facility.
+
+(b) Have reports with respect to any surveys, certifications, and complaint investigations made respecting the facility during the 3 preceding years, and any plan of correction in effect with respect to the facility, available for any individual to review upon request.
+
+(c) Post notice of the availability of such reports in areas of the facility that are prominent and accessible to the public.
+
+(d) The facility shall not make available identifying information about complainants or residents.
+
+(48) The right to request, refuse, and/or discontinue treatment, to participate in or refuse to participate in experimental research, and to formulate an advance directive. Nothing in this paragraph should be construed as the right of the resident to receive the provision of medical treatment or medical services deemed medically unnecessary or inappropriate.
+
+(49) Advanced Directives. The facility must comply with the following requirements:
+
+(a) These requirements include provisions to inform and provide written information to all adult residents concerning the right to accept or refuse medical or surgical treatment and, at the resident’s option, formulate an advance directive.
+
+(b) This includes a written description of the facility’s policies to implement advance directives and applicable state law.
+
+(c) Facilities are permitted to contract with other entities to furnish this information but are still legally responsible for ensuring that the requirements of this section are met.
+
+(d) If an adult individual is incapacitated at the time of admission and is unable to receive information or articulate whether he or she has executed an advance directive, the facility may give advance directive information to the individual’s resident representative in accordance with state law.
+
+(e) The facility is not relieved of its obligation to provide this information to the individual once he or she is able to receive such information. Follow-up procedures must be in place to provide the information to the individual directly at the appropriate time.
+
+(50) The facility must display in the facility written information, and provide to residents and applicants for admission, oral and written information about how to apply for and use Medicare and Medicaid benefits, and how to receive refunds for previous payments covered by such benefits.
+
+(51) Notification of Changes.
+
+(a) A facility must immediately inform the resident; consult with the resident’s physician; and notify, consistent with his or her authority, the resident representative(s) when there is:
+
+1) An accident involving the resident which results in injury and has the potential for requiring physician intervention.
+
+2) A significant change in the resident’s physical, mental, or psychosocial status (that is, a deterioration in health, mental, or psychosocial status in either life-threatening conditions or clinical complications).
+
+3) A need to alter treatment significantly (that is, a need to discontinue an existing form of treatment due to adverse consequences, or to commence a new form of treatment); or
+
+4) A decision to transfer or discharge the resident from the facility.
+
+(b) When making notification under paragraph (51)(a) of this section, the facility must ensure that all pertinent information is available and provided upon request to the physician.
+
+(c) The facility must also promptly notify the resident and the resident representative, if any, when there is:
+
+1) A change in room or roommate assignment, or
+
+2) A change in resident rights under federal or state law or regulations.
+
+(d) The facility must record and periodically update the address (mailing and email) and phone number of the resident representative(s).
+
+(52) Admission to a Composite Distinct Part. A facility that is a composite distinct part (as defined in 42 CFR § 483.5) must disclose in its admission agreement its physical configuration, including the various locations that comprise the composite distinct part, and must specify the policies that apply to room changes between its different locations.
+
+(53) The facility must:
+
+(a) Inform each Medicaid-eligible resident, in writing, at the time of admission to the nursing facility and when the resident becomes eligible for Medicaid of:
+
+1) The items and services that are included in nursing facility services under the state plan and for which the resident may not be charged.
+
+2) Those other items and services that the facility offers and for which the resident may be charged, and the amount of charges for those services.
+
+(b) Inform each Medicaid-eligible resident when changes are made to the items and services.
+
+(54) The facility must inform each resident before, or at the time of admission, and periodically during the resident’s stay, of services available in the facility and of charges for those services, including any charges for services not covered under Medicare/Medicaid or by the facility’s per diem rate.
+
+(a) Where changes in coverage are made to items and services covered by Medicare and/or by the Medicaid State Plan, the facility must provide notice to residents of the change as soon as is reasonably possible.
+
+(b) Where changes are made to charges for other items and services that the facility offers, the facility must inform the resident in writing at least 60 days prior to implementation of the change.
+
+(c) If a resident dies or is hospitalized or is transferred and does not return to the facility, the facility must refund to the resident, resident representative, or estate, as applicable, any deposit or charges already paid, less the facility’s per diem rate, for the days the resident actually resided or reserved or retained a bed in the facility, regardless of any minimum stay or discharge notice requirements.
+
+(d) The facility must refund to the resident or resident representative all refunds due the resident within 30 days from the resident’s date of discharge from the facility.
+
+(e) The terms of an admission contract by or on behalf of an individual seeking admission to the facility must not conflict with the requirements of these regulations.
+
+(55) Privacy and Confidentiality. The resident has a right to personal privacy and confidentiality of his or her personal and medical records.
+
+(56) Personal privacy includes accommodations, medical treatment, written and telephone communications, personal care, visits, and meetings of family and resident groups, but this does not require the facility to provide a private room for each resident.
+
+(57) The facility must respect the residents right to personal privacy, including the right to privacy in his or her oral (that is, spoken), written, and electronic communications, including the right to send and promptly receive unopened mail and other letters, packages and other materials delivered to the facility for the resident, including those delivered through a means other than a postal service.
+
+(58) The resident has a right to secure and confidential personal and medical records.
+
+(a) The resident has the right to refuse the release of personal and medical records except as specified by applicable federal or state laws.
+
+(b) The facility must allow representatives of the Office of the State Long-Term Care Ombudsman to examine a resident's medical, social, and administrative records in accordance with state law.
+
+(59) Safe Environment. The resident has a right to a safe, clean, comfortable, and homelike environment, including but not limited to receiving treatment and support for daily living safely.
+
+(60) The facility must provide a safe, clean, comfortable, and homelike environment, allowing the resident to use his or her personal belongings to the extent possible.
+
+(a) This includes ensuring that the resident can receive care and services safely and that the physical layout of the facility maximizes resident independence and does not pose a safety risk.
+
+(b) The facility shall exercise reasonable care for the protection of the resident's property from loss or theft.
+
+(61) The facility must provide housekeeping and maintenance services necessary to maintain a sanitary, orderly, and comfortable interior.
+
+(62) The facility must provide clean bed and bath linens that are in good condition.
+
+(63) The facility must provide private closet space in each resident room.
+
+(64) The facility must provide comfortable and safe temperature levels. Facilities initially certified after October 1, 1990, must maintain a temperature range of 71 to 81ºF.
+
+(65) The facility must provide for the maintenance of comfortable sound levels.
+
+(66) Grievances.
+
+(a) The resident has the right to voice grievances to the facility or other agency or entity that hears grievances without discrimination or reprisal and without fear of discrimination or reprisal. Such grievances include those with respect to care and treatment which has been furnished as well as that which has not been furnished, the behavior of staff and of other residents, and other concerns regarding their LTC facility stay.
+
+(b) The resident has the right to, and the facility must make, prompt efforts by the facility to resolve grievances the resident may have, in accordance with this paragraph.
+
+(c) The facility must make information on how to file a grievance or complaint available to the resident.
+
+(d) The facility must establish a grievance policy to ensure the prompt resolution of all grievances regarding the residents’ rights contained in this paragraph. Upon request, the provider must give a copy of the grievance policy to the resident. The grievance policy must include:
+
+1) Notifying resident individually or through postings in prominent locations throughout the facility of the right to file grievances orally (meaning spoken) or in writing; the right to file grievances anonymously; the contact information of the grievance official with whom a grievance can be filed, that is, his or her name, business address (mailing and email) and business phone number; a reasonable expected time frame for completing the review of the grievance; the right to obtain a written decision regarding his or her grievance; and the contact information of independent entities with whom grievances may be filed, that is, the pertinent state agency, quality improvement organization, State Survey Agency and State Long-Term Care Ombudsman Program or protection and advocacy system.
+
+2) Identifying a grievance official who is responsible for overseeing the grievance process, receiving and tracking grievances through to their conclusions; leading any necessary investigations by the facility; maintaining the confidentiality of all information associated with grievances, for example, the identity of the resident for those grievances submitted anonymously, issuing written grievance decisions to the resident; and coordinating with state and federal agencies as necessary in light of specific allegations.
+
+3) As necessary, taking immediate action to prevent further potential violations of any resident rights while the alleged violation is being investigated.
+
+4) Consistent with 42 CFR §483.12(c)(1), immediately reporting all alleged violations involving neglect, abuse, including injuries of unknown source, and/or misappropriation of resident property, by anyone furnishing services on behalf of the provider, to the administrator of the provider; and as required by state law.
+
+5) Ensuring that all written grievance decisions include the date the grievance was received, a summary statement of the resident’s grievance, the steps taken to investigate the grievance, a summary of the pertinent findings or conclusions regarding the resident’s concerns(s), a statement as to whether the grievance was confirmed or not confirmed, any corrective action taken or to be taken by the facility as a result of the grievance, and the date the written decision was issued.
+
+6) Taking appropriate corrective action in accordance with state law if the alleged violation of the residents’ rights is confirmed by the facility or if an outside entity having jurisdiction, such as the State Survey Agency, quality improvement organization, or local law enforcement agency confirms a violation for any of these residents’ rights within its area of responsibility.
+
+7) Maintaining evidence demonstrating the result of all grievances for a period of no less than 3 years from the issuance of the grievance decision.
+
+(67) Contact with External Entities. A facility must not prohibit or in any way discourage a resident from communicating with federal, state, or local officials, including, but not limited to, federal and state surveyors, other federal or state health department employees, including representatives of the Office of the State Long-Term Care Ombudsman and any representative of the agency responsible for the protection and advocacy system for individuals with mental disorder established under the Protection and Advocacy for Mentally Ill Individuals Act of 2000 (42 U.S.C. et seq.), regarding any matter, whether or not subject to arbitration or any other type of judicial or regulatory action.
+
+SOURCE 3: Alabama Administrative Code, Rule 420-5-10-.02, Licensing and Administrative Procedures (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.02%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D | source date: history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026 | retrieved: 2026-11-30
+420-5-10-.02
+
+Licensing and Administrative Procedures
+
+Patricia E. Ivie, Jimmy D. Prince, Felicia Williams-Smith, Lee Brannon, Lisa Flowers, Donna Milstead, Amber Clark-Brown, M.D., Nancy L. Eady
+
+Code of Ala. 1975, §§22-21-20, et seq.
+
+Repealed and Replaced: Filed July 19, 1996; effective August 23, 1996. Amended: Filed November 18, 1999; effective December 23, 1999. Amended: Filed September 18, 2003; effective October 23, 2003. Repealed and New Rule: Published September 30, 2026; effective November 14, 2026.
+
+(1) Legal Authority for Adoption of Regulations. Pursuant to the authority granted by Code of Ala. 1975, § 22-21-20 et seq. and in accordance with the Alabama Administrative Procedures Act, Code of Ala. 1975, § 41-22-1 et seq., the State Committee of Public Health does hereby adopt and promulgate rules governing all nursing facilities in Alabama except those exempt by law from licensure.
+
+(2) Types of License. All licenses are issued for the calendar year and shall expire December 31, unless renewed by the owner for the succeeding year.
+
+a) Regular License. A regular license shall be issued by the State Committee of Public Health after the Committee has determined that the nursing facility is in substantial compliance with the rules herein adopted.
+
+b) Probational License. The State Committee of Public Health may, in its discretion and in lieu of license revocation, issue a probational license to a facility when inspection shows that the maintenance and operation of the facility are such that the facility no longer substantially complies with the rules adopted herein. However, the Committee may issue a probational license only after determining that the health and safety of residents are adequately protected despite the non-compliance, and that the facility has submitted an adequate written plan to correct the non-compliance in a timely manner.
+
+(3) Application and Fee.
+
+a) Every facility shall be required to submit an application for license accompanied by the required statutory fee, in accordance with the provisions of § 22-21-24 of the Code of Alabama (1975). Every application must be submitted on a form supplied by the Committee and must contain all the information requested on said form, along with the required fee, in order for the application to be processed and considered.
+
+b) Name of Facility. Every facility shall be designated by a permanent and distinctive name, which shall be used in applying for a license and shall not be changed without prior written notice to the Committee specifying the name to be discontinued as well as the new name.
+
+(4) Licensing.
+
+a) Issuance of License. The license document issued by the State Committee of Public Health shall set forth the name and location of the facility, the type of facility, and the bed capacity for which the institution is licensed, and the type of license (temporary, regular, or probational).
+
+b) Separate License. A separate license shall be required for each nursing facility when more than one facility is operated under the same management; (separate licenses are not required for separate buildings on the same grounds used by the same facility). Facilities offering different types of healthcare services in one building or complex of buildings (e.g., a building housing a nursing facility and a hospital) shall also be separately licensed.
+
+c) Basis for Denial of License.
+
+1) The State Committee of Public Health may deny a license to any corporation, partnership, or individual making application to own or operate any nursing facility if said corporation, partnership, or individual:
+
+a. Falsified any information or record required by the application or license; or
+
+b. Has been convicted of a felony, in this or any other state or federal jurisdiction, for physical, mental, or verbal abuse or neglect of an individual or misappropriation of property of a nursing facility resident or financial abuse of residents; or
+
+c. Has been convicted of fraud in this or any other state or federal jurisdiction; or
+
+d. Has previously been the subject of license revocation proceedings and does not demonstrate a recent ability and willingness to fully comply with State Committee of Public Health rules; or
+
+e. Does not demonstrate adequate resources, ability, or intent, to fully comply with the State Committee of Public Health rules.
+
+d) Basis for License Revocation. The State Committee of Public Health may revoke a license to operate a nursing facility if the owner and/or operator of said facility:
+
+1) Violates any of the provisions of Code of Alabama(1975) § 22-21-20, et seq., or the rules and regulations issued pursuant thereto;
+
+2)Permits, aides or abets the commission of any illegal act in such facility; or
+
+3) Engages in conduct or practices deemed by the State Committee of Public Health to be detrimental to the welfare of the residents of such facility.
+
+(5) Right of Review. Whenever a license is denied or revoked, the applicant or licensee will be afforded an opportunity for a hearing in accordance with the requirements for contested case proceedings under the Alabama Administrative Procedures Act, § 41-22-1 et seq., Code of Alabama (1975), and Chapter 420-1-3 of the Alabama Administrative Code.
+
+a) In the case of a license revocation, prior notice of the grounds for proposed revocation and the date, time, and place set for the hearing shall be given in accordance with the Alabama Administrative Procedures Act, § 41-22-1, et seq., Code of Alabama (1975) and Chapter 420-1-3 of the Alabama Administrative Code (AAC).
+
+b) All due process and procedural protection granted to the licensee or applicant by the Alabama Administrative Procedures Act shall be provided.
+
+c) All appeals from adverse hearing proceedings shall be subject to the requirements of the Alabama Administrative Procedures Act.
+
+(6) Re-issuance of License. The following changes in the status of the facility will require issuance of a new license, upon application and payment of license fee:
+
+(a) Change in Facility Ownership. A change of ownership occurs whenever there is a change in the legal form under which the controlling entity is organized. Transactions constituting a change of ownership include, but are not limited to, the following:
+
+1) Sale or donation of the facility's legal title.
+
+2) Lease of the entire facility's real and personal property.
+
+3) A sole proprietor becomes a member of a partnership or corporation, succeeding him as the new operator.
+
+4) A partnership dissolves.
+
+5) One partnership is replaced by another through the removal, addition or substitution of a partner.
+
+6) A general partnership becomes a limited partnership, or a limited partnership becomes general partnership.
+
+7) Two (2) or more corporations merge and the originally licensed corporation does not survive;
+
+8) Corporations consolidate;
+
+9) A non-profit corporation becomes a general corporation, or a for-profit corporation becomes non-profit.
+
+10) Transfers between levels of government.
+
+(b) Increase in bed capacity.
+
+(c) The following status changes require issuance of a new license without payment of licensure fee:
+
+1) Change in type of care offered (e.g., nursing facility to skilled, distinct part skilled nursing facility changes).
+
+2) Change of location.
+
+3) Change in name of the facility.
+
+(d) The governing body shall file with the State Committee of Public Health an application for license 30 days before any proposed change requiring a new license, in order to permit processing of the application and issuance of the license prior to the desired effective date of the change.
+
+(7) Compliance Exceptions. At its discretion, the State Committee of Public Health may grant an exception to, or modify the application of, one or more provisions of these rules or referenced codes, for a period and under conditions, if any, determined by the Committee. The exceptions or modification shall be based on hardship, impracticability, or economic infeasibility in complying with the rules. The facility's request shall be in writing, shall state the specific provisions for which the exception or modification is requested, and reasons for each requested exception or modification.
+
+(8) Compliance with State and Local Laws.
+
+(a) Licensing of Staff. Staff of the facility shall be currently licensed or registered in accordance with the applicable laws.
+
+(b) Compliance with Other Laws. The facility shall be in compliance with laws relating to fire and safety, sanitation, communicable and reportable diseases, Certificate of Need, and other relevant health and safety requirements.
+
+(9) Inspections. Failure or refusal to submit to a survey will result in initiation of license revocation proceedings. Findings noted during a survey shall be corrected by execution of an acceptable plan of correction. The plan of correction shall be succinctly written to address identified problems in a timely manner and returned to the Alabama Department of Public Health not later than 10 calendar days after receipt of Statement of Deficiencies.
+
+(a) The Alabama Department of Public Health will review the plan of correction and at its discretion may:
+
+1) Request the plan to be revised.
+
+2) Conduct offsite and/or onsite visit to determine the facility’s compliance.
+
+(10) Renewal Applications. A renewal application and an annual licensure fee must be submitted to arrive at the Alabama Department of Public Health, not later than December 31 each year to assure continued licensure status.
+
+SOURCE 4: Alabama Administrative Code, Rule 420-5-10-.01, Definitions (Alabama State Board of Health) — captured from the code site's GraphQL API | https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.01%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D | source date: history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026 | retrieved: 2026-11-30
+420-5-10-.01
+
+Definitions
+
+Rick Harris, Walter T. Geary, J., M.D., Amber Clark-Brown, M.D., Nancy Eady
+
+Code of Ala. 1975, §§22-21-20, et seq.
+
+Repealed and Replaced: Filed July 19, 1996; effective August 23, 1996. Amended: Filed November 18, 1999; effective December 23, 1999. Amended: Filed September 18, 2003; effective October 23, 2003. Amended: Filed June 23, 2004; effective July 28, 2004. Amended: Filed April 20, 2005; effective May 25, 2005. Amended: Filed June 15, 2016; effective July 30, 2016. Repealed and New Rule: Published September 30, 2026; effective November 14, 2026.
+
+(1) Definitions - (a list of selected terms often used in connection with these rules):
+
+(a) “Abuse” - The willful infliction of injury, unreasonable confinement, intimidation, or punishment with resulting physical harm, pain, or mental anguish. Abuse also includes the deprivation by an individual, including a caretaker, of goods or services that are necessary to attain or maintain physical, mental, and psychosocial well-being. Instances of abuse of all residents, irrespective of any mental or physical condition, cause physical harm, pain, or mental anguish. It includes verbal abuse, sexual abuse, physical abuse, and mental abuse including abuse facilitated or enabled through the use of technology.
+
+(b) “Accident” - Refers to any unexpected or unintentional incident, which results or may result in injury or illness to a resident. This does not include other types of harm, such as adverse outcomes that are a direct consequence of treatment or care that is provided in accordance with current professional standards of practice (e.g., drug side effects or reaction).
+
+1) “Avoidable accident” - An accident occurred because the facility failed to:
+
+a. Identify environmental hazards and/or assess individual resident risk of an accident, including the need for supervision and/or assistive devices, and/or
+
+b. Evaluate and analyze the hazards and risks and eliminate them, if possible, or, if not possible, identify and implement measures to reduce the hazards/risks as much as possible, and/or
+
+c. Implement interventions, including adequate supervision and assistive devices, consistent with a resident’s needs, goals, care plan, and current professional standards of practice in order to eliminate the risk, if possible, and, if not, reduce the risk of an accident, and/or
+
+d. Monitor the effectiveness of the interventions and modify the care plan as necessary, in accordance with current professional standards of practice.
+
+2) “Unavoidable accident” - An accident occurred despite sufficient and comprehensive facility systems designed and implemented to:
+
+a. Identify environmental hazards and individual resident risk of an accident, including the need for supervision.
+
+b. Evaluate and analyze the hazards and risks and eliminate them, if possible and, if not possible, reduce them as much as possible.
+
+c. Implement interventions, including adequate supervision, consistent with the resident’s needs, goals, plan of care, and current professional standards of practice in order to eliminate the risk, if possible, and, if not, reduce the risk of an accident.
+
+d. Monitor the effectiveness of the interventions and modify the interventions as necessary, in accordance with current professional standards of practice.
+
+(c) “Activities” - Refers to any endeavor, other than routine activities of daily living (ADLs), in which a resident participates that is intended to enhance her/his sense of well-being and to promote or enhance physical, cognitive, and emotional health. These include, but are not limited to activities that promote self-esteem, pleasure, comfort, education, creativity, success, and independence.
+
+(d) "Administrator" - A person who holds a valid Alabama Nursing Home Administrator's License who is delegated the responsibility and authority for the interpretation, implementation, and proper application of policies and programs established by the governing body. The Administrator is delegated responsibility for the establishment of safe and effective administrative management, control, and operation of the services provided.
+
+(e) “Advance care planning” - A process of communication between individuals and their healthcare agents to understand, reflect on, discuss, and plan for future healthcare decisions for a time when individuals are not able to make their own healthcare decisions.
+
+(f) “Advance directive” - “A written instruction, such as a living will or durable power of attorney for healthcare, recognized under state law (whether statutory or as recognized by the courts of the state), relating to the provision of healthcare when the individual is incapacitated.” See 42 C.F.R. §489.100.
+
+(g) “All rules and regulations” - State and federal requirements and facility policies.
+
+(h) “Alleged violation” - A situation or occurrence that is observed or reported by staff, resident, relative, visitor, another healthcare provider, or others but has not yet been investigated and, if verified, could be noncompliant with the federal requirements related to mistreatment, exploitation, neglect, or abuse, including injuries of unknown source, and misappropriation of resident property.
+
+(i)"Applicant" - The person, partnership, corporation, association, city, county, or other organization legally responsible for operation of the facility.
+
+(j) "Assisted living facility" - A facility as defined in the Rules of Alabama State Committee of Public Health, Chapter 420-5-4.
+
+(k) ”Attending physician” - The primary physician who is responsible for managing the resident’s medical care. This does not include other physicians whom the resident may see periodically, such as specialists.
+
+(l) “Basic life support” - A level of medical care which is used for victims of life-threatening illnesses or injuries until they can be given full medical care at a hospital, and may include recognition of sudden cardiac arrest, activation of the emergency response system, early cardiopulmonary resuscitation, and rapid defibrillation with an automated external defibrillator, if available.
+
+(m)  “Bed rails” - Adjustable metal or rigid plastic bars that attach to the bed. They are available in a variety of types, shapes, and sizes ranging from full to one-half, one-quarter, or one-eighth lengths. Also, some bed rails are not designed as part of the bed by the manufacturer and may be installed on or used along the side of a bed. Examples of bed rails include, but are not limited to: side rails, bed side rails, and safety rails; and grab bars and assist bars.
+
+(n) “Cardiopulmonary resuscitation (CPR)” - Any medical intervention used to restore circulatory and/or respiratory function that has ceased.
+
+(o) “Clinically significant” - Refers to effects, results, or consequences that materially affect or are likely to affect an individual’s physical, mental, or psychosocial well-being either positively by preventing, stabilizing, or improving a condition or reducing a risk, or negatively by exacerbating, causing, or contributing to a symptom, illness, or decline in status.
+
+(p) “Code status” – Refers to the level of medical interventions a person wishes to have started if their heart or breathing stops.
+
+(q) "Combination facility" - A facility which provides more than one level of care and is licensed under one license, e.g., general hospital and skilled nursing facility, skilled nursing facility, and assisted living facility.
+
+(r) "Communicable" - Conditions that are capable of being transmitted from one person to another. For reporting purposes, nursing facilities shall refer to the Notifiable Diseases on the Alabama Department of Public Health website at Communicable Diseases ׀ Alabama Department of Public Health (ADPH): www.alabamapublichealth.gov/bcd
+
+(s) “Comprehensive assessment” - Includes the completion of the Minimum Data Set (MDS) as well as the Care Area Assessment (CAA) process, followed by the development and/or review of the comprehensive care plan. Comprehensive MDS assessments include Admission, Annual, Significant Change in Status Assessment, and Significant Correction to Prior Comprehensive Assessment.
+
+(t) “Continence” - Refers to any void that occurs voluntarily, or as the result of prompted, assisted, or scheduled use of the bathroom.
+
+(u) “Covered individual” - Anyone who is an owner, operator, employee, manager, agent, or contractor of the facility.
+
+(v) “Dialysis facility” - An entity that provides outpatient maintenance dialysis services or home dialysis training and support services, or both.
+
+(w) "Dentist" - A person currently licensed to practice dentistry in Alabama under the provisions of current state statutes.
+
+(x) “Director of Food and Nutrition Services/Dietary Manager" - An individual who is an employee, and if not a qualified dietitian, is one who:
+
+1) Is a graduate of a dietary manager's training program, approved by the Dietary Manager's Association, or
+
+2) Is a graduate of a dietetic technician program approved by the American Dietetic Association, or
+
+3) Is a graduate from a college or university who has received a B.S. degree in the field of dietetics, food and nutrition or food service management which included course work in diet therapy and quantity food production, or
+
+4) Has similar national certification for food service management and safety from a national certifying body (Servsafe, the food safety manager program is accredited by the American National Standards Institute and would meet the requirement of food service management).
+
+(y) “Discharge Planning”- A process that generally begins on admission and involves identifying each resident’s discharge goals and needs, developing and implementing interventions to address them, and continuously evaluating them throughout the resident’s stay to ensure a successful discharge.
+
+(z) “Do Not Resuscitate (DNR) Order” - Refers to a medical order issued by a physician or other authorized non-physician practitioner that directs healthcare providers not to administer CPR in the event of cardiac or respiratory arrest. Existence of an advance directive does not imply that a resident has a DNR order. The medical record should show evidence of documented discussions leading to a DNR order.
+
+(aa) “Experimental research” - The development, testing, and use of a clinical treatment, such as an investigational drug or therapy that has not yet been approved by the federal Food and Drug Administration (FDA) or medical community as effective and conforming to accepted medical practice.
+
+(bb) “Exploitation” - Taking advantage of a resident for personal gain, through the use of manipulation, intimidation, threats, or coercion.
+
+(cc) “Facility-Initiated transfer or discharge”- A transfer or discharge which the resident objects to, or did not originate through a resident’s verbal or written request, and/or is not in alignment with the resident’s stated goals for care and preferences.
+
+(dd) “Fall” - Refers to unintentionally coming to rest on the ground, floor, or other lower level, but not as a result of an overwhelming external force (e.g., resident pushes another resident). An episode where a resident lost his/her balance and would have fallen, if not for another person or if he or she had not caught him/herself, is considered a fall. A fall without injury is still a fall. Unless there is evidence suggesting otherwise, when a resident is found on the floor, a fall is considered to have occurred (refer to Resident Assessment Instrument User’s Manual. Version 3.0, Chapter 3, page J-27).
+
+(ee) “Finding” - A determination made by the state that validates allegations of abuse, neglect, exploitation, mistreatment of residents, or misappropriation of their property.
+
+(ff) “Fully sprinklered” – A long term care facility that has all areas sprinkled in accordance with National Fire Protection Association 13 “Standard for the Installation of Sprinkler Systems” without the use of waivers of the Fire Safety Code.
+
+(gg) "Governing body" - Owner(s), hospital association, county hospital board, board of directors, board of trustees, or any other comparable designation of an individual or group of individuals who have the purpose of owning, acquiring, constructing, equipping, operating, and/or maintaining a nursing facility and exercising control over the affairs of said nursing facility.
+
+(hh) “Hazards” - Elements of the resident environment that have the potential to cause injury or illness. “Hazards over which the facility has control” are those hazards in the resident environment where reasonable efforts by the facility could influence the risk for resulting injury or illness. “Free of accident hazards as is possible” refers to being free of accident hazards over which the facility has control.
+
+(ii) “Healthcare decision-making capacity” - Possessing the ability (as defined by state law) to make decisions regarding healthcare and related treatment choice.
+
+(jj) “Healthcare provider” - Includes a physician, physician assistant, or nurse practitioner. The term also includes a qualified dietitian or other qualified nutrition professional who is acting within their state scope of practice and to whom the attending physician has delegated tasks suitable for dietitians.
+
+(kk) “Highest practicable physical, mental, and psychosocial well-being” - The highest possible level of functioning and well-being, limited by the individual’s recognized pathology and normal aging process. Highest practicable is determined through the comprehensive resident assessment and by recognizing and competently and thoroughly addressing the physical, mental, or psychosocial needs of the individual.
+
+(ll) “Homelike environment”- Is one that de-emphasizes the institutional character of the setting, to the extent possible, and allows the resident to use those personal belongings that support a homelike environment. A determination of “homelike” should include the resident’s opinion of the living environment.
+
+(mm) “Home dialysis” - Dialysis performed at home by an end-stage renal disease (ESRD) patient or caregiver who has completed an appropriate course of training as described in §494.100(a) of this part.
+
+(nn) "Hospital" - A facility as defined in the Rules of Alabama State Committee of Public Health, Chapter 420-5-7.
+
+(oo) “In a language that the resident understands” means verbally, in writing, and in a language that is clear and understandable to the resident and/or his or her representative.
+
+(pp) "Independent clinical laboratory" - A facility as defined in the Rules of Alabama State Committee of Public Health, Chapter 420-5-8.
+
+(qq) “Injuries of unknown source” – An injury should be classified as an “injury of unknown source” when all of the following criteria are met: The source of the injury was not observed by any person; and the source of the injury could not be explained by the resident; and the injury is suspicious because of the extent of the injury or the location of the injury (e.g., the injury is located in an area not generally vulnerable to trauma) or the number of injuries observed at one particular point in time or the incidence of injuries over time.
+
+(rr) “Inpatient rehabilitation facility (IRF)”- Freestanding rehabilitation hospitals or rehabilitation units in acute care hospitals that serve an inpatient population requiring intensive services for treatment.
+
+(ss) “Intellectual disability (ID)” - An individual is considered to have ID if he or she has:
+
+1) A level of retardation (mild, moderate, severe or profound) described in the American Association on Intellectual’s Disability Manual on Classification in Intellectual Disability (1983); or
+
+2) A related condition as defined by §435.1010 of the Code of Federal Regulations.
+
+(tt) “Interventions” - Actions, treatments, procedures, or activities designed to meet an objective.
+
+(uu) “Intravenous (IV) therapy” - the administration of parenteral fluids or medications through an IV catheter to treat a condition.
+
+(vv) “Involuntary seclusion” - Separation of a resident from other residents or from her/his room or confinement to her/his room (with or without roommates) against the resident’s will, or the will of the resident representative.
+
+(ww) “Local contact agency” - Refers to each state’s designated community contact agencies that can provide individuals with information about community living options and available support and services. These local contact agencies may be a single entry point agency, such as an Aging and Disability Resource Center (ADRC), an Area Agency on Aging (AAA), a Center for Independent Living (CIL), or other state designated entities.
+
+(xx) "License" - The document issued by the State Committee of Public Health and signed by the State Health Officer. The license shall constitute the authority to receive residents and perform the services included within the scope of the applicable rules. The license shall be posted in a conspicuous place on the premises.
+
+(yy) “Licensed health professional” - A licensed health professional is a physician; physician assistant; nurse practitioner; physical, speech, or occupational therapist; physical or occupational therapy assistant; registered professional nurse; licensed practical nurse; or licensed or certified social worker; or registered respiratory therapist or certified respiratory therapy technician.
+
+(zz) "Licensed practical nurse" - A person currently licensed in the state of Alabama in accordance with the Code of Alabama.
+
+(aaa) "Licensee" - The individual owner, partnership, corporation, association, city, county, or other organization to whom the license is issued and upon whom rests the responsibility for compliance with these rules.
+
+(bbb) "Long term care" - Prolonged care of residents in licensed institutions and/or organized departments within a licensed institution where the average length of resident stay is 25 days or longer.
+
+(ccc) “Long term care Hospital (LTCH)”- Are certified as acute-care hospitals, but focus on patients who, on average, stay more than 25 days. Many of the patients in LTCHs are transferred there from an intensive or critical care unit. LTCHs specialize in treating patients who may have more than one serious condition, but who may improve with time and care, and return home.
+
+(ddd) “Major modification” – The modification of more than 50 percent, or more than 4.500 square feet, of the smoke compartment.
+
+(eee) “Manual method” - To hold or limit a resident’s voluntary movement by using body contact as a method of physical restraint.
+
+(fff) "May" - Indicates permission.
+
+(ggg) “Medical staff" - Licensed physicians, osteopaths, and dentists who are privileged by agreement with the licensee to attend to residents within the institution.
+
+(hhh) “Medication assistant, certified (MAC)” - A medication assistant, certified through an Alabama State Board of Nursing approved program and the Medication Assistant Certification Exam (MACE) may perform limited medication administration tasks in a licensed healthcare facility other than a mental health residential community program or K-12 grade school program.
+
+(iii) "Medication assisted treatment” (MAT) - The use of medications, in combination with counseling and behavioral therapies, to provide a “whole-patient” approach to the treatment of substance use disorders. (From the Substance Abuse and Mental Health Services Administration [SAMHSA]).
+
+(jjj) “Medical symptom” - An indication or characteristic of a medical, physical, or psychological condition.
+
+(kkk) "Medicine or drug room" - A specific area, not subject to licensure by the Alabama State Board of Pharmacy, in a licensed nursing facility, used for the purpose of storing and/or preparing medications for administration and equipment necessary to administer medications to the residents of that facility.
+
+(lll) “Minimum data set (MDS)”- Is part of the U.S. federally mandated process for clinical assessment of all residents in Medicare or Medicaid-certified nursing homes. It is a core set of screening, clinical and functional status elements, including common definitions and coding categories, which forms the foundation of a comprehensive assessment.
+
+(mmm) “Misappropriation of resident property” - The deliberate misplacement, exploitation, or wrongful, temporary, or permanent use of a resident’s belongings or money without the resident’s consent.
+
+(nnn) “Mistreatment” - Inappropriate treatment or exploitation of a resident.
+
+(ooo) “Mobility” - All types of movement including walking, movement in a bed, transferring from a bed to a chair, all with or without assistance or moving about an area either with or without an appliance (chair, walker, cane, crutches, etc.).
+
+(ppp) “Must be seen” - For purposes of the visits required by §483.30(c)(1), means that the physician or non-physician practitioner (NPP) must make actual face-to-face contact with the resident, and at the same physical location, not via a telehealth arrangement. There is no requirement for this type of contact at the time of admission, since the decision to admit an individual to a nursing facility (whether from a hospital or from the individual’s own residence) generally involves physician contact during the period immediately preceding the admission.
+
+(qqq) “A need to alter treatment significantly” - A need to stop a form of treatment because of adverse consequences (such as an adverse drug reaction) or commence a new form of treatment to deal with a problem (for example, the use of any medical procedure, or therapy that has not been used on that resident before).
+
+(rrr) “Neglect” - The failure of the facility, its employees or service providers to provide goods and services to a resident that are necessary to avoid physical harm, pain, mental anguish or emotional distress.
+
+(sss) “Noninvasive ventilation (NIV)” - The administration of ventilatory support without using an invasive artificial airway (endotracheal tube or tracheostomy tube).
+
+(ttt) “Non-physician practitioner (NPP)” - A nurse practitioner (NP) or physician assistant (PA).
+
+(uuu) “Nurse aide” - Any individual providing nursing or nursing-related services to residents in a facility. This term may also include an individual who provides these services through an agency or under a contract with the facility, but is not a licensed health professional, a registered dietitian, or someone who volunteers to provide such services without pay. Nurse aides do not include those individuals who furnish services to residents only as paid feeding assistants as defined in § 488.301.
+
+(vvv) “Nurse practitioner (NP)” - A registered professional nurse currently licensed to practice in the state, operating pursuant to a valid collaborative practice agreement with a licensed physician, and who meets the state’s requirements governing the qualification of NPs who:
+
+1) Is currently certified as a primary care NP by the American Nurses Association or by the National Board of Pediatric Nurse Practitioners and Associates; or
+
+2) Has satisfactorily completed a formal 1 academic year educational program that:
+
+a) Prepares registered nurses to perform an expanded role in the delivery of primary care;
+
+b) Includes at least 4 months (in the aggregate) of classroom instruction and a component of supervised clinical practice; and
+
+c) Awards a degree, diploma, or certificate to persons who successfully complete the program; or
+
+3) Has successfully completed a formal educational program (for preparing registered nurses to perform an expanded role in the delivery of primary care) that does not meet the requirements above and has been performing an expanded role in the delivery of primary care for a total of 12 months during the 18-month period immediately preceding September 22, 2006.
+
+(www) “Nursing facility” – A business entity that is engaged in providing housing, meals, and care to sick or disabled individuals who require, on a daily basis or more frequently, medical care, nursing care, or inpatient or outpatient rehabilitation services or other healthcare services required by the resident. This definition shall not include any business, operation, or facility that is exempt from licensure pursuant to Alabama law, nor shall it include any business, operation, or facility that is
+
+(1) licensed by the Alabama State Committee of Public Health as another kind of facility, and
+
+(2) functioning within the scope of applicable law and administrative rules.
+
+(xxx) “Nursing graduate” – Refer to the Alabama Board of Nursing Administrative Code, Chapter 610-X-4-.04, the use of the title Nursing Graduate-PN Program (NG-PNP) or Nursing Graduate-RN Program (NG-RNP).
+
+(yyy) “Nutritional status” - Includes both nutrition and hydration status.
+
+(zzz) “Nutritional supplements” - Products that are used to complement a resident’s dietary needs (e.g., calorie or nutrient dense drinks, total parenteral products, enteral products, and meal replacement products).
+
+(aaaa) “Orderly” - An uncluttered physical environment that is neat and well-kept.
+
+(bbbb) "Owner" - The person, partnership, corporation, association, city, county, or other entity who through asset ownership, lease, or sublease is entitled to responsibility for and control of operation of the facility.
+
+(cccc) “Palliative Care” - Patient and family-centered care that optimizes quality of life by anticipating, preventing, and treating suffering. Palliative care throughout the continuum of illness involves addressing physical, intellectual, emotional, social, and spiritual needs and to facilitate patient autonomy, access to information, and choice.
+
+(dddd) “Passive range of motion (ROM)” - The movement of a joint through the range of motion with no effort from the patient.
+
+(eeee) “Patient assessment data”- Standardized, publicly available information derived from a post-acute care provider’s patient/resident assessment instrument, e.g., Minimum Data Set (MDS), Outcome and Assessment Information Set (OASIS).
+
+(ffff) “Person-centered care” - To focus on the resident as the locus of control and support the resident in making their own choices and having control over their daily lives.
+
+(gggg) “Persons with Related Conditions” - Persons with related conditions means individuals who have a severe, chronic disability that meets all the following conditions:
+
+1) It is attributable to:
+
+a) Cerebral palsy or epilepsy; or
+
+b) Any other condition, other than a mental illness, found to be closely related to ID because this condition results in impairment of general intellectual functioning or adaptive behavior similar to that of mentally retarded persons and requires treatment or services similar to those required for these persons.
+
+2) It is manifested before the person reaches age 22.
+
+3) It is likely to continue indefinitely.
+
+4) It results in substantial functional limitations in three or more of the following areas of major life activity:
+
+a) Self-care.
+
+b) Understanding and use of language.
+
+c) Learning.
+
+d) Mobility.
+
+e) Self-direction.
+
+f) Capacity for independent living.
+
+(hhhh) "Pharmacist" - A person currently licensed to practice pharmacy in Alabama under the provisions contained in current state statutes and rules of the Alabama State Board of Pharmacy.
+
+(iiii) "Pharmacist consultant" - A person currently licensed and registered by the Alabama State Board of Pharmacy to provide consultative services as defined by current state statutes and rules of the Alabama State Board of Pharmacy.
+
+(jjjj) "Pharmacy" - A place licensed by the Alabama State Board of Pharmacy in which prescriptions, drugs, medicines, chemicals, and poisons are sold, offered for sale, compounded or dispensed, and shall include all places whose title may imply the sale, offering for sale, compounding or dispensing of prescription drugs, medicines, chemicals, or poisons or the storage of such items.
+
+(kkkk) “Physical restraint” - Any manual method, physical or mechanical device, equipment, or material that meets all of the following criteria:
+
+1) Is attached or adjacent to the resident’s body;
+
+2) Cannot be removed easily by the resident; and
+
+3) Restricts the resident’s freedom of movement or normal access to his/her body.
+
+(llll) “Physician assistant” - A person who is currently licensed by the Alabama State Board of Medical Examiners as a physician assistant, operating pursuant to a valid supervisory agreement with a licensed physician, who:
+
+1) Is currently certified by the National Commission on Certification of Physician Assistants to assist physicians; or
+
+2) Has satisfactorily completed a program for preparing physician’s assistants that was at least 1 academic year in length; consisted of supervised clinical practice and at least 4 months (in the aggregate) of classroom instruction directed toward preparing students to deliver healthcare; and was accredited by the American Medical Association’s Committee on Allied Health Education and Accreditation; or
+
+3) Has satisfactorily completed a formal educational program (for preparing physician assistants) that does not meet the requirements above and has been assisting physicians for a total of 12 months during the 18-month period that ended on December 31, 1986.
+
+(mmmm) “Physician orders for life-sustaining treatment (POLST) paradigm form” - A form designed to improve patient care by creating a portable medical order form that records patients’ treatment wishes so that emergency personnel know what treatments the patient wants in the event of a medical emergency, taking the patient's current medical condition into consideration. A POLST paradigm form is not an advance directive.
+
+(nnnn) “Position change alarms” – Alerting devices intended to monitor a resident’s movement. The devices emit an audible signal when the resident moves in a certain way. Types of position change alarms include chair and bed sensor pads, bedside alarmed mats, alarms clipped to a resident’s clothing, seatbelt alarms, and infrared beam motion detectors. Position change alarms do not include alarms intended to monitor for unsafe wandering such as door or elevator alarms.
+
+(oooo) “Preadmission screening and resident review (PASARR)” – A federal requirement to help ensure that individuals who have a mental disorder (MD) or intellectual disabilities (IDs) are not inappropriately placed in nursing homes for long term care. PASARR requires all applicants to a Medicaid-certified nursing facility:
+
+1) Be evaluated for a serious mental disorder and/or intellectual disability;
+
+2) Be offered the most appropriate setting for their needs (in the community, a nursing facility, or acute care setting); and
+
+3) Receive the services they need in those settings.
+
+(pppp) “Pressure ulcer/injury (PU/PI)” - Localized damage to the skin and/or underlying soft tissue usually over a bony prominence or related to a medical or other device. A pressure injury will present as intact skin and may be painful. A pressure ulcer will present as an open ulcer, the appearance of which will vary depending on the stage and may be painful. The injury occurs as a result of intense and/or prolonged pressure or pressure in combination with shear. Soft tissue damage related to pressure and shear may also be affected by skin temperature and moisture, nutrition, perfusion, co-morbidities, and condition of the soft tissue.
+
+(qqqq) The following definitions apply to pressure ulcers and/or pressure injuries described above in (pppp):
+
+1) Avoidable/unavoidable
+
+a) “Avoidable” means that the resident developed a PU/PI, and that the facility did not do one or more of the following:
+
+(i) Evaluate the resident’s clinical condition and risk factors;
+
+(ii) Define and implement interventions that are consistent with resident needs, resident goals, and professional standards of practice;
+
+(iii) Monitor and evaluate the impact of the interventions; or
+
+(iv) Revise the interventions as appropriate.
+
+b) “Unavoidable” means that the resident developed a PU/PI even though the facility had;
+
+(i) Evaluated the resident’s clinical condition and risk factors;
+
+(ii) Defined and implemented interventions that are consistent with resident needs, goals, and professional standards of practice;
+
+(iii) Monitored and evaluated the impact of the interventions; and
+
+(iv) Revised the approaches as appropriate.
+
+2) Colonized/infected
+
+a) “Colonized” refers to the presence of micro-organisms on the surface or in the tissue of a wound without the signs and symptoms of an infection.
+
+b) “Infected” refers to the presence of micro-organisms in sufficient quantity to overwhelm the defenses of viable tissues and produce the signs and symptoms of infection.
+
+3) Debridement - The removal of devitalized/necrotic tissue and foreign matter from a wound to improve or facilitate the healing process. Debridement methods may include a range of treatments such as the use of enzymatic dressings to surgical debridement in order to remove tissue or matter from a wound to promote healing.
+
+4) Eschar/slough
+
+a) “Eschar” is dead or devitalized tissue that is hard or soft in texture; usually black, brown, or tan in color, and may appear scab-like. Necrotic tissue and eschar are usually firmly adherent to the base of the wound and often the sides/edges of the wound.
+
+b) “Slough” is non-viable yellow, tan, gray, green, or brown tissue; usually moist, can be soft, stringy, and mucinous in texture. Slough may be adherent to the base of the wound or present in clumps throughout the wound bed.
+
+5) Exudate is any fluid that has been forced out of the tissues or its capillaries because of inflammation or injury. It may contain serum, cellular debris, bacteria, and leukocytes.
+
+a) “Purulent exudate/drainage/discharge” is any product of inflammation that contains pus (e.g., leukocytes, bacteria, and liquefied necrotic debris).
+
+b) “Serous drainage or exudate” is watery, clear, or slightly yellow/tan/pink fluid that has separated from the blood and presents as drainage.
+
+6) Friction/Shearing
+
+a) “Friction” is the mechanical force exerted on skin that is dragged across any surface.
+
+b) “Shearing” occurs when layers of skin rub against each other or when the skin remains stationary, and the underlying tissue moves and stretches and angulates or tears the underlying capillaries and blood vessels causing tissue damage.
+
+7) Granulation tissue - The pink-red moist tissue that fills an open wound when it starts to heal. It contains new blood vessels, collagen, fibroblasts, and inflammatory cells.
+
+8) Tunnel/Sinus Tract/Undermining - The terms tunnel and sinus tract are often used interchangeably.
+
+a) A “tunnel” is a passageway of tissue destruction under the skin surface that has an opening at the skin level from the edge of the wound.
+
+b) A “sinus tract” is a cavity or channel underlying a wound that involves an area larger than the visible surface of the wound.
+
+c) “Undermining” is the destruction of tissue or ulceration extending under the skin edges (margins) so that the pressure ulcer is larger at its base than at the skin surface. Undermining often develops from shearing forces and is differentiated from tunneling by the larger extent of the wound edge involved and the absence of a channel or tract extending from the pressure ulcer under the adjacent intact skin.
+
+(rrrr) “Psychosocial adjustment difficulty” - The development of emotional and/or behavioral symptoms in response to an identifiable stressor(s) that have not been the resident’s typical response to stressors in the past or an inability to adjust to stressors as evidenced by chronic emotional and/or behavioral symptoms. (Adapted from Diagnostic and Statistical Manual of Mental Disorders - Fifth edition. 2013, American Psychiatric Association.)
+
+(ssss) "Qualified dietetic consultant" - A person who is eligible for registration by the Commission on Dietetic Registration (CDR), has at least 1 year of full-time experience in the dietetic service of a healthcare institution in a supervisory capacity, or has satisfactorily completed the test for registration administered by CDR and meets the annual requirements in continuing education required by CDR.
+
+(tttt) "Qualified dietitian" – A person currently licensed in the state of Alabama in accordance with the provisions contained in current state statutes as governed by the Alabama Board of Examiners for Dietetic/Nutrition Practice.
+
+(uuuu) “Qualified therapist” – Professional staff, licensed, certified or registered to provide specialized therapy and/or rehabilitative services in accordance with state laws. Includes: Physical, occupational, and respiratory therapists and speech-language pathologists.
+
+(vvvv) “Quality of life” - An individual’s “sense of well-being, level of satisfaction with life and feeling of self-worth and self-esteem. For nursing home residents, this includes a basic sense of satisfaction with oneself, the environment, the care received, the accomplishments of desired goals, and control over one’s life.”
+
+(wwww) “Quarterly review assessment” - Is a required, non-comprehensive assessment pursuant to the Omnibus Budget Reconciliation Act of 1987 (OBRA ’87). It must be completed at least every 92 days following a previous OBRA assessment of any type. It is used to track a resident’s status between comprehensive assessments to ensure critical indicators of gradual change in a resident’s status are monitored. As such, not all MDS items appear on the quarterly assessment.
+
+(xxxx) “Range of motion (ROM)”- The full movement potential of a joint.
+
+(yyyy) “Reasonable access” - Telephones, computers and other communication devices are easily accessible to residents and are adapted to accommodate resident’s needs and abilities, such as hearing or vision loss.
+
+(zzzz) “Reasonable accommodation of resident needs and preferences” - The facility’s efforts to individualize the resident’s physical environment.
+
+(aaaaa) “Recapitulation of stay”- A concise summary of the resident’s stay and course of treatment in the facility.
+
+(bbbbb) “Reconciliation of medications”- A process of comparing pre-discharge medications to post-discharge medications by creating an accurate list of both prescription and over the counter medications that includes the drug name, dosage, frequency, route, and indication for use for the purpose of preventing unintended changes or omissions at transition points in care.
+
+(ccccc) "Registered nurse" - A person registered and currently licensed in the state of Alabama in accordance with the provisions contained in current state statutes.
+
+(ddddd) "Rehabilitation" - An organized or well-defined program of therapeutics designed to help residents overcome physical, social, vocational, or economic limitations as a result of a disability. Rehabilitation includes helping residents to reach the highest functional level of physical, psychological and socio-economic adjustment compatible with their disability.
+
+(eeeee) “Rehabilitative services for MD or ID” - Refers to those services of lesser frequency or intensity to be implemented by all levels of nursing facility staff that come into contact with any resident who has a mental disorder or an intellectual disability. These services are necessary regardless of whether or not they are specified in the PASARR Level II documents and whether or not the resident requires additional services to be provided or arranged for by the state.
+
+(fffff) "Resident" - A person admitted to a nursing facility by and upon the order of a physician.
+
+(ggggg) "Resident activities consultant" - A person who:
+
+1) Is registered or meets requirements for registration as a professional level therapeutic recreation specialist by a recognized accrediting body; or
+
+2) Is a qualified occupational therapist or occupational therapy assistant; or
+
+3) Has 2 years of experience in a social or recreational program within the past 5 years, 1 year of which was full time in a resident activities program in a healthcare setting; or
+
+4) Has completed a training course approved by the state.
+
+(hhhhh) "Resident activities coordinator" - A person who is registered or meets the requirements for a resident activities consultant or a person who serves under the supervision of a qualified resident activities consultant or has the equivalent of 2 years of full-time experience, under the supervision of a qualified resident activities consultant.
+
+(iiiii) “Resident assessment instrument (RAI)” - Consists of three basic components: MDS version 3.0; CAA process; and the RAI utilization guidelines. The utilization of these components of the RAI yields information about a resident’s functional status, strengths, weaknesses, and preferences, as well as offering guidance on further assessment once problems have been identified.
+
+(jjjjj) “Resident representative” - May mean any of the following:
+
+1) An individual chosen by the resident to act on behalf of the resident to support the resident in decision-making; access medical, social, or other personal information of the resident; manage financial matters; or receive notifications; or
+
+2) A person authorized by state or federal law (including but not limited to agents under power of attorney, representative payees, and other fiduciaries) to act on behalf of the resident in order to support the resident in decision-making; access medical, social, or other personal information of the resident; manage financial matters; or receive notifications; or
+
+3) Legal representative, as used in section 712 of the Older Americans Act; or
+
+4) The court-appointed guardian or conservator of a resident.
+
+Nothing in this rule is intended to expand the scope of authority of any resident representative beyond that authority specifically authorized by the resident, state or federal law, or a court of competent jurisdiction.
+
+(kkkkk) “Respiratory therapy service” - Services that are provided by a qualified professional (respiratory therapists, respiratory nurse) for the assessment, treatment, and monitoring of residents with deficiencies or abnormalities of pulmonary function (See, 42 CFR §483.65, Specialized Rehabilitative Services).
+
+(lllll) “Serious bodily injury” - An injury involving extreme physical pain; involving substantial risk of death; involving protracted loss or impairment of the function of a bodily member, organ, or mental faculty; requiring medical intervention such as surgery, hospitalization, or physical rehabilitation; or an injury resulting from criminal sexual abuse (See, 42 U.S.C. § 1397j(19)(A) and 42 U.S.C. § 1397j(19)(B)).
+
+(mmmmm) “Sexual abuse” - Non-consensual sexual contact of any type with a resident.
+
+(nnnnn) "Shall" - Mandatory requirements.
+
+(ooooo) “Significant change in status assessment (SCSA)” – A comprehensive assessment that must be completed when the Interdisciplinary Team (IDT) has determined that a resident meets the significant change guidelines for either major improvement or decline.
+
+(ppppp) “Significant Change” - A major decline or improvement in a resident’s status that 1) will not normally resolve itself without intervention by staff or by implementing standard disease-related clinical interventions; the decline is not considered self-limiting (NOTE: Self-limiting is when the condition will normally resolve itself without further intervention or by staff implementing standard clinical interventions to resolve the condition.); 2) impacts more than one area of the resident’s health status; and 3) requires interdisciplinary review and/or revision of the care plan.
+
+(qqqqq) "Social service consultant" - An individual who meets the requirements of and is certified by the State of Alabama Board of Social Work Examiners.
+
+(rrrrr) "Social service designee" - A person employed by a facility with less than 120 beds on a full-time basis to meet the social service needs of residents. These persons must have a minimum of a G.E.D. or High School Diploma and have experience in dealing with the public.
+
+(sssss) "Social worker" - A person who has either a Baccalaureate of Social Work or Master of Social Work degree and is licensed in accordance with the Code of Alabama.
+
+(ttttt) “Special focus facility” (SFF) – A federally certified nursing facility that has been identified as one with a noteworthy history of poor performance and is involuntarily enrolled in a special program with increased oversight and enhanced enforcement activity designed to stimulate improvements in quality of care and quality of life. Once selected as an SFF, the Alabama Department of Public Health conducts twice the number of standard surveys and applies progressive enforcement until the nursing home either (a) graduates from the SFF program or (b) their provider agreement with Medicare/Medicaid is terminated.
+
+(uuuuu) “Specialized services for MD or ID” - The services specified by the state that exceed the services ordinarily provided by the nursing facility (NF) under its per diem rate. These services must be provided or arranged by the state and could include hiring additional staff or contractors such as qualified mental health/intellectual disability professionals. When specialized services are combined with services provided by the NF, the result is a continuous and aggressive implementation of an individualized plan of care for individuals with MD or ID. The resident’s Level II PASARR identifies the specialized services required by the resident.
+
+(vvvvv) “Speech, language or other functional communication systems” - The resident’s ability to effectively communicate requests, needs, opinions, and urgent problems; to express emotion, to listen to others and to participate in social conversation whether in speech, writing, gesture, behavior, or a combination of these (e.g., a communication board or electronic augmentative communication device).
+
+(wwwww) “State Plan” – The Alabama Medicaid Agency State Plan.
+
+(xxxxx) “Student nurse apprentice” - A nursing student who is engaged in a registered apprenticeship, pursuant to the Alabama Industry Recognized and Registered Apprenticeship Program Act and has obtained an Alabama State Board of Nursing issued permit.
+
+(yyyyy) “Supervision/adequate supervision” - An intervention and means of mitigating the risk of an accident. Facilities are obligated to provide adequate supervision to prevent accidents. Adequate supervision is determined by assessing the appropriate level and number of staff required, the competency and training of the staff, and the frequency of supervision needed. This determination is based on the individual resident’s assessed needs and identified hazards in the resident environment. Adequate supervision may vary from resident to resident and from time to time for the same resident.
+
+(zzzzz) “Terminally ill” - The individual has a medical prognosis that his or her life expectancy is 6 months or less if the illness runs its normal course. (42 CFR §418.3)
+
+(aaaaaa) “Therapeutic diet” - A diet ordered by a physician or other delegated provider that is part of the treatment for a disease or clinical condition, to eliminate, decrease, or increase certain substances in the diet (e.g., sodium or potassium), or to provide mechanically altered food when indicated.
+
+(bbbbbb) “Therapeutic leave”- Absences for purposes other than required hospitalization.
+
+(cccccc) “Total health status” - Includes functional status, nutritional status, rehabilitation and restorative potential, ability to participate in activities, cognitive status, oral health status, psychosocial status, and sensory and physical impairments.
+
+(dddddd) "Training and Abuse Registry" - The Alabama Department of Public Health shall establish and maintain such registry. The registry shall provide for the inclusion of specific documented findings by the Alabama Department of Public Health of resident neglect, abuse, exploitation, mistreatment, or misappropriation of resident property by any individual used by a nursing facility, as well as any brief statement of the individual disputing the findings. In the case of inquiries to the registry concerning an individual listed in the registry, any information disclosed concerning such a finding shall also include disclosure of any such statement in the registry relating to the finding or a clear and accurate summary of such a statement. Individuals must be notified in writing prior to the inclusion of findings in the registry and allowed the opportunity for a hearing in the event the individual disputes the findings.
+
+1. Nurse Aide Training. The names and addresses of all nurse aides who attended an approved training program and who have successfully passed the approved competency evaluation will be included on the registry. The only exception of the requirement for attendance at an approved training program is those nurses' aides who are hired by a nursing facility prior to July 1, 1989, and who successfully pass the approved competency evaluation prior to January 1, 1990.
+
+(eeeeee) “Transfer and discharge” - Includes movement of a resident to a bed outside of the certified facility whether that bed is in the same physical plant or not. “Transfer and discharge” does not refer to movement of a resident to a bed within the same certified facility. (See, 42 CFR §483.5). Specifically, transfer refers to the movement of a resident from a bed in one certified facility to a bed in another certified facility when the resident expects to return to the original facility. Discharge refers to the movement of a resident from a bed in one certified facility to a bed in another certified facility or other location in the community, when return to the original facility is not expected.
+
+(ffffff) “Transfer” – The resident’s ability to move between surfaces to/from: bed, chair, wheelchair, and standing positions. (Excludes to/from bath/toilet.)
+
+(gggggg) “Trauma” - Results from an event, series of events, or set of circumstances that is experienced by an individual as physically or emotionally harmful or life threatening and that has lasting adverse effects on the individual’s functioning and mental, physical, social, emotional, or spiritual well-being.
+
+(hhhhhh) “Trauma-informed care” - An approach to delivering care that involves understanding, recognizing, and responding to the effects of all types of trauma. A trauma-informed approach to care delivery recognizes the widespread impact, and signs and symptoms of trauma in residents, and incorporates knowledge about trauma into care plans, policies, procedures, and practices to avoid re-traumatization. Adapted from: SAMHSA’s Concept of Trauma and Guidance for a Trauma-Informed Approach, https://store.samhsa.gov/system/files/sma14-4884.pdf.
+
+(iiiiii) “Treatment” - Medical care, nursing care, and interventions provided to maintain or restore health and well-being, improve functional level, or relieve symptoms.
+
+(jjjjjj) “Teletype (TTY) and Telecommunications Device for the Deaf TDD)” - Acronyms used interchangeably to refer to any type of text-based telecommunications equipment used by a person who does not have enough functional hearing to understand speech, even with amplification.
+
+(kkkkkk) “Tube feeding” - The delivery of nutrients through a feeding tube directly into the stomach, duodenum, or jejunum. It is also referred to as an enteral feeding.
+
+(llllll) “Urinary incontinence” - The involuntary loss or leakage of urine.
+
+(mmmmmm) “Utilization Guidelines” - Provide instructions for when and how to use the RAI. The Utilization Guidelines are also known as the Long-Term Care Facility Resident Assessment Instrument 3.0 User’s Manual.
+
+(nnnnnn) “Ventilator assisted individual (VAI)” - Requires mechanical aid for breathing to augment or replace spontaneous ventilatory efforts to achieve medical stability or maintain life.
+

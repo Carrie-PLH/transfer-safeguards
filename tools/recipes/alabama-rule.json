@@ -1,0 +1,50 @@
+{
+  "recipe_version": 1,
+  "state": "alabama-rule",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Alabama Administrative Code, Rule 420-5-10-.07, Admission, Transfer, and Discharge (Alabama State Board of Health) — captured from the code site's GraphQL API",
+      "url": "https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.07%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D",
+      "source_date": "history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026",
+      "transport": "curl",
+      "extractor": "json-doc",
+      "scope": ["data.document.idText", "data.document.title", "data.document.author", "data.document.authority", "data.document.history", "data.document.description"],
+      "filters": ["trim-lines", "collapse-blank-runs"],
+      "notes": "Recipe written 2026-11-30 for tools/packets/alabama-packet-rule.txt, which had none since 2026-08-30, so no pass could re-read it (FA-Q-20261105-04). The code site at admincode.legislature.state.al.us renders its pages only to a scripted client; the page's own script reads this GraphQL endpoint, which returns the rule as JSON. Tested 2026-11-30: it answers plain curl with no user-agent and no Accept header, so neither is set. json-doc reads six fields in order: the rule number, title, author, authority and history as plain strings, then description, the rule text, as HTML. THE IDENTIFIER WILL ROTATE. The sha256Hash in the address is the site's persisted-query identifier, not a location of the document. The 2026-08-30 capture used b72bac93737153227218ba9055454a07afe68f2d; by 2026-11-30 that returned {\"errors\":[{\"message\":\"PersistedQueryNotFound\"}]} and the site was sending c52429b25c0c23d9715df4c725c8d9770207fedb. When it rotates again this recipe fails at the first scope path, on all four sources at once. That is capture drift, not the rule moving. To re-establish it, open https://admincode.legislature.state.al.us/administrative-code/420-5-10-.07 in a browser and read the publicCode request the page makes; its extensions parameter carries the current identifier. Put it in all four addresses. What this recipe exists to catch: the Board repealed and replaced all of Chapter 420-5-10 effective November 14, 2026, moving transfer and discharge from Rule .06 to Rule .07 with new wording, and for sixteen days nothing noticed, because the supplement had no recipe. The repealed text is kept in tools/packets/alabama-packet-repealed.txt."
+    },
+    {
+      "n": 2,
+      "title": "Alabama Administrative Code, Rule 420-5-10-.05, Resident Rights (Alabama State Board of Health) — captured from the code site's GraphQL API",
+      "url": "https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.05%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D",
+      "source_date": "history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026",
+      "transport": "curl",
+      "extractor": "json-doc",
+      "scope": ["data.document.idText", "data.document.title", "data.document.author", "data.document.authority", "data.document.history", "data.document.description"],
+      "filters": ["trim-lines", "collapse-blank-runs"],
+      "notes": "Same endpoint, identifier and scope as source 1."
+    },
+    {
+      "n": 3,
+      "title": "Alabama Administrative Code, Rule 420-5-10-.02, Licensing and Administrative Procedures (Alabama State Board of Health) — captured from the code site's GraphQL API",
+      "url": "https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.02%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D",
+      "source_date": "history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026",
+      "transport": "curl",
+      "extractor": "json-doc",
+      "scope": ["data.document.idText", "data.document.title", "data.document.author", "data.document.authority", "data.document.history", "data.document.description"],
+      "filters": ["trim-lines", "collapse-blank-runs"],
+      "notes": "Same endpoint, identifier and scope as source 1."
+    },
+    {
+      "n": 4,
+      "title": "Alabama Administrative Code, Rule 420-5-10-.01, Definitions (Alabama State Board of Health) — captured from the code site's GraphQL API",
+      "url": "https://admincode.legislature.state.al.us/api/graphql?operationName=publicCode&variables=%7B%22number%22%3A%22420-5-10-.01%22%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%22c52429b25c0c23d9715df4c725c8d9770207fedb%22%2C%22version%22%3A1%7D%7D",
+      "source_date": "history: Repealed and New Rule: Published September 30, 2026; effective November 14, 2026",
+      "transport": "curl",
+      "extractor": "json-doc",
+      "scope": ["data.document.idText", "data.document.title", "data.document.author", "data.document.authority", "data.document.history", "data.document.description"],
+      "filters": ["trim-lines", "collapse-blank-runs"],
+      "notes": "Same endpoint, identifier and scope as source 1."
+    }
+  ]
+}
