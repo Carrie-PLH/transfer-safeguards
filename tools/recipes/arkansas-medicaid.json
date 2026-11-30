@@ -1,0 +1,27 @@
+{
+  "recipe_version": 1,
+  "state": "arkansas-medicaid",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Medical Assistance Program Manual Of Cost Reimbursement Rules For Long Term Care Facilities, title page and Chapter 6 (Instructions For Daily Midnight Census) — Arkansas Department of Human Services, Division of Medical Services",
+      "url": "https://humanservices.arkansas.gov/wp-content/uploads/Medical-Assistance-Program-Manual-of-Cost-Reimbursement-Rules-for-Long-Term-Care-Facilities-8.1.2022.pdf",
+      "source_date": "\"(July 1, 1999)\" \"(Last Revised 08/01/2022)\"",
+      "transport": "chrome",
+      "attended": true,
+      "extractor": "pdftotext-layout",
+      "pages": [
+        [
+          1,
+          1
+        ],
+        [
+          162,
+          163
+        ]
+      ],
+      "filters": [],
+      "notes": "Recipe written 2026-11-30 for tools/packets/arkansas-packet-medicaid.txt, captured by hand on 2026-09-19 and not re-readable by any pass (FA-Q-20261105-04). ATTENDED: humanservices.arkansas.gov returns a bare nginx 403 to curl on this file, re-tested 2026-11-30 with the pinned browser user-agent, so an unattended run cannot fetch it and prints ATTENDED-ONLY. A browser on the site's own origin reaches it. This recipe makes the method repeatable by a session with a browser; it does not put the source on the nightly rotation. To refresh: open https://humanservices.arkansas.gov/ in the browser, fetch this address from the page, take the SHA-256 there over the bytes received, hand the same bytes to disk, re-hash them, and run capture.py with --supply-file 1=<file> --supply-sha256 1=<hex>. On 2026-11-30 the file was 1,101,276 bytes, 163 pages, SHA-256 d67a863c949773e6ceb2c0fbcb06fd5d4cfc44b07cf21d8605f09b862df05fc5, Last-Modified 7 October 2024. Pages are two ranges because the supplement carries two parts that are not next to each other: PDF page 1, the title page, for the document's own dates, and PDF pages 162-163, which are Chapter 6 (printed 6-1 and 6-2), the last chapter and the only one naming a leave-of-absence or reserved-bed provision. The numbers are positions in this revision of the file. A new revision of the manual will have a different address (the filename carries 8.1.2022) and may have different page counts; if the title page stops reading \"(Last Revised 08/01/2022)\" or page 162 stops opening with the Chapter 6 heading, that is the manual being reissued, a finding about the source, and the ranges are to be re-read from the new file, not nudged until they fit."
+    }
+  ]
+}

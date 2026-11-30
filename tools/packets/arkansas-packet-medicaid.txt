@@ -1,15 +1,16 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
-STATE: arkansas
-SLUG: arkansas
-ASSEMBLED: 2026-09-19
-SUPPLEMENT: medicaid — the Department of Human Services' Medical Assistance Program Manual Of Cost Reimbursement Rules For Long Term Care Facilities, Chapter 6, the document's own bed-hold (leave of absence) payment provision.
+STATE: arkansas-medicaid
+ASSEMBLED: 2026-11-30
 
 CAPTURE NOTES:
-- SOURCE 1: transport WebFetch (the session's web-fetch tool), which returned the publisher's PDF bytes; extractor pdftotext -layout (poppler 26.07.0, this repository's pinned build); filters none; scope the title page (for the document's own dating) plus Chapter 6 of the manual (pages 6-1 to 6-2 as paginated in the document), which is the manual's last chapter and runs to the end of the document — the title page and Chapter 6 are not contiguous in the source and are each carried whole rather than spliced with any connecting text. humanservices.arkansas.gov returns a bare nginx 403 to curl on this file, over both HTTP/1.1 and HTTP/2, with and without a browser user-agent — the same host behavior already recorded in CLAUDE.md and the standing Arkansas packet for the department's File an Appeal page. The session's web-fetch tool retrieved the PDF where curl could not; this capture is therefore a last-resort transport under PROVENANCE.md: NOT RE-VERIFIABLE BY THE AUTOMATED PASS. The full document (introduction through chapter 6) was read in the same fetch before this supplement was cut down to the title page and Chapter 6; Chapter 6 is the manual's only chapter naming a leave-of-absence or reserved-bed provision, and no other chapter states one.
-- PENDING: a Department of Human Services or Division of Medical Services statement addressing readmission of a resident after a paid leave of absence ends (the manual's chapter 6 states the paid-leave allowance and the census coding for it, but no return/readmission provision was found in this document); confirmation of whether a newer revision of the manual has issued since the captured 08/01/2022 revision.
+- Captured by tools/capture.py from tools/recipes/arkansas-medicaid.json (recipe digest d07860d0699d). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text, with the one exception named in the next note.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Attended source(s) 1: those bytes were delivered once, by hand, out of a browser, so no later run can fetch them again and the sentence above does not hold for them. The artifact hash recorded for an attended source is a one-time witness of the bytes this extractor read -- taken in the page over the buffer that was delivered, and taken again on the delivered file, with both required to agree -- and not a digest a second run reproduces. It is not stable across serializations either: on a host that rewrites the DOM after load, two serializations of a single page load differ, which is why the hash has to cover the buffer actually delivered. The extracted text below is unaffected, because the scope selectors exclude that machinery -- it is the witness that cannot be reproduced, not the body.
+- SOURCE 1: transport chrome; extractor pdftotext-layout; pages 1-1, 162-163; attended; filters none (bytes obtained in an attended session and supplied from a file, sha256 d67a863c949773e6ceb2c0fbcb06fd5d4cfc44b07cf21d8605f09b862df05fc5, read by the extractor named here; a one-time witness, see the attended note above).
+  Recipe written 2026-11-30 for tools/packets/arkansas-packet-medicaid.txt, captured by hand on 2026-09-19 and not re-readable by any pass (FA-Q-20261105-04). ATTENDED: humanservices.arkansas.gov returns a bare nginx 403 to curl on this file, re-tested 2026-11-30 with the pinned browser user-agent, so an unattended run cannot fetch it and prints ATTENDED-ONLY. A browser on the site's own origin reaches it. This recipe makes the method repeatable by a session with a browser; it does not put the source on the nightly rotation. To refresh: open https://humanservices.arkansas.gov/ in the browser, fetch this address from the page, take the SHA-256 there over the bytes received, hand the same bytes to disk, re-hash them, and run capture.py with --supply-file 1=<file> --supply-sha256 1=<hex>. On 2026-11-30 the file was 1,101,276 bytes, 163 pages, SHA-256 d67a863c949773e6ceb2c0fbcb06fd5d4cfc44b07cf21d8605f09b862df05fc5, Last-Modified 7 October 2024. Pages are two ranges because the supplement carries two parts that are not next to each other: PDF page 1, the title page, for the document's own dates, and PDF pages 162-163, which are Chapter 6 (printed 6-1 and 6-2), the last chapter and the only one naming a leave-of-absence or reserved-bed provision. The numbers are positions in this revision of the file. A new revision of the manual will have a different address (the filename carries 8.1.2022) and may have different page counts; if the title page stops reading "(Last Revised 08/01/2022)" or page 162 stops opening with the Chapter 6 heading, that is the manual being reissued, a finding about the source, and the ranges are to be re-read from the new file, not nudged until they fit.
 
-SOURCE 1: Medical Assistance Program Manual Of Cost Reimbursement Rules For Long Term Care Facilities, title page and Chapter 6 (Instructions For Daily Midnight Census) — Arkansas Department of Human Services, Division of Medical Services | https://humanservices.arkansas.gov/wp-content/uploads/Medical-Assistance-Program-Manual-of-Cost-Reimbursement-Rules-for-Long-Term-Care-Facilities-8.1.2022.pdf | source's own date: "(July 1, 1999)" "(Last Revised 08/01/2022)" | retrieved: 2026-09-19
+SOURCE 1: Medical Assistance Program Manual Of Cost Reimbursement Rules For Long Term Care Facilities, title page and Chapter 6 (Instructions For Daily Midnight Census) — Arkansas Department of Human Services, Division of Medical Services | https://humanservices.arkansas.gov/wp-content/uploads/Medical-Assistance-Program-Manual-of-Cost-Reimbursement-Rules-for-Long-Term-Care-Facilities-8.1.2022.pdf | source date: "(July 1, 1999)" "(Last Revised 08/01/2022)" | retrieved: 2026-11-30
 DEPARTMENT OF HUMAN SERVICES
 
 
@@ -22,6 +23,7 @@ DEPARTMENT OF HUMAN SERVICES
              (July 1, 1999)
        (Last Revised 08/01/2022)
 
+
 CHAPTER 6 - INSTRUCTIONS FOR DAILY MIDNIGHT CENSUS
 
 
@@ -31,7 +33,7 @@ CHAPTER 6 - INSTRUCTIONS FOR DAILY MIDNIGHT CENSUS
       in their facility. Resident day information must be accumulated in a clear, accurate and
       auditable format. Resident day information is an important component of the cost
       reporting process. The daily midnight census documents resident day information stated
-      on the facility's cost report. This information must be retained by the facility for no less
+      on the facility’s cost report. This information must be retained by the facility for no less
       than five years following the date cost reports are submitted to the Division of Medical
       Services. Facilities that do not maintain accurate and auditable census information are
       in violation of their provider agreement and may be subject to civil penalty.
@@ -40,9 +42,9 @@ CHAPTER 6 - INSTRUCTIONS FOR DAILY MIDNIGHT CENSUS
       provide an easily understood method for accumulating daily census information. The
       provider may utilize the codes and form or may construct their own form which contains
       all elements of the referenced form. The codes and form can be found by clicking the
-      hyperlink, "Section V".
+      hyperlink, “Section V”.
 
-      An actual physical census of a facility's residents should be conducted each midnight and
+      An actual physical census of a facility’s residents should be conducted each midnight and
       recorded on the daily census form. This ensures that the day of admission is included as
       a resident day while the day of discharge is not.
 
@@ -65,6 +67,7 @@ CHAPTER 6 - INSTRUCTIONS FOR DAILY MIDNIGHT CENSUS
 
 
                                                6-1
+
                  CODES FOR COMPLETING DAILY MIDNIGHT CENSUS
 
 
@@ -72,7 +75,7 @@ Resident Name:       Enter Resident Roll
 
 Pay Status:          M      = Medicaid
                      E      = Medicare
-                     V      = Veteran's Administration
+                     V      = Veteran’s Administration
                      P      = Private Pay
                      O      = Other Third Party
 
@@ -109,6 +112,4 @@ X               =    Non-Paid Leave
 
 
                                               6-2
-END SOURCE 1
 
-END OF PACKET — 1 sources

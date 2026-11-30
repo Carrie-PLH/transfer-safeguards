@@ -274,6 +274,14 @@ tidy slice on two-column documents, are in CLAUDE.md "Recipe slicing".
 packet that should hold only the part of a bound document the page rests on
 (Alabama, Arizona, Louisiana, Utah use it).
 
+Several ranges (added 2026-11-30, FA-Q-20261105-04):
+`"pages": [[first, last], [first, last]]`, two or more, in ascending order
+and not overlapping. Each range is extracted on its own, in the order written,
+and the texts are joined with a line break and nothing else. For a document
+whose title page carries its date and whose relevant chapter sits elsewhere
+(the Arkansas reimbursement manual). A single range is still written
+`[first, last]` and captures exactly as before.
+
 ## filters — an ordered, closed vocabulary
 
 Each name is a function in `capture.py`'s `FILTERS`, applied in the order

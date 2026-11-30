@@ -565,6 +565,17 @@ def load_recipe(slug):
         return json.load(fh)
 
 
+def valid_pages(pg):
+    def one(r):
+        return (isinstance(r, list) and len(r) == 2
+                and all(isinstance(x, int) and not isinstance(x, bool) for x in r)
+                and r[0] >= 1 and r[1] >= r[0])
+    if one(pg):
+        return True
+    return (isinstance(pg, list) and len(pg) >= 2 and all(one(r) for r in pg)
+            and all(pg[i][1] < pg[i + 1][0] for i in range(len(pg) - 1)))
+
+
 def lint(rec, slug=None):
     """Everything wrong with a recipe, as a list. A recipe that does not lint is a
     recipe the nightly cannot trust."""
@@ -694,11 +705,11 @@ def lint(rec, slug=None):
             if s.get('extractor') not in ('pdftotext-raw', 'pdftotext-layout',
                                           'pdfplumber'):
                 errs.append(f'{w}: pages applies to the PDF extractors only')
-            elif (not isinstance(pg, list) or len(pg) != 2
-                  or not all(isinstance(x, int) for x in pg)
-                  or pg[0] < 1 or pg[1] < pg[0]):
+            elif not valid_pages(pg):
                 errs.append(f'{w}: pages must be [first, last], 1-based and '
-                            f'inclusive, with first <= last; got {pg!r}')
+                            f'inclusive, with first <= last, or a list of two '
+                            f'or more such ranges in ascending order without '
+                            f'overlap; got {pg!r}')
         sl = s.get('slice')
         if sl is not None:
             if not isinstance(sl, dict):
@@ -980,6 +991,20 @@ def fetch_postback(url, postback, binary, user_agent='none', ca_bundle=None,
     return blob if binary else decode_fetched(blob, encoding)
 
 
+def page_ranges(pages):
+    """`pages` as a list of (first, last). The field is one range, [first,
+    last], or several, [[first, last], [first, last], ...]: Arkansas's
+    reimbursement manual is carried as its title page, for the document's own
+    date, and its last chapter, which are not next to each other
+    (FA-Q-20261105-04). Several ranges are extracted one at a time, in the
+    order written, and joined with a line break and nothing else."""
+    if not pages:
+        return []
+    if isinstance(pages[0], list):
+        return [tuple(r) for r in pages]
+    return [tuple(pages)]
+
+
 def extract_pdf(blob, mode, pages=None):
     """Text from a PDF, optionally from an inclusive page range only.
 
@@ -1004,18 +1029,22 @@ def extract_pdf(blob, mode, pages=None):
             require_pdfplumber()
             import pdfplumber
             with pdfplumber.open(p) as pdf:
-                sel = pdf.pages if not pages else pdf.pages[pages[0] - 1:pages[1]]
+                sel = (pdf.pages if not pages else
+                       [pg for a, b in page_ranges(pages)
+                        for pg in pdf.pages[a - 1:b]])
                 return '\n'.join((pg.extract_text() or '') for pg in sel)
         require_poppler()
         flags = PDFTOTEXT_RAW if mode == 'pdftotext-raw' else PDFTOTEXT_LAYOUT
-        if pages:
-            flags = flags + ['-f', str(pages[0]), '-l', str(pages[1])]
-        r = subprocess.run(['pdftotext'] + flags + [p, '-'],
-                           capture_output=True, timeout=300)
-        if r.returncode != 0:
-            raise RuntimeError('pdftotext: '
-                               + r.stderr.decode('utf-8', 'replace').strip())
-        return r.stdout.decode('utf-8', 'replace')
+        parts = []
+        for rng in (page_ranges(pages) or [None]):
+            fl = flags + (['-f', str(rng[0]), '-l', str(rng[1])] if rng else [])
+            r = subprocess.run(['pdftotext'] + fl + [p, '-'],
+                               capture_output=True, timeout=300)
+            if r.returncode != 0:
+                raise RuntimeError('pdftotext: '
+                                   + r.stderr.decode('utf-8', 'replace').strip())
+            parts.append(r.stdout.decode('utf-8', 'replace'))
+        return '\n'.join(parts)
 
 
 # --- screen-reader-only text --------------------------------------------------
@@ -1748,7 +1777,8 @@ def render_packet(rec, bodies, day, supplied_ns=(), supplied_files=None):
         if s.get('scope'):
             bits.append(f'scope {s["scope"]}')
         if s.get('pages'):
-            bits.append(f'pages {s["pages"][0]}-{s["pages"][1]}')
+            bits.append('pages ' + ', '.join(
+                f'{a}-{b}' for a, b in page_ranges(s['pages'])))
         if s.get('postback'):
             bits.append(f'postback: the source address fetched first, then its '
                         f'own form posted back with event target '
@@ -2162,6 +2192,26 @@ def self_test():
     # pages 1-14 and a capture of the whole file are different evidence.
     pg_set = copy.deepcopy(ua_none)
     pg_set['sources'][0]['pages'] = [1, 14]
+    # Several ranges (Arkansas, FA-Q-20261105-04): accepted in ascending order
+    # without overlap, in the digest, and named in the packet notes.
+    pg_multi = copy.deepcopy(ua_none)
+    pg_multi['sources'][0]['pages'] = [[1, 1], [37, 38]]
+    check(not any('pages' in e for e in lint(pg_multi, 'testland')),
+          'lint rejected two ascending page ranges')
+    check(digest(pg_multi) not in (digest(ua_none), digest(pg_set)),
+          'two page ranges did not get a digest of their own')
+    check(page_ranges([1, 14]) == [(1, 14)]
+          and page_ranges([[1, 1], [37, 38]]) == [(1, 1), (37, 38)]
+          and page_ranges(None) == [],
+          'page_ranges misread a range')
+    for bad in ([[1, 1]], [[37, 38], [1, 1]], [[1, 5], [5, 9]], [[1, 2], [4]],
+                [[1, 2], 4]):
+        b = copy.deepcopy(ua_none)
+        b['sources'][0]['pages'] = bad
+        check(any('pages' in e for e in lint(b, 'testland')),
+              f'lint accepted malformed page ranges: {bad!r}')
+    check('pages 1-1, 37-38' in render_packet(pg_multi, {1: 'x'}, '2026-11-30'),
+          'packet notes do not list each page range')
     check(digest(ua_none) != digest(pg_set),
           'setting a page range did not move the digest')
     check(not any('pages' in e for e in lint(pg_set, 'testland')),
