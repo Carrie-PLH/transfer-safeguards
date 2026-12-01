@@ -2475,3 +2475,28 @@ Gate: fails only on the review-pending line for kentucky. Not deployed.
   promoted.
 
 Both change-log entries carry review pending. Not deployed.
+
+## 2026-12-01 — nightly review: new-york, north-carolina, north-dakota (scheduled)
+
+Cursor was `new-york`; batch new-york, north-carolina, north-dakota
+(wrapping not needed). Recipe count (63) exceeds published state-page
+count (52), so the Room & Recourse recipe-backfill exception does not
+apply this visit; reviewed normally.
+
+- **new-york: CONFIRMED.** Recipe capture (digest 2578dffd9ed4), 6
+  sources, zero failures md + html. Retained unchanged since 2026-10-08,
+  promoted. Checked date -> Dec 1, 2026.
+- **north-carolina: CONFIRMED.** Recipe capture (digest 62f09b26277f), 6
+  sources, zero failures md + html. Retained a changed body (hash
+  5d8dc2ede368c351), promoted — no source-header movement, no
+  instrument-replacement signal. Checked date -> Dec 1, 2026.
+- **north-dakota: CONFIRMED.** Recipe capture (digest 568a1c24876d), 6
+  sources, zero failures md + html. Retained a changed body (hash
+  2683304a688a6205), promoted — source 4 came back a few bytes shorter
+  after whitespace collapse, spacing/extraction-only; no source-header
+  movement. Checked date -> Dec 1, 2026.
+
+Cursor advanced: new-york -> north-carolina -> north-dakota -> ohio (past
+north-dakota, the third selected unit, regardless of result).
+
+Gate: build-status.py run clean. Not deployed.
