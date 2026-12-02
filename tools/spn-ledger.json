@@ -397,13 +397,13 @@
       "page": "district-of-columbia"
     },
     "https://code.dccouncil.gov/us/dc/council/code/sections/44-1003.02": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261118055108/https://code.dccouncil.gov/us/dc/council/code/sections/44-1003.02",
-      "capture_submitted": "2026-11-18T055121Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261202054849/https://code.dccouncil.gov/us/dc/council/code/sections/44-1003.02",
+      "capture_submitted": "2026-12-02T054916Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-11-21T103106Z",
-      "last_detail": "submit-0",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-02T054916Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "district-of-columbia"
     },
     "https://code.dccouncil.gov/us/dc/council/code/sections/44-1003.03": {
@@ -734,23 +734,23 @@
       "page": "montana"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx": {
-      "attempts": 4,
-      "capture": "https://web.archive.org/web/20261119060723/https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx",
-      "capture_submitted": "2026-11-19T060749Z",
+      "attempts": 5,
+      "capture": "https://web.archive.org/web/20261202055001/https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx",
+      "capture_submitted": "2026-12-02T055027Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-11-21T103102Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-02T055027Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx": {
-      "attempts": 4,
-      "capture": "https://web.archive.org/web/20261119060837/https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx",
-      "capture_submitted": "2026-11-19T060903Z",
+      "attempts": 5,
+      "capture": "https://web.archive.org/web/20261202055043/https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx",
+      "capture_submitted": "2026-12-02T055056Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-11-21T103103Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-02T055056Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx": {
@@ -975,13 +975,13 @@
       "page": "alaska"
     },
     "https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/": {
-      "attempts": 4,
-      "capture": "https://web.archive.org/web/20261118055429/https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/",
-      "capture_submitted": "2026-11-18T055456Z",
+      "attempts": 5,
+      "capture": "https://web.archive.org/web/20261202054932/https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/",
+      "capture_submitted": "2026-12-02T054944Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-11-21T103057Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-02T054944Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "hawaii"
     },
     "https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/": {
@@ -1319,6 +1319,16 @@
       "last_attempt": "2026-10-19T121559Z",
       "last_detail": "ok",
       "last_result": "OK",
+      "page": "mississippi"
+    },
+    "https://msdh.ms.gov/resources/media/119.pdf": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054544/https://msdh.ms.gov/resources/media/119.pdf",
+      "capture_submitted": "2026-12-02T054557Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054557Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "mississippi"
     },
     "https://mydss.mo.gov/sites/mydss/files/media/pdf/2024/01/Nursing-Home-Manual-01-09-24.pdf": {
@@ -1863,6 +1873,15 @@
       "last_result": "FAILED",
       "page": "kentucky"
     },
+    "https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx": {
+      "attempts": 1,
+      "consecutive_hard_failures": 1,
+      "last_attempt": "2026-12-02T054529Z",
+      "last_detail": "error:no-request",
+      "last_message": "The target server blocks access to https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx. (HTTP status=403)",
+      "last_result": "FAILED",
+      "page": "kentucky"
+    },
     "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_pp_guidelines_ltcf.pdf": {
       "attempts": 2,
       "capture": "https://web.archive.org/web/20261031181034/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_pp_guidelines_ltcf.pdf",
@@ -1943,6 +1962,36 @@
       "last_detail": "ok",
       "last_result": "OK",
       "page": "federal"
+    },
+    "https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054709/https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29",
+      "capture_submitted": "2026-12-02T054721Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054721Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "new-mexico"
+    },
+    "https://www.hca.nm.gov/form/ofh-fair-hearing-request": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054738/https://www.hca.nm.gov/form/ofh-fair-hearing-request",
+      "capture_submitted": "2026-12-02T054804Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054804Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "new-mexico"
+    },
+    "https://www.hca.nm.gov/get-help/fair-hearings": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054820/https://www.hca.nm.gov/get-help/fair-hearings",
+      "capture_submitted": "2026-12-02T054833Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054833Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "new-mexico"
     },
     "https://www.hca.nm.gov/office-of-fair-hearings-faq/": {
       "attempts": 1,
@@ -2456,6 +2505,26 @@
       "last_result": "FAILED",
       "page": "missouri"
     },
+    "https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054610/https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf",
+      "capture_submitted": "2026-12-02T054625Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054625Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "mississippi"
+    },
+    "https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261202054638/https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf",
+      "capture_submitted": "2026-12-02T054653Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-02T054653Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "mississippi"
+    },
     "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12005&fileName=6+CCR+1011-1+Chapter+05": {
       "attempts": 1,
       "capture": "https://web.archive.org/web/20260906132430/https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12005&fileName=6+CCR+1011-1+Chapter+05",
@@ -2548,5 +2617,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-11-27T181730Z"
+  "updated": "2026-12-02T055056Z"
 }
