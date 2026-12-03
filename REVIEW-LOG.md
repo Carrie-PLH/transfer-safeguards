@@ -2500,3 +2500,29 @@ Cursor advanced: new-york -> north-carolina -> north-dakota -> ohio (past
 north-dakota, the third selected unit, regardless of result).
 
 Gate: build-status.py run clean. Not deployed.
+
+## 2026-12-03 — nightly review: ohio, oklahoma, oregon (scheduled)
+
+Cursor was `ohio`; batch ohio, oklahoma, oregon (wrapping not needed).
+Recipe count (63) exceeds published state-page count (52, including
+README), so the Room & Recourse recipe-backfill exception does not apply
+this visit; reviewed normally. None of the three carries an attended or
+chrome-transport source.
+
+- **ohio: CONFIRMED.** Recipe capture (digest 7feaef9993da), 7 sources,
+  zero failures md + html. Retained unchanged since 2026-10-10, promoted.
+  Checked date -> Dec 3, 2026.
+- **oklahoma: CONFIRMED.** Recipe capture (digest 5f05ccef0701), 4 sources,
+  zero failures md + html. Retained unchanged since 2026-09-18, promoted.
+  Checked date -> Dec 3, 2026.
+- **oregon: CONFIRMED.** Recipe capture (digest 411d9b92b896), 7 sources,
+  zero failures md + html. Retained unchanged since 2026-10-11, promoted.
+  Checked date -> Dec 3, 2026.
+
+No source-header change beyond the retrieval date on any of the three; no
+superseded-instrument signal.
+
+Cursor advanced: ohio -> oklahoma -> oregon -> pennsylvania (past oregon,
+the third selected unit, regardless of result).
+
+Gate: build-status.py run clean. Not deployed.
