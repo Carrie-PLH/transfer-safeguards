@@ -1326,9 +1326,9 @@
       "capture": "https://web.archive.org/web/20261202054544/https://msdh.ms.gov/resources/media/119.pdf",
       "capture_submitted": "2026-12-02T054557Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-02T054557Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-03T054826Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "mississippi"
     },
     "https://mydss.mo.gov/sites/mydss/files/media/pdf/2024/01/Nursing-Home-Manual-01-09-24.pdf": {
@@ -2617,5 +2617,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-02T055056Z"
+  "updated": "2026-12-03T054827Z"
 }
