@@ -1,10 +1,10 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: north-carolina
-ASSEMBLED: 2026-12-01
+ASSEMBLED: 2026-12-03
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/north-carolina.json (recipe digest 62f09b26277f). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/north-carolina.json (recipe digest 7abcaacf593e). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
 - Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor pdftotext-layout; filters none.
   The General Assembly's single-section PDF, captured whole — no slice, because the document is the section. Plain curl with a pinned browser user-agent is enough for ncleg.gov. The Assembly prints its own hyphenation character inside section numbers and defined terms; that character is the document's and is carried through rather than folded to an ASCII hyphen.
@@ -18,8 +18,10 @@ CAPTURE NOTES:
   NC Medicaid's own clinical coverage policy for nursing facilities; subsection numbers repeat between the table of contents and the body, so both anchors are widened into the first words of body text to skip past the contents listing rather than using from_occurrence.
 - SOURCE 6: transport curl; extractor pdftotext-layout; slice from '7.4     Bed Holds\nIn accordance with 42 CFR 483.12(b)' to '7.5     Private Rooms\nIn accordance with 42 CFR 483.10(c)(8)(ii)(k)'; filters none.
   Same document and transport as source 5, a second slice for the non-adjacent Bed Holds subsection. Same table-of-contents collision, same fix.
+- SOURCE 7: transport curl; extractor pdftotext-layout; filters none.
+  The Office of Administrative Hearings' single-rule PDF from the North Carolina Administrative Code, captured whole because the document is the rule. The host answers on http only; an https request to the same path times out. Added 2026-12-03 because the notice form (source 2) states the eleven-day deadline without the rule's sentence on a Saturday, Sunday, or legal holiday. The source date is the last line of the rule's own history note.
 
-SOURCE 1: N.C.G.S. § 131E-117, Declaration of patient's rights | https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_131E/GS_131E-117.pdf | source date: none stated on document | retrieved: 2026-12-01
+SOURCE 1: N.C.G.S. § 131E-117, Declaration of patient's rights | https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_131E/GS_131E-117.pdf | source date: none stated on document | retrieved: 2026-12-03
 § 131E‑117. Declaration of patient's rights.
     All facilities shall treat their patients in accordance with the provisions of this Part. Every
 patient shall have the following rights:
@@ -109,7 +111,7 @@ G.S. 131e-117                                                                   
 
 G.S. 131e-117                                                                                 Page 2
 
-SOURCE 2: NC Medicaid, Nursing Home Notice of Transfer/Discharge, NC Medicaid-9050 (PDF) | https://medicaid.ncdhhs.gov/nursing-home-transfer-dicharge-notice/download | source date: NC Medicaid-9050 (6/2026) | retrieved: 2026-12-01
+SOURCE 2: NC Medicaid, Nursing Home Notice of Transfer/Discharge, NC Medicaid-9050 (PDF) | https://medicaid.ncdhhs.gov/nursing-home-transfer-dicharge-notice/download | source date: NC Medicaid-9050 (6/2026) | retrieved: 2026-12-03
 NURSING HOME
                                               NOTICE OF TRANSFER/DISCHARGE
 
@@ -170,7 +172,7 @@ Signature of Administrator                                                Date
 
     NC Medicaid-9050 (6/2026)
 
-SOURCE 3: NC Medicaid, Appeals and Grievances — NC Medicaid Hearing Office | https://medicaid.ncdhhs.gov/beneficiaries/appeals-and-grievances | source date: none stated on page | retrieved: 2026-12-01
+SOURCE 3: NC Medicaid, Appeals and Grievances — NC Medicaid Hearing Office | https://medicaid.ncdhhs.gov/beneficiaries/appeals-and-grievances | source date: none stated on page | retrieved: 2026-12-03
 Skip to main content
  
 
@@ -1357,7 +1359,7 @@ Open Budget
 Hosted on
  Digital Commons
 
-SOURCE 4: NCDHHS Division of Aging, Long-Term Care Ombudsman | https://www.ncdhhs.gov/divisions/aging/long-term-care-ombudsman | source date: none stated on page | retrieved: 2026-12-01
+SOURCE 4: NCDHHS Division of Aging, Long-Term Care Ombudsman | https://www.ncdhhs.gov/divisions/aging/long-term-care-ombudsman | source date: none stated on page | retrieved: 2026-12-03
 Skip to main content
  
 
@@ -2495,7 +2497,7 @@ Price Transparency
 Hosted on
  Digital Commons
 
-SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 5.7 "Therapeutic Leave" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-01
+SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 5.7 "Therapeutic Leave" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-03
 5.7     Therapeutic Leave
                 Therapeutic leave must be provided in accordance with 10A NCAC 22O.0409.
                 a. Each Medicaid eligible resident who is occupying a nursing facility bed for which the
@@ -2532,11 +2534,24 @@ SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Sub
                    an emergency; therefore, ambulance service for this purpose shall not be reimbursed
                    by Medicaid.
 
-SOURCE 6: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 7.4 "Bed Holds" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-01
+SOURCE 6: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 7.4 "Bed Holds" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-03
 7.4     Bed Holds
                 In accordance with 42 CFR 483.12(b), when a resident must be hospitalized, the resident
                 or responsible party may arrange to reserve the resident’s bed in the nursing facility.
                 Medicaid has no provision for bed hold; it is a private agreement between the resident or
                 responsible party and the nursing facility. The admission contract must state the charge
                 for bed hold and the resident must be notified of any changes as they are made.
+
+SOURCE 7: 10A NCAC 22H .0203, Initiating a Hearing (PDF) | http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf | source date: Readopted Eff. July 1, 2018 | retrieved: 2026-12-03
+10A NCAC 22H .0203 INITIATING A HEARING
+(a) In order to initiate an appeal of a facility's intent to transfer or discharge, a resident, family member, or legal
+representative shall submit a written request for a hearing to the Hearing Unit. The request for hearing shall be
+received by the Hearing Unit within 11 calendar days from the date of the facility's notice of transfer or discharge. If
+the eleventh day falls on a Saturday, Sunday, or legal holiday, then the period during which an appeal may be
+requested shall run until the end of the next business day which is not a Saturday, Sunday, or legal holiday.
+(b) The request for hearing shall be submitted to the Hearing Unit by mail, facsimile, or hand delivery.
+
+History Note:     Authority G.S. 108A-25(b); 42 USCS 1396r(e)(3), (f)(3); 42 C.F.R. Part 483, Subpart E;
+                  Eff. April 1, 1994;
+                  Readopted Eff. July 1, 2018.
 

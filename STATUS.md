@@ -44,7 +44,7 @@ the state's own published translation only.
 | [New Jersey](site/states/new-jersey.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [New Mexico](site/states/new-mexico.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [New York](site/states/new-york.html) | [x] | [x] | [ ] | Dec 1, 2026 |
-| [North Carolina](site/states/north-carolina.html) | [x] | [x] | [ ] | Dec 1, 2026 |
+| [North Carolina](site/states/north-carolina.html) | [x] | [x] | [ ] | Dec 3, 2026 |
 | [North Dakota](site/states/north-dakota.html) | [x] | [x] | [ ] | Dec 1, 2026 |
 | [Ohio](site/states/ohio.html) | [x] | [x] | [ ] | Dec 3, 2026 |
 | [Oklahoma](site/states/oklahoma.html) | [x] | [x] | [ ] | Dec 3, 2026 |

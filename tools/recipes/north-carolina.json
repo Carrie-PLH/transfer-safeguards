@@ -71,6 +71,16 @@
         "from": "7.4     Bed Holds\nIn accordance with 42 CFR 483.12(b)",
         "to": "7.5     Private Rooms\nIn accordance with 42 CFR 483.10(c)(8)(ii)(k)"
       }
+    },
+    {
+      "n": 7,
+      "title": "10A NCAC 22H .0203, Initiating a Hearing (PDF)",
+      "url": "http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf",
+      "source_date": "Readopted Eff. July 1, 2018",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "pdftotext-layout",
+      "notes": "The Office of Administrative Hearings' single-rule PDF from the North Carolina Administrative Code, captured whole because the document is the rule. The host answers on http only; an https request to the same path times out. Added 2026-12-03 because the notice form (source 2) states the eleven-day deadline without the rule's sentence on a Saturday, Sunday, or legal holiday. The source date is the last line of the rule's own history note."
     }
   ]
 }
