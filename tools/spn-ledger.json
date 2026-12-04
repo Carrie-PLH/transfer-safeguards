@@ -2510,9 +2510,9 @@
       "capture": "https://web.archive.org/web/20261202054610/https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf",
       "capture_submitted": "2026-12-02T054625Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-02T054625Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-04T054912Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "mississippi"
     },
     "https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf": {
@@ -2520,9 +2520,9 @@
       "capture": "https://web.archive.org/web/20261202054638/https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf",
       "capture_submitted": "2026-12-02T054653Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-02T054653Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-04T054915Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "mississippi"
     },
     "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12005&fileName=6+CCR+1011-1+Chapter+05": {
@@ -2617,5 +2617,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-03T054827Z"
+  "updated": "2026-12-04T054916Z"
 }
