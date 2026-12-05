@@ -1,11 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: south-carolina
-ASSEMBLED: 2026-11-07
+ASSEMBLED: 2026-12-05
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/south-carolina.json (recipe digest da788e39c404). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
-- Capture code 477c3bd21497 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor html-text; scope body; slice from 'CHAPTER 81 Bill of Rights for Residents of Long-Term Care Facilities' to 'South Carolina Legislative Services Agency'; filters trim-lines, collapse-blank-runs.
   The served page opens with a long run of client-side search/print JavaScript before the chapter text begins and closes with the Legislative Services Agency's own address block; the standing packet's own method was 'sliced from the first section heading of chapter 81 to the end of section 44-81-70' after a tag strip. This recipe anchors one heading earlier, at the chapter's own title line rather than SECTION 44-81-10's heading, because the chapter title is unique on the page and at least as stable, and a wider slice can only add evidence. `to` excludes the Legislative Services Agency footer. Both anchors confirmed unique (count 1) on a fresh fetch 2026-09-06.
 - SOURCE 2: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
@@ -13,7 +13,7 @@ CAPTURE NOTES:
 - SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   Added 2026-09-18, deepening the page, to answer section 02's hearing-office row: found by search rather than by following a link from an already-captured source, because the 2026-08-30 packet's two sources (Chapter 81 and the ombudsman program page) name no state forum and the department's own appeals apparatus sits on a different subdomain neither source links. `#main-content` on this page's template is an empty skip-link anchor with no text of its own (confirmed by inspection), so, as with source 2, 'body' is used to reach the actual content, which on this page includes an inline FAQ accordion; the department's site navigation is left in as 'body' produces it. The page states this apparatus is South Carolina's general Medicaid fair-hearing forum (an appeal of eligibility, benefit, and provider determinations across the agency, an MCO, or a nursing home), not a route created specifically for nursing-home transfer or discharge; its own 'When can I appeal?' list names 'You receive notice that the nursing home where you reside plans to discharge or transfer you against your wishes.' as one of the enumerated situations, which is the first-party statement this page's hearing-office row rests on.
 
-SOURCE 1: South Carolina Code of Laws, Title 44 Chapter 81 — Bill of Rights for Residents of Long-Term Care Facilities | https://www.scstatehouse.gov/code/t44c081.php | source date: none stated on page | retrieved: 2026-11-07
+SOURCE 1: South Carolina Code of Laws, Title 44 Chapter 81 — Bill of Rights for Residents of Long-Term Care Facilities | https://www.scstatehouse.gov/code/t44c081.php | source date: none stated on page | retrieved: 2026-12-05
 CHAPTER 81
 
 Bill of Rights for Residents of Long-Term Care Facilities
@@ -132,7 +132,7 @@ HISTORY: 1985 Act No. 118, SECTION 6.
 
 HISTORY: 1985 Act No. 118, SECTION 7.
 
-SOURCE 2: South Carolina Department on Aging — Long Term Care Ombudsman Program | https://aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program | source date: none stated on page; footer carries Copyright © 2026 | retrieved: 2026-11-07
+SOURCE 2: South Carolina Department on Aging — Long Term Care Ombudsman Program | https://aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program | source date: none stated on page; footer carries Copyright © 2026 | retrieved: 2026-12-05
 Skip to main content
 
 Home
@@ -334,7 +334,7 @@ youtube
  Website by
  Cyberwoven
 
-SOURCE 3: File an Appeal (South Carolina Department of Health and Human Services, Office of Appeals and Hearings) | https://www.scdhhs.gov/appeals/file-appeal | source date: none stated on page | retrieved: 2026-11-07
+SOURCE 3: File an Appeal (South Carolina Department of Health and Human Services, Office of Appeals and Hearings) | https://www.scdhhs.gov/appeals/file-appeal | source date: none stated on page | retrieved: 2026-12-05
 Skip to main content
 
 Top Nav
@@ -349,11 +349,12 @@ Menu
 
 Open Search
 
-Search Terms
+ Sitewide search terms
 
 Main navigation
 
 Members
+Toggle submenu
 
 Getting Started
 
@@ -364,6 +365,7 @@ Where to Go For Help
 FAQs
 
 Annual Reviews
+Toggle submenu
 
 Provider Information
 
@@ -376,6 +378,7 @@ Provider Search
 Forms
 
 Managed Care Plan Information
+Toggle submenu
 
 Member Information
 
@@ -388,8 +391,10 @@ Recursos en Español
 Pharmacy Preferred Drug Lists
 
 Providers
+Toggle submenu
 
 Manuals
+Toggle submenu
 
 Administrative and Billing Manual
 
@@ -419,7 +424,7 @@ Hospice Services Manual
 
 Hospital Services Manual
 
-Licensed Independent Practitioners (LIP) Rehabilitative Services Manual
+Licensed Independent Practitioners (LIP) Behavioral Health Services Manual
 
 Local Education Agencies (LEA) Services Provider Manual
 
@@ -448,6 +453,7 @@ Provider Manual Archive
 Fee Schedules
 
 Provider Enrollment
+Toggle submenu
 
 Agreements and Forms
 
@@ -458,34 +464,42 @@ Ordering, Referring and Prescribing (ORP) Providers
 Revalidation
 
 Managed Care
+Toggle submenu
 
 Medicaid Managed Care Organizations (MCO)
+Toggle submenu
 
 Provider Information
 
 Managed Care Initiatives
+Toggle submenu
 
 Phase I (Completed)
+Toggle submenu
 
 Frequently Asked Questions (FAQs) - Phase I
 
 Training Resources - Phase I
 
 Phase II (In-Progress)
+Toggle submenu
 
 Frequently Asked Questions (FAQs) - Phase II
 
 Training Resources - Phase II
 
 Dual Special Needs Plans (D-SNP)
+Toggle submenu
 
 Provider Information
 
 Program For All-Inclusive Care Of The Elderly (PACE)
+Toggle submenu
 
 Provider Information
 
 Trainings
+Toggle submenu
 
 Provider Training Resources
 
@@ -498,18 +512,22 @@ All Patient Refined Diagnosis Related Groups (APR-DRGs)
 Claims
 
 Pharmacy
+Toggle submenu
 
 Current Preferred Drug List (PDL)
 
 MCO Comprehensive Drug Lists
 
 Partners
+Toggle submenu
 
 Committees and Groups
 
 Managed Care
+Toggle submenu
 
 Medicaid Managed Care Organizations (MCO)
+Toggle submenu
 
 Resources
 
@@ -518,34 +536,41 @@ Contacts
 For MCOs
 
 Managed Care Initiatives
+Toggle submenu
 
 Phase I (Completed)
+Toggle submenu
 
 Frequently Asked Questions (FAQs) - Phase I
 
 Training Resources - Phase I
 
 Phase II (In-Progress)
+Toggle submenu
 
 Frequently Asked Questions (FAQs) - Phase II
 
 Training Resources - Phase II
 
 Dual Special Needs Plans (D-SNP)
+Toggle submenu
 
 Program Data
 
 Regulatory
 
 Program For All-Inclusive Care Of The Elderly (PACE)
+Toggle submenu
 
 Program Data
 
 Regulatory
 
 Quality
+Toggle submenu
 
 Reports and Resources
+Toggle submenu
 
 External Quality Review (EQR) Reports
 
@@ -554,16 +579,20 @@ Quality Metrics
 Special Populations Program
 
 Waiver QA, Training, and Compliance
+Toggle submenu
 
 Waiver Compliance FAQs
 
 Reports and Statistics
+Toggle submenu
 
 Data and Research
+Toggle submenu
 
 Transparency
 
 Medicaid Enrollment Dashboard
+Toggle submenu
 
 Aged 65 and Older
 
@@ -594,14 +623,6 @@ Appeals
 Fraud
 
 Contact
-
-Breadcrumb
-
-Home
-
-Appeals
-
- File An Appeal
 
 File an Appeal
 

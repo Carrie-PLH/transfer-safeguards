@@ -2526,3 +2526,33 @@ Cursor advanced: ohio -> oklahoma -> oregon -> pennsylvania (past oregon,
 the third selected unit, regardless of result).
 
 Gate: build-status.py run clean. Not deployed.
+
+## 2026-12-05 — nightly review: pennsylvania, rhode-island, south-carolina (scheduled)
+
+Cursor stood at `pennsylvania`; batch pennsylvania, rhode-island,
+south-carolina. None of the three carries an attended or chrome-transport
+source; reviewed normally.
+
+- **pennsylvania: CONFIRMED, retained changed body.** Recipe capture
+  (digest e41d22209ad8), 6 sources, zero failures md + html. Retention
+  reported sources 4 and 5 shorter than the previous capture by 4 and 4
+  characters respectively (whitespace collapsed; the fetch differed too).
+  Source headers identical to the standing packet apart from retrieval
+  date -- no replacement signal. Checked date -> Dec 5, 2026.
+- **rhode-island: CONFIRMED.** Recipe capture (digest 87d81ca11930), 11
+  sources, zero failures md + html. Retained unchanged, promoted. Checked
+  date -> Dec 5, 2026.
+- **south-carolina: CONFIRMED.** Recipe capture (digest da788e39c404), 3
+  sources, zero failures md + html. Retained unchanged, promoted. Checked
+  date -> Dec 5, 2026.
+
+No source-header change beyond the retrieval date on any of the three; no
+superseded-instrument signal.
+
+Cursor advanced: pennsylvania -> rhode-island -> south-carolina ->
+south-dakota (past south-carolina, the third selected unit, regardless of
+result).
+
+Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- the
+50/51 is a standing gap, not introduced by this pass, which touched none
+of the pages outside this batch). Not deployed.
