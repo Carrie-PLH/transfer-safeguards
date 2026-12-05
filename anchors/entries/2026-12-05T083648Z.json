@@ -1,0 +1,16 @@
+{
+ "entry": {
+  "file_count": 485,
+  "id": "2026-12-05T083648Z",
+  "manifest_file": "manifests/2026-12-05T083648Z.txt",
+  "manifest_sha256": "85eb3a10ba40d34e400601589f680e86f81f73039f582d681cce18141bfc84a7",
+  "note": "nightly review 2026-12-05: pennsylvania, rhode-island, south-carolina confirmed",
+  "paths": [
+   "tools/packets"
+  ],
+  "prev_entry_sha256": "762756fb5f3c37190d4c357d291c13f8ca456ebb3f09a5b6b58f74455f7fca71",
+  "repo": "transfer-safeguards",
+  "utc": "2026-12-05T08:36:48+00:00"
+ },
+ "entry_sha256": "10212ef7da8a5100c9991e288bce4dc88e5987badf4ad14b4423b23073751088"
+}
