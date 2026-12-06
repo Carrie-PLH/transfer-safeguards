@@ -2556,3 +2556,41 @@ result).
 Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- the
 50/51 is a standing gap, not introduced by this pass, which touched none
 of the pages outside this batch). Not deployed.
+
+## 2026-12-06 (scheduled, portfolio-nightly-qc-review)
+
+Cursor was south-dakota; selected south-dakota, tennessee, utah (3,
+alphabetical rotation). texas, the fourth position in strict rotation, is
+ATTENDED-ONLY (its one recipe source is marked attended) and was passed
+over per FA-D-20261130-01; it does not count toward this pass's budget or
+advance a separate cursor.
+
+- **south-dakota: DRIFT.** Recipe capture (digest 634cc3da5d2b), 6
+  sources. Source 4 (chrome) and source 5 (curl, now 403 to a browser
+  user-agent) were both fetched through the session browser pane this
+  pass per FA-D-20261130-01 and supplied back with `--supply`. Fidelity:
+  1 failure md + html -- `QUOTE not in packet: 'Last Assured 11/20/2025'`.
+  The source map quotes the Long-Term Care Ombudsman directory listing's
+  self-reported "Last Assured" stamp as a dated fact; the fresh capture
+  shows "11/17/2026" with every other field on the listing (address,
+  phone, email, hours, eligibility) unchanged. Retained without
+  promotion. Queue: FA-Q-20261206-01 opened (drift), asking whether this
+  stamp should be treated as a routine/volatile date rather than flagged
+  each time it ticks forward. Checked date untouched.
+- **tennessee: CONFIRMED.** Recipe capture (digest 218e67906405), 4
+  sources, zero failures md + html. Retained unchanged, promoted. Checked
+  date -> Dec 6, 2026.
+- **utah: CONFIRMED.** Recipe capture (digest a2562eef23d6), 12 sources,
+  zero failures md + html. Retained unchanged, promoted. Checked date ->
+  Dec 6, 2026.
+
+No source-header change beyond the retrieval date on tennessee or utah; no
+superseded-instrument signal.
+
+Cursor advanced: south-dakota -> tennessee -> utah -> vermont (past utah,
+the third selected unit, regardless of result; texas, skipped as
+attended-only, is not where the cursor rests).
+
+Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- the
+50/51 is a standing gap, not introduced by this pass, which touched none
+of the pages outside this batch). Not deployed.
