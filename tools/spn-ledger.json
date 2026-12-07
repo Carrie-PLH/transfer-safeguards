@@ -767,9 +767,9 @@
       "capture": "https://web.archive.org/web/20261206054003/https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx",
       "capture_submitted": "2026-12-06T054015Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T054015Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-07T054031Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx": {
@@ -777,9 +777,9 @@
       "capture": "https://web.archive.org/web/20261206054032/https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx",
       "capture_submitted": "2026-12-06T054044Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T054044Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-07T054032Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf": {
@@ -2576,10 +2576,10 @@
       "capture": "https://web.archive.org/web/20261206054437/https://www.tn.gov/content/dam/tn/tenncare/documents/NFInvoluntaryDischargeNotice.pdf",
       "capture_submitted": "2026-12-06T054451Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T054451Z",
-      "last_detail": "stored",
+      "last_attempt": "2026-12-07T054034Z",
+      "last_detail": "ok",
       "last_message": "The target server blocks access to https://www.tn.gov/content/dam/tn/tenncare/documents/NFInvoluntaryDischargeNotice.pdf. (HTTP status=403)",
-      "last_result": "PENDING",
+      "last_result": "OK",
       "page": "tennessee"
     },
     "https://www.tn.gov/tenncare/long-term-services-supports/involuntary-discharge-and-transfer-appeals.html": {
@@ -2628,5 +2628,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-06T054902Z"
+  "updated": "2026-12-07T054034Z"
 }
