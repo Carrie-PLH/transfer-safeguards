@@ -1,0 +1,12 @@
+{
+  "decision": "FA-D-20260921-02",
+  "rule": "A token listed here must be a rejection at issue, and another authority's token for the same entry must verify. Nothing under anchors/ is edited or re-requested. Kind \"no_response\" (FA-D-20261020-01): the request file exists, no response file exists, and another authority's token for the same entry must verify. Entries from the three-authority changeover need no listing when the other two tokens verify (FA-D-20261208-01).",
+  "gaps": [
+    {
+      "token": "2026-12-08T081353Z-freetsa",
+      "authority": "freetsa",
+      "recorded": "2026-12-08",
+      "reason": "FreeTSA returned 'Status: Rejected. Error during serial number generation.' at issue; no token was granted. The DigiCert token for this entry verifies with full chain of trust."
+    }
+  ]
+}

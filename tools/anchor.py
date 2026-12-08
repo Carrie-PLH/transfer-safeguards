@@ -6,7 +6,8 @@ tools/anchor-paths.txt, writes a manifest, appends a hash-chained entry to
 anchors/chain.jsonl, and anchors the entry hash externally two ways:
 
   1. RFC 3161 timestamp tokens from public timestamp authorities
-     (FreeTSA and DigiCert), stored in anchors/tsa/.
+     (FreeTSA, DigiCert and, from the changeover run id below, Sectigo),
+     stored in anchors/tsa/.
   2. An OpenTimestamps proof (Bitcoin-anchored via public calendar
      servers), stored in anchors/ots/ — only if the `ots` client is
      installed; skipped with a warning otherwise.
@@ -24,6 +25,13 @@ No dependencies beyond the standard library. The RFC 3161 request is built
 in pure Python (DER), so this works on machines whose openssl lacks the
 `ts` subcommand (e.g. stock macOS LibreSSL). Verification of TSA tokens
 uses `openssl ts` when available and degrades to a recorded note when not.
+
+Disclosed gaps (FA-D-20260921-02, FA-D-20261020-01). tools/tsa-known-gaps.json
+lists tokens an authority never granted. `verify` passes over a listed token
+only when the files prove the gap and another authority's token for the same
+entry verifies with full chain of trust. A missing, unlisted token fails.
+From THREE_TSAS_FROM, a token one authority did not grant needs no listing
+when the other two verify (FA-D-20261208-01).
 """
 
 import argparse
@@ -41,7 +49,13 @@ from pathlib import Path
 TSAS = [
     ("freetsa", "https://freetsa.org/tsr"),
     ("digicert", "http://timestamp.digicert.com"),
+    ("sectigo", "http://timestamp.sectigo.com"),
 ]
+# Three authorities, any two (FA-D-20261208-01). From this run id on, Sectigo
+# is requested and expected, and one authority's refusal or silence passes
+# without a register line when the other two tokens verify. Earlier entries
+# were stamped by two authorities and are judged by the register rule alone.
+THREE_TSAS_FROM = "2026-12-08T125706Z"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "anchors"}
 SKIP_FILES = {".DS_Store"}
 
@@ -280,12 +294,32 @@ def cmd_verify():
     openssl = shutil.which("openssl")
     ts_ok = openssl and subprocess.run(
         [openssl, "ts", "-help"], capture_output=True).returncode in (0, 1)
+    # Disclosed gaps. The default kind is a refusal at issue: the response
+    # reads "Status: Rejected", never "Granted". Kind "no_response" is an
+    # authority that never answered: the request (.tsq) exists and the
+    # response (.tsr) does not. Either counts only if another authority's
+    # token for the same entry verifies. Anything else still fails.
+    gaps_file = root / "tools" / "tsa-known-gaps.json"
+    known_gaps = {}
+    if gaps_file.exists():
+        known_gaps = {g["token"]: g for g in
+                      json.loads(gaps_file.read_text())["gaps"]}
+    verified_pairs, gap_candidates = set(), []
     for rec in records:
         rid, esha = rec["entry"]["id"], rec["entry_sha256"]
         for name, _ in TSAS:
+            if name == "sectigo" and rid < THREE_TSAS_FROM:
+                continue
             tsr = anchors / "tsa" / f"{rid}-{name}.tsr"
+            gap = known_gaps.get(f"{rid}-{name}")
             if not tsr.exists():
-                print(f"tsa {rid}-{name}: no token"); continue
+                tsq = anchors / "tsa" / f"{rid}-{name}.tsq"
+                if tsq.exists():
+                    gap_candidates.append((rid, name, "no_response"))
+                else:
+                    print(f"tsa {rid}-{name}: token missing")
+                    ok = False
+                continue
             if not ts_ok:
                 print(f"tsa {rid}-{name}: present, not checked "
                       "(no `openssl ts` on this machine)"); continue
@@ -302,6 +336,7 @@ def cmd_verify():
             r = subprocess.run(cmd, capture_output=True, text=True)
             if "Verification: OK" in (r.stdout + r.stderr):
                 print(f"tsa {rid}-{name}: Verification OK")
+                verified_pairs.add((rid, name))
             else:
                 # fall back to a status check on the token itself
                 r2 = subprocess.run(
@@ -311,12 +346,44 @@ def cmd_verify():
                 imprint_hex = esha.upper()
                 token_text = r2.stdout.upper().replace(" ", "").replace("\n", "")
                 imprint_present = imprint_hex in token_text
+                if "Status: Rejected" in r2.stdout and not granted:
+                    gap_candidates.append((rid, name, "refused"))
+                    continue
                 print(f"tsa {rid}-{name}: chain-of-trust verify failed "
                       f"({(r.stderr or '').strip().splitlines()[-1] if r.stderr else 'no detail'}); "
                       f"token status Granted={granted}, "
                       f"imprint matches entry hash={imprint_present}")
                 if not (granted and imprint_present):
                     ok = False
+
+    disclosed = {"refused": 0, "no_response": 0}
+    covered = 0
+    for rid, name, kind in gap_candidates:
+        others = sum((rid, other) in verified_pairs
+                     for other, _ in TSAS if other != name)
+        gap = known_gaps.get(f"{rid}-{name}")
+        listed = gap and ((gap.get("kind") == "no_response")
+                          == (kind == "no_response"))
+        how = ("refused at issue" if kind == "refused"
+               else "no response at issue")
+        if rid >= THREE_TSAS_FROM and others >= 2:
+            covered += 1
+            print(f"tsa {rid}-{name}: {how}; the other two authorities verify")
+        elif listed and others:
+            disclosed[kind] += 1
+            print(f"tsa {rid}-{name}: disclosed gap, {how}")
+        else:
+            print(f"tsa {rid}-{name}: {how}, not covered (needs two other "
+                  "verified tokens, or a register line and one)")
+            ok = False
+    if covered:
+        print(f"not granted but covered by two other authorities: {covered}")
+    if disclosed["refused"]:
+        print(f"disclosed gaps: {disclosed['refused']} token(s) refused by the "
+              "authority at issue, listed in tools/tsa-known-gaps.json")
+    if disclosed["no_response"]:
+        print(f"disclosed gaps: {disclosed['no_response']} token(s) never "
+              "answered at issue, listed in tools/tsa-known-gaps.json")
     print("verify:", "PASS" if ok else "PROBLEMS FOUND")
     return 0 if ok else 1
 
