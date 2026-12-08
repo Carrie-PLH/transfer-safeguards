@@ -9,8 +9,10 @@ trusting this project, are described at /verify/ on this site.
   run's manifest and the hash of the entry before it.
 - `manifests/<id>.txt`: the SHA-256 of every anchored file at that run.
 - `entries/<id>.json`: the chain entry as a file.
-- `tsa/<id>-freetsa.tsr`, `tsa/<id>-digicert.tsr`: RFC 3161 timestamp tokens
-  over the entry hash, from two independent authorities.
+- `tsa/<id>-freetsa.tsr`, `tsa/<id>-digicert.tsr` and, from
+  2026-12-08T125706Z, `tsa/<id>-sectigo.tsr`: replies from RFC 3161 timestamp
+  authorities over the entry hash. A reply reading `Status: Rejected` is a
+  refusal, not a timestamp.
 - `ots/<id>.json.ots`: an OpenTimestamps proof committing the entry file to
   the Bitcoin blockchain.
 
