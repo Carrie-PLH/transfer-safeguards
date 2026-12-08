@@ -2594,3 +2594,32 @@ attended-only, is not where the cursor rests).
 Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- the
 50/51 is a standing gap, not introduced by this pass, which touched none
 of the pages outside this batch). Not deployed.
+
+## 2026-12-08 — nightly portfolio QC pass
+
+- **vermont: CONFIRMED.** Recipe capture (digest 97fee5696430), 7
+  sources, zero failures md + html. Retained, promoted (hash
+  44f4b02656daeb01). Retain-packet noted two sources with slightly less
+  text than the previous capture (source 5: 4332 -> 4306 chars; source 7:
+  3791 -> 3783 chars), both flagged by the tool as "whitespace collapsed;
+  the fetch differed too." Fidelity still returned zero failures on both
+  surfaces, so no quotation lost its source; read as benign re-fetch
+  variance, not a content change. Checked date -> Dec 8, 2026.
+- **virginia: CONFIRMED.** Recipe capture (digest c974353f8613), 4
+  sources, zero failures md + html. Retained, promoted (hash
+  5f6ed25d2a183458). Retain-packet noted source 1 one character shorter
+  (24427 -> 24426, whitespace collapsed); zero fidelity failures. Checked
+  date -> Dec 8, 2026.
+- **washington: CONFIRMED.** Recipe capture (digest 92618e36b910), 8
+  sources, zero failures md + html. Unchanged since the capture retained
+  2026-09-21-b (hash b93df384f0b0a349), promoted. Checked date -> Dec 8,
+  2026.
+
+No source-header change beyond the retrieval date on any of the three; no
+superseded-instrument signal.
+
+Cursor advanced: vermont -> virginia -> washington -> west-virginia (past
+washington, the third selected unit).
+
+Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- standing
+gap, not introduced by this pass). Not deployed.
