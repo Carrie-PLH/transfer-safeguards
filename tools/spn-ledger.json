@@ -1883,9 +1883,9 @@
       "page": "kentucky"
     },
     "https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx": {
-      "attempts": 1,
-      "consecutive_hard_failures": 1,
-      "last_attempt": "2026-12-02T054529Z",
+      "attempts": 2,
+      "consecutive_hard_failures": 2,
+      "last_attempt": "2026-12-09T091632Z",
       "last_detail": "error:no-request",
       "last_message": "The target server blocks access to https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx. (HTTP status=403)",
       "last_result": "FAILED",
@@ -2628,5 +2628,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-07T054034Z"
+  "updated": "2026-12-09T091632Z"
 }
