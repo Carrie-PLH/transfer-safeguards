@@ -2623,3 +2623,56 @@ washington, the third selected unit).
 
 Gate: build-status.py run (baseline 51/51, full 50/51, es 0/51 -- standing
 gap, not introduced by this pass). Not deployed.
+
+## 2026-12-10 — nightly review: west-virginia, wisconsin, wyoming, alabama, alaska (scheduled)
+
+Cursor was at west-virginia. Recipe-exception check (compare state-page
+count to recipe count in tools/recipes/): 52 published state pages (plus
+federal), 63 recipe files on disk including supplements; exception does
+not apply, ordinary QC pass. No ATTENDED-ONLY or BROWSER-READ page in this
+batch (kansas, minnesota, montana, new-hampshire, south-dakota are
+browser-read; texas is attended-only; none selected).
+
+- **west-virginia — confirmed.** Fresh capture of all 5 sources (recipe
+  ab565978ba2b, curl + textutil for the legacy .doc sources). Zero
+  fidelity failures, markdown and HTML. Unchanged since 2026-10-18 (hash
+  965718b0a8fabce8), promoted. Checked date advanced to 2026-12-10.
+- **wisconsin — confirmed.** Fresh capture of all 3 sources (recipe
+  8cc775743cea, curl). Zero fidelity failures, markdown and HTML. Text
+  moved and was retained (hash 2be769dc1a0c171d) — fidelity already
+  passed against the fresh capture before promotion. Checked date
+  advanced to 2026-12-10.
+- **wyoming — confirmed.** Fresh capture of all 7 sources (recipe
+  22f532dbc2fe, curl). Zero fidelity failures, markdown and HTML.
+  Unchanged since 2026-09-27 (hash 330bb290b3a43079), promoted. Checked
+  date advanced to 2026-12-10.
+- **alabama — confirmed.** Fresh capture of 2 main sources (recipe
+  8736087ebf91). Supplement alabama-complaints refreshed (recipe
+  b5a9d7cc11fd, text moved, retained, hash 6bf78ce60eca3df2). Supplement
+  alabama-rule (admincode.legislature.state.al.us GraphQL endpoint, 4
+  sources) failed capture entirely with HTTP 403 on all four — no
+  alternate transport is documented for it; the standing alabama-rule
+  packet stands unchanged, and fidelity against the full evidence set
+  (main + complaints + repealed [NO-RECIPE, standing] + rule [standing])
+  returned zero failures both before and after promoting the refreshed
+  pieces. First occurrence of this failure on file for alabama-rule — not
+  queued. Checked date advanced to 2026-12-10.
+- **alaska — UNREACHABLE (partial).** Sources 1-4 (all four
+  www.akleg.gov/basis/aac.asp BASIS queries) failed with HTTP 403; the
+  other 4 sources (health.alaska.gov, akoltco.org) captured cleanly. No
+  alternate transport is documented for the BASIS endpoint. Diagnostic
+  fidelity run against the incomplete fresh capture showed 24 failures,
+  all tracing to the four missing akleg.gov sources; the page still
+  passes with zero failures against the standing packet, which is
+  untouched. First occurrence on file for this host since the 2026-10-18
+  all-clear — not queued (threshold is three consecutive). Checked date
+  and standing packet left untouched.
+
+sync-checked-dates.py corrected 8 derived dates (table + JSON for the four
+confirmed states; alaska excluded since its date did not move).
+build-status.py: 51/51 baseline, 50/51 full (North Dakota gap predates
+this pass), unchanged. build-state-picker.py regenerated (51/51
+published). Review cursor advanced to arizona. No queue entries opened.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-10. No
+human review is claimed for this entry.
