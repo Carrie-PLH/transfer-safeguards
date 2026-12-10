@@ -1,17 +1,16 @@
-CANARY: captured source packet — the text under each SOURCE header is the publisher's own, appended mechanically; do not edit, retype, or annotate inside source bodies.
-STATE: Alabama
-SLUG: alabama
-SUPPLEMENT: complaints-page email addresses, recovered by decoding
-ASSEMBLED: 2026-09-03
-CAPTURE NOTES: This supplement re-captures the Bureau of Health Provider Standards complaints page for one reason: the standing packet's copy of it holds the department's email addresses as Cloudflare's placeholder text rather than as addresses. The Aug 30 capture recorded the page as it rendered to a text fetch, and the note in that packet says so plainly. What neither that note nor this project understood at the time is that the placeholder is not a limit of the capture: Cloudflare's obfuscation is a one-byte XOR carried in the page's own markup, so the plaintext is already in the bytes curl receives, and decoding it is extraction rather than interpretation. The capture tool decodes those attributes as of 2026-09-03 and this capture is the first here to carry the addresses the department publishes. Four are on the page; the one this state's page needed is the nursing-home complaint address. Transport: curl, no browser user-agent required, HTTP 200; extractor html-text at scope main; filters trim-lines and collapse-blank-runs. The standing packet is unchanged and remains the evidence for everything already quoted from it.
-PENDING: nothing for this supplement; it exists to carry addresses the standing packet holds only as placeholders.
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
-SOURCE 1: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints (re-captured with Cloudflare email decoding) | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source's own date: Page last updated: March 30, 2026 | retrieved: 2026-09-03
-<section class="page-section page-section-banner bg-img mb-0" style="background-image:url('')" title="photos of healthcare providers and patients">
+STATE: alabama-complaints
+ASSEMBLED: 2026-12-10
 
-<div class="page-section banner-site-title m-0 bg-img" style="background-image:url('../images/headers/providerstandards.jpg');box-shadow: inset 0 0 0 1000px rgba(0,0,0,.5);" >
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/alabama-complaints.json (recipe digest b5a9d7cc11fd). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport curl; extractor html-text; scope main; filters trim-lines, collapse-blank-runs.
+  Recipe written 2026-11-05 for tools/packets/alabama-packet-complaints.txt, which had none, so no pass could re-fetch it (pass-health finding, 2026-11-05 nightly run). Transport, extractor, scope and filters are transcribed from that supplement's own capture notes, not guessed: 'Transport: curl, no browser user-agent required, HTTP 200; extractor html-text at scope main; filters trim-lines and collapse-blank-runs.' No user_agent is set, because the note records that the host needs none. No slice: the supplement carries scope main whole. The supplement exists because the standing Alabama packet holds this page's four department email addresses as Cloudflare's placeholder text; capture.py decodes those attributes, so this recipe reproduces the addresses rather than the placeholders, and the nursing-home complaint address this state's page needs is among them. Verified 2026-11-05 by running this recipe and diffing source 1 against the retained supplement with capture-core's reader: 3,727 characters against 4,054, identical throughout except at the top, where the 2026-09-03 capture carried two raw markup lines as text (a <section ...> and a <div ...> opening tag, each on its own line) and a leading space before 'Bureau of Health Provider Standards'. Every other line matches, and all three department addresses (ACCComplaints@, ALFComplaints@, NHComplaints@adph.state.al.us) come back identical, so the page has not moved: the difference is this repository's own html-text extractor no longer emitting those unclosed tags as text. Recorded here so the first pass to retain a capture under this recipe reads that shortening as extraction rather than as the department withdrawing text. The fresh capture was not retained or promoted by the session that wrote this recipe; the 2026-09-03 supplement remains the evidence for what the Alabama page quotes.
 
- Bureau of Health Provider Standards
+SOURCE 1: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints (re-captured with Cloudflare email decoding) | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: Page last updated: March 30, 2026 | retrieved: 2026-12-10
+Bureau of Health Provider Standards
 
 Home
 
@@ -184,6 +183,4 @@ Page last updated: March 30, 2026
 NEED HELP?
 
 Having trouble finding what you are looking for? Use our A to Z Index.
-END SOURCE 1
 
-END OF PACKET — 1 source
