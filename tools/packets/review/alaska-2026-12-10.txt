@@ -1,0 +1,973 @@
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
+
+STATE: alaska
+ASSEMBLED: 2026-12-10
+
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/alaska.json (recipe digest bd40de4590dd). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport curl; extractor html-text; scope div.statute; filters trim-lines, collapse-blank-runs.
+  Captured from the Legislature's own BASIS application endpoint rather than from its pages. The page address, akleg.gov/basis/aac.asp, is a scripted client that loads section text by GET request to this same script with media=print and a secStart/secEnd range; the request carries no session token, query hash or build identifier, so it is a stable public endpoint and is admitted as first-party under the API rule in PROVENANCE.md. This range is the whole nursing-facility article of the licensing chapter. It is captured to establish, in the state's own text, that the licensing rule states no grounds, notice period or appeal route for a facility-initiated transfer or discharge; the page records that as a finding. The endpoint returns an HTML fragment with no html or body element, a single div.statute wrapping the requested sections; the scope names that div.
+- SOURCE 2: transport curl; extractor html-text; scope div.statute; filters trim-lines, collapse-blank-runs.
+  Same endpoint and same admission as source 1. The general rights section of the licensing chapter, which applies to nursing facilities; captured for the same reason, as the second place a state-stated ground or notice period would sit if the licensing rule carried one. The endpoint returns an HTML fragment with no html or body element, a single div.statute wrapping the requested sections; the scope names that div.
+- SOURCE 3: transport curl; extractor html-text; scope div.statute; filters trim-lines, collapse-blank-runs.
+  Same endpoint and same admission as source 1. The Medicaid coverage rule for nursing facilities: 7 AAC 140.540 (transfer of recipients, ten-day written notice, hearing under 7 AAC 49), 7 AAC 140.545 (discharge of recipients, same), and 7 AAC 140.585 (payment for reserving a bed during a planned absence, and none during hospitalization). The range also carries the intervening sections on payment and personal funds; a superset only adds evidence. The endpoint returns an HTML fragment with no html or body element, a single div.statute wrapping the requested sections; the scope names that div.
+- SOURCE 4: transport curl; extractor html-text; scope div.statute; filters trim-lines, collapse-blank-runs.
+  Same endpoint and same admission as source 1. The hearing chapter that 7 AAC 140.540(c) and 140.545(b) send a recipient to: 7 AAC 49.030 (request in writing to the department within 30 days; referral to the office of administrative hearings), 7 AAC 49.060 (ten-day notice of proposed agency action) and 7 AAC 49.190 (continuation of assistance while a hearing is pending). The endpoint returns an HTML fragment with no html or body element, a single div.statute wrapping the requested sections; the scope names that div.
+- SOURCE 5: transport curl; extractor pdftotext-layout; filters none.
+  The department's own hearing-rights notice and request form, listed on its Approved SDS Forms page (source 6). It is the one Alaska source that prints where a fair hearing request is sent: a mailing address, fax, email and telephone, all routed through the department's fiscal agent. The form's columnar layout renders address, fax, email and telephone on shared lines; quotations are taken as the capture renders them.
+- SOURCE 6: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  The department page that lists source 5 by name (Uni-08 Fair Hearing Rights Notice) among the division's approved forms. Captured so the form's standing as a department instrument rests on the department's own listing rather than on a file address.
+- SOURCE 7: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  The program's own site. The office's contact block (street address, telephone, toll-free number, fax, email) prints here.
+- SOURCE 8: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  The program's statement of where it sits in state government (the Department of Revenue, administered by the Alaska Mental Health Trust Authority), its hours, and its statement that discharge appeals are among the most common complaints it receives.
+
+SOURCE 5: Uni-08, Notice of Recipient Fair Hearing Rights — Alaska Department of Health (PDF) | https://health.alaska.gov/media/obljx4in/fair-hearing-rights-notice.pdf | source date: Revised 2/1/2025, as the form's footer states | retrieved: 2026-12-10
+Department of Health
+Notice of Recipient Fair Hearing Rights
+You received a letter about a decision affecting your benefits from the Alaska Medicaid office at the Department
+of Health. If you have questions about this letter, please call the Recipient Helpline at (800) 780-9972 for
+assistance. If you disagree with the decision in this letter, you have the right to request a fair hearing. You must
+submit your request within 30 days of the date on the enclosed letter under the authority of 7 AAC 49.030.
+Per 42 CFR § 431.224 an expedited hearing may be requested if the time otherwise permitted for a hearing
+would jeopardize your life, health, or ability to attain, maintain, or regain maximum function.
+How to Request a Hearing:
+Please submit a copy of the benefit determination, completed hearing request below, and any relevant
+medical records. Also include appointing documents for any Legal Guardian(s) or Power of Attorney.
+You may submit your fair hearing request via:
+      Mailing Address               Fax                          Email or Text                           Telephone
+ Attn: Fair Hearings        (907) 644-8126          fairhearings@gainwelltechnologies.com         (907) 644-6800 or
+ P.O. Box 240808            Attn: Fair Hearings                                                   (800) 780-9972
+ Anchorage, AK 99524                                                                              Opt. 2, Opt. 3, Opt. 2
+
+Name and relationship to Medicaid Member:
+Member Name:                                                     SSN or Medicaid ID#:
+Phone Number(s):                                         Email Address:
+Mailing Address:
+What is the specific Alaska Medicaid program, service(s), or benefit determination this hearing request is for:
+
+
+
+
+Fair Hearings: Prior to the hearing, you will receive a copy of all documents the Department relied on to make this
+decision. At the hearing you may represent yourself or you may ask a relative, a friend, a Power of Attorney, or other
+spokesperson to attend with you to help you. Name, relationship, email or mailing address, and phone number of any
+other people who should receive your hearing and scheduling documents:
+
+
+
+Continuation of Benefits: If you are currently receiving benefits and you request a hearing, your benefits may be
+automatically continued while you wait for the hearing decision. If you do not want to continue to receive
+benefits while your hearing is pending, you must inform the Department that you would like your benefits to
+stop. If you continue to receive benefits and the hearing authority determines the Department was correct to
+stop or reduce your benefits, you may be required to repay the cost of those services under the authority of
+42 C.F.R. 431.230 (b), 7 AAC 49.190, and 7 AAC 49.200.
+Reporting Medical Providers: If you think that the services (or lack of services) that you received from your
+medical or dental provider are unethical you may make a complaint to the Medical Board by calling
+(907) 465-2550. If you think that your provider is billing the Medicaid program for services that they have not
+provided you with or you wish to make a complaint about this provider’s compliance with the Alaska Medicaid
+program or the manner in which they provide you with Medicaid covered services, please call (800) 256-0930.
+Legal Assistance: You may obtain legal counsel if you wish. Free legal assistance may be available through
+Alaska Legal Services at (888) 478-2572, or through the Disability Law Center at (800) 478-1234.
+                                                                                                               Revised 2/1/2025
+
+SOURCE 6: Approved SDS Forms — Division of Senior and Disabilities Services, Alaska Department of Health | https://health.alaska.gov/en/resources/approved-sds-forms/ | source date: none stated on page | retrieved: 2026-12-10
+MyAlaska
+
+ Departments
+
+State of Alaska
+Department of Health
+
+Open Navigation
+
+Search site :
+
+Clear
+
+Home
+
+Services
+
+Background Check Program
+
+Child Care
+
+Child Health & Development
+
+Chronic Diseases
+
+Denali KidCare
+
+Disability Care
+
+Division of Public Assistance (DPA) Services
+
+Employment Assistance
+
+Environmental Health
+
+Financial Assistance
+
+Health Care Coverage
+
+Health Care Facilities
+
+Infectious Diseases
+
+Injury Prevention
+
+Apply for Medicaid
+
+Mental Health
+
+Nutrition
+
+Senior Care
+
+Substance Use & Treatment
+
+Supplemental Nutrition Assistance Program (SNAP)
+
+Vital Records & Certificates
+
+Women's Health
+
+For Providers & Professionals
+
+For Providers & Clinicians
+
+For Health Care Facilities
+
+For School Professionals
+
+For Businesses
+
+Centralized Reporting: Submit A Critical Incident Report
+
+Certificates & Licensing
+
+Laboratory Test Directory
+
+Medicaid Provider Assistance
+
+Research & Statistics
+
+VacTrAK Immunization Information System
+
+Alaska State Public Health Laboratories (ASPHL)
+
+Background Check Program
+
+Grants & Contracts
+
+Divisions
+
+Office of the Commissioner
+
+Behavioral Health
+
+Finance and Management Services
+
+Health Care Services
+
+Public Assistance
+
+Public Health
+
+Senior and Disabilities Services
+
+Advisory Board on Alcoholism and Drug Abuse (ABADA)
+
+Alaska Commission on Aging
+
+Alaska Mental Health Board
+
+Governor's Council on Disabilities and Special Education
+
+Statewide Suicide Prevention Council
+
+News
+
+Help
+
+Website Help
+
+Department Contacts
+
+Got a Call or Text About a Health Survey?
+
+Adult Protective Services (APS) Report of Harm
+
+Search
+Search site :
+
+Home
+
+Services
+
+Background Check Program
+
+Child Care
+
+Child Health & Development
+
+Chronic Diseases
+
+Denali KidCare
+
+Disability Care
+
+Division of Public Assistance (DPA) Services
+
+Employment Assistance
+
+Environmental Health
+
+Financial Assistance
+
+Health Care Coverage
+
+Health Care Facilities
+
+Infectious Diseases
+
+Injury Prevention
+
+Apply for Medicaid
+
+Mental Health
+
+Nutrition
+
+Senior Care
+
+Substance Use & Treatment
+
+Supplemental Nutrition Assistance Program (SNAP)
+
+Vital Records & Certificates
+
+Women's Health
+
+For Providers & Professionals
+
+For Providers & Clinicians
+
+For Health Care Facilities
+
+For School Professionals
+
+For Businesses
+
+Centralized Reporting: Submit A Critical Incident Report
+
+Certificates & Licensing
+
+Laboratory Test Directory
+
+Medicaid Provider Assistance
+
+Research & Statistics
+
+VacTrAK Immunization Information System
+
+Alaska State Public Health Laboratories (ASPHL)
+
+Background Check Program
+
+Grants & Contracts
+
+Divisions
+
+Office of the Commissioner
+
+Behavioral Health
+
+Finance and Management Services
+
+Health Care Services
+
+Public Assistance
+
+Public Health
+
+Senior and Disabilities Services
+
+Advisory Board on Alcoholism and Drug Abuse (ABADA)
+
+Alaska Commission on Aging
+
+Alaska Mental Health Board
+
+Governor's Council on Disabilities and Special Education
+
+Statewide Suicide Prevention Council
+
+News
+
+Help
+
+Website Help
+
+Department Contacts
+
+Got a Call or Text About a Health Survey?
+
+Adult Protective Services (APS) Report of Harm
+
+ MyAlaska
+ Departments
+
+Home
+
+Resources
+
+Approved SDS Forms
+
+Approved Division of Senior and Disabilities Services (SDS) Forms
+
+Continuously updated forms for SDS
+
+Current Section
+
+Overview
+
+Most SDS Approved Forms (except for those noted with asterisks *) are fillable PDFs. Forms marked with an asterisk are Word or Excel documents.
+
+To reduce the chance of forms not working correctly, we recommend that all forms be downloaded and saved before being filled out for printing or electronic submission.
+
+For assistance with reading or completing any of these forms, please contact the Policy Unit at HSS.DSDS.Policy@alaska.gov.
+
+Specific programmatic questions about a particular form should be addressed to staff in the relevant SDS program.
+
+Reminder: Please check the SDS Approved Forms webpage frequently for the most current versions of forms, as SDS makes improvements to its program forms continuously.
+
+Approved Forms
+
+ Adult Protective Services Forms
+
+View
+
+APS-01 Report of Harm
+
+Uni-16 Authorization for Release of Information
+
+Instructions for completion of UNI-16 Authorization for Release of Information
+
+ NFLOC (ALI/APDD/CCMC) Waiver Program Forms
+
+View
+
+NFLOC-04 Application for ALI/APDD/CCMC
+
+NFLOC-04 Instructions
+
+NFLOC Provider Request Inquiry Checklist
+
+NFLOC Initial Application Checklist
+
+NFLOC Renewal Application Checklist
+
+Uni-09 Verification of Diagnosis
+
+ Community First Choice Forms
+
+View
+
+CFC-07/PCS-10 Representative Designee​
+
+CFC-06 Application for Community First Choice
+
+CFC-06 Instructions
+
+CFC Provider Request Inquiry Care Coordinator Checklist
+
+CFC Provider Request Inquiry PCS Agency Checklist
+
+CFC Initial Application Checklist
+
+CFC Renewal Application Checklist​
+
+CFC-01/PCS-03
+
+Amendment to PCS Service Plan (New 6/29/2022)
+
+CFC-02/PCS-15 Application for Community First Choice Personal Care Services When Traveling
+
+CFC-03/PCS-16 Notification of Transfer Form (revised 3/25/2022)
+
+CFC-04/PCS-07 Consumer/Legal Representative Agreement
+
+CFC-05/PCS-02 Personal Care Services/CFC Personal Care Services Request for Passive Range of Motion
+
+ Environmental Modification Forms for All Waivers
+
+View
+
+Environmental Modification Services Conditions of Participation
+
+EM-01 EMOD Review Tool (Guide for EM planning)
+
+EM-02 Property Owners Consent to Environmental Modification
+
+EM-03 Request for Cost Estimate-Bathroom Accessibility
+
+EM-04 Request for Cost Estimate-Blank
+
+EM-05 Request for Cost Estimate-Door Accessibility
+
+EM-06 Request for Cost Estimate-Elevated Toilet with Grab Bars
+
+EM-07 Request for Cost Estimate-Hand Rails and Grab Bars
+
+EM-08 Request for Cost Estimate-Ramp Access
+
+EM-09 Request for Cost Estimate-Ramp Cover
+
+EM-10 Request for Cost Estimate-Roll In Shower
+
+EM-11 Request for Cost Estimate-Stair Lift
+
+EM-12 Request for Cost Estimate-Vertical Lift
+
+EM-14 Request to Select Cost Estimate other than Lowest
+
+ General Relief Forms
+
+View
+
+GR-01 Initial Application for General Relief Assisted Living Care
+
+GR-02 Renewal Application for General Relief Assisted Living Care
+
+GR-04 GR for ALC Client Activity Form
+
+ Harmony Access Forms
+
+View
+
+Harmony Access Coordinator Agreement form
+
+Harmony Privacy and Security Agreement (Individual Provider User)
+
+ ISW/IDD Waiver Program Forms
+
+View
+
+IDD-01 Eligibility Determination and R​equest for Services Application​
+
+IDD-02 Developmental Disability Determination
+
+IDD-03 ICAP Assessment Information and Consent- (Revised 6/28/23)
+
+ISW/IDD Initial and Renewal ICAP Application Checklist
+
+IDD-04 Developmental Disabilities Registration and Review
+
+IDD-05 DDRR Standardized Criteria and Scoring Guide
+
+IDD-06 Guidelines for ICAP Process
+
+IDD-08 DHSS Table of ICAP scores
+
+IDD-10 Interim ICF/IID Level of Care- (Revised 6/28/23)
+
+ISW/IDD Initial Renewal Interim Application Checklist
+
+IDD-11 ICF/IID Level of Care Determination
+
+IDD-12 Guidelines for QDC Form
+
+IDD-13 Qualifying Diagnosis Certification Form
+
+IDD-14 Request for QDC
+
+IDD-15 Request for Exception, Day Habilitation In-Residence
+
+ Long Term Care Forms
+
+View
+
+LTC-01 Long Term Care Facility Authorization
+
+LTC-02 Pre-Admission Screening and Resident Review
+
+LTC-03 Nursing Facility Transition Grant Application
+
+ Material Improvement
+
+View
+
+MI-01 Material Improvement for ALI/APDD
+
+MI-02 Material Improvement for CCMC
+
+MI-03 Material Improvement for IDD Recipients Age 3 and Older
+
+MI-04 Material Improvement for IDD Recipients Under Age 3
+
+ PCS (Personal Care Services) Participant Application and Service Request Forms
+
+View
+
+PCA-02/CFC-05 Personal Care Services/CFC Personal Care Services Request for Passive Range of MotionPCA-03/CFC-01 PCS Amendment to Service Plan
+
+PCS-07/CFC-04 Consumer/Legal Representative Agreement
+
+PCA-08 PCA Application (revised 12/28/20)
+
+Instructions for completing PCA-08 application (revised 12/30/20)
+
+PCA-08-A PCA Renewal Application (revised 12/30/20)
+
+Instruction for completing PCA-08-A renewal application (revised 12/30/20)
+
+PCA-09 Limited Power of Attorney
+
+PCS-10 PCS Representative Des​ignee
+
+PCS-12 Request for Waiver of In-Person Review of Services
+
+PCA-13 First Aid Training Verification
+
+PCA-14 Notice of Use of Private Health Care Information
+
+PCS-15/CFC-02 Application for Personal Care Service When Traveling
+
+PCS-16/CFC-03 Notification of Transfer Form (revised 3/25/2022)
+
+PCA-17/CFC-07 Shared Agency Agreement (New 6/29/2022)
+
+Uni-07 Recipient Rights and Responsibilities
+
+Uni-09 Verification of Diagnosis
+
+UNI-11: Removed (Care Coordinators should report Recipient Change of Status using note in Harmony within the demographics tab.)
+
+Uni-12 Request for Expedited Consideration
+
+ Provider Certification Forms
+
+View
+
+Provider Certification Tools:
+
+Resume Example
+
+Organization Chart Example
+
+Cert-50 QIR Quality Improvement Report Example (New 10/2/20)
+
+Provider Certification & Compliance page (application guidance)
+
+Provider Certification Forms:
+
+Cert-01 Waiver Services Provider Certification Application (Revised 11/26)
+
+Cert-02 Care Coordinator Certification Application (Revised 4/8/24)
+
+Cert-03 Worker Assurances (Revised 4/8/24)
+
+Cert-04 Notice of Appointment or Change of Program Administrator (Revised 4/10/24)
+
+Cert-05 Service Declaration: Nursing Oversight and Care Management (Revised 4/10/24)
+
+Cert-06 Service Declaration: Care Coordination Services (Revised 4/10/24)
+
+Cert-07 Service Declaration: Chore Services (Revised 4/10/24)
+
+Cert-08 Service Declaration: Adult Day Services (Revised 4/15/24)
+
+Cert-09 Service Declaration Residential Supported Living Services (Revised 4/15/24)
+
+Cert-10 Service Declaration: Day Habilitation Services (Revised 4/15/24)
+
+Cert-11(a) Service Declaration: Residential Habilitation Services - Licensed Home (Revised 11/26)
+
+Cert-11(b) Service Declaration: Residential Habilitation Services - Private Residence (Revised 11/26)
+
+Cert 11(c) Service Declaration: Residential Habilitation Services in Specialized Homes (Revised 11/26)
+
+Cert-12 Group Home Habilitation Site Information/Change of Status Report
+
+Cert-13 Family Home Habilitation Site Information/Change of Status Report
+
+Cert-14 Service Declaration: Employment Services (Revised 5/06/25)
+
+Cert-15 Service Declaration: Intensive Active Treatment Services (Revised 4/23/24)
+
+Cert-16 Service Declaration: Respite Care Services (Revised 4/15/24)
+
+Cert-17 Service Declaration: Transportation Services (Revised 4/23/24)
+
+Cert-18 Service Declaration: Meal Services (Revised 4/23/24)
+
+Cert-19 Service Declaration: Environmental Modification Services
+
+Cert-20 Care Coordinator Disclosure of Business and Familial Relationships (Revised 5/03/24)
+
+Cert-21 Specialized Residential Habilitation Services Provider Certification and Compliance Attestation (11/26)
+
+Cert-36 Personal Care Services Provider Certification Application (Revised 5/8/2024)
+
+Cert-37 Provider Certification Assurance on Policies (Revised 5/03/24)
+
+Cert-41 Provider Certification Application for Additional Service
+
+Cert-42 Report of change: Provider Agency Information
+
+Cert-44 Report of Change: Care Coordinator Information
+
+Cert-45 Out of State Attestation (New 7/22/2022)
+
+Cert-46 Care Coordination Agency Certification Conflict of Interest Attestation
+
+Cert-47 Individual Care Coordinator Conflict of Interest Assurance
+
+Cert-48 Conflict of Interest Exception Application
+
+Cert-50-QIR Quality Improvement Report Template (New 10/2/20)
+
+Cert-50 QIR Quality Improvement Report Example
+
+ TABI Forms
+
+View
+
+TABI-01 Mini-grant application
+
+TABI-02 TABI Verification of Diagnosis
+
+ Teleassessment
+
+View
+
+TELE-01 Environmental Questionnaire
+
+TELE-02 Consent for Teleassessment
+
+ Universal Program Forms
+
+View
+
+ * Uni-02 Support Plan for all Waivers and CFC (Removed 8/3/23, now done in Harmony)
+
+* Uni-03 Plan of Care Amendment all Waivers (Removed 8/3/23, now done in Harmony)
+
+* Uni-04 Application for ALI/APDD/CCMC/CFC (Removed. As of 10/01/22, use the NFLOC-04 or the CFC-06)
+
+Uni-05 Appointment for Care Coordinator/Targeted Case Management Services ​(Revised 11/2025)
+
+Uni-07 Recipient Rights and Responsibilities
+
+Uni-08 Fair Hearing Rights Notice (effective Oct. 1, 2024)
+
+Uni-09 Verification of Diagnosis
+
+UNI-10: Removed (SDS no longer approves exceptions to monthly visits by Care Coordinators.)
+
+UNI-11: Removed (Care Coordinators should report Recipient Change of Status using note in Harmony within the demographics tab.)
+
+Uni-12 Request for Expedited Consideration
+
+* Uni-14 Services Overview and Cost Sheet (all waivers) (removed 1/31/2023, now done in Harmony)
+
+* Uni-14A ISW Services Overview and Cost Sheet (removed 1/31/2023, now done in Harmony)
+
+* Uni-14B CFC Services Overview and Cost Sheet (removed 1/31/2023, now done in Harmony)
+
+Uni-15 Person Centered POC Questionnaire
+
+Uni-16 Authorization for Release of Information
+
+Instructions for completion UNI-16 Authorization for Release of Information
+
+Uni-17 ROI Revocation (revised 12/29/2020)
+
+Uni-18 NOCM Nursing Care Plan (revised 1/10/2021)
+
+Uni-19 Care Provider Training Checklist
+
+Uni-20 24-Hour Care Calendar
+
+Uni-20 24-Hour Care Calendar Instructions & Examples
+
+Resources
+
+Forms
+
+Other Related Services
+
+Related Education
+
+Contact
+
+Other related resources
+
+Related Organizations
+
+Division of Senior & Disabilities Services
+
+Provider Certification & Compliance Unit
+
+State of Alaska | Department of Health
+
+ Accessibility
+
+ Archives
+
+ Careers
+
+ State of Alaska
+
+ State Employees
+
+ Intranet
+
+ myAlaska
+
+ Departments
+
+Facebook
+
+LinkedIn
+
+YouTube
+
+X
+
+Instagram
+
+GovDelivery
+
+Department contact information
+
+3601 C Street, Suite 902
+
+Anchorage, Alaska 99503
+
+350 Main Street, Suite 404
+
+Juneau, AK 99811
+
+Sán uu dáng gíidang?
+(Xaat Kíl) Hello, how are you?
+
+ Department of Health
+
+ Department Contacts
+
+ Email the Department
+
+ Email the Webmaster
+
+Copyright © State of Alaska
+
+SOURCE 7: The Office of Long Term Care Ombudsman — home page (Alaska) | https://akoltco.org/ | source date: none stated on page | retrieved: 2026-12-10
+Skip to primary navigation
+
+ Skip to main content
+
+The Office of Long Term Care Ombudsman
+
+Advocating for the rights, dignity, and welfare of older Alaskans.
+
+About
+
+Resident Rights
+
+Assisted Living Home Rights
+
+Nursing Facility Rights
+
+File a Complaint
+
+Volunteer
+
+Resources
+
+Connect
+
+Contact Us
+
+Staff
+
+Latest Updates
+
+Coverage Area
+
+Certified Ombudsmen
+
+Advocating for the rights, dignity, and welfare of older Alaskans.
+
+What is an Ombudsman?
+
+Ombudsman (“awm’-buds’-man”) is a Swedish word meaning “representative of the people.” A long term care ombudsman represents Alaskans aged 60 and older residing in an assisted living or nursing home.
+
+What Can an Ombudsman Do?
+
+Federal and State law authorize the Ombudsman to identify, investigate and resolve complaints made by, or on behalf of, seniors in long term care facilities. State law also authorizes the Ombudsman to resolve problems relating to the “residential circumstances” of seniors who live in their own homes.
+
+Will My Name Be Kept Confidential?
+
+Yes. Federal and state law require the Ombudsman to protect your identity unless you give us consent to release your name.
+
+Can I Help The Ombudsman Keep Older Alaskans Safe?
+
+Yes. We train, certify and supervise adult volunteers throughout Alaska to provide Ombudsman services to seniors living in long term care facilities. Click on the Volunteer tab in the menu to the left to find out more.
+
+How Do I File A Complaint Or Ask For Help?
+
+Call (907) 334-4480 or 1-800-730-6393.
+
+You can also submit a complaint online.
+
+Contact Us
+
+3745 Community Park Loop, Suite 200
+
+Anchorage, Alaska 99508
+
+(907) 334-4480
+
+(800) 730-6393
+
+fax: (907) 334-4486
+
+email: akoltco@alaska.gov
+
+Certified Ombudsmen
+
+Username
+
+Password
+
+ Remember Me
+
+Lost Password
+
+© 2026 · The Office of Long Term Care Ombudsman, State of Alaska
+
+SOURCE 8: About Us — The Office of Long Term Care Ombudsman (Alaska) | https://akoltco.org/about-us/ | source date: none stated on page | retrieved: 2026-12-10
+Skip to primary navigation
+
+ Skip to main content
+
+The Office of Long Term Care Ombudsman
+
+Advocating for the rights, dignity, and welfare of older Alaskans.
+
+About
+
+Resident Rights
+
+Assisted Living Home Rights
+
+Nursing Facility Rights
+
+File a Complaint
+
+Volunteer
+
+Resources
+
+Connect
+
+Contact Us
+
+Staff
+
+Latest Updates
+
+Coverage Area
+
+Certified Ombudsmen
+
+Advocating for the rights, dignity, and welfare of older Alaskans.
+
+About Us
+
+Does every state and territory in the U.S. have an Office of the Long Term Care Ombudsman?
+
+There is Long Term Care (LTC) Ombudsman program in every state and territory.  As authorized under federal and state law, Alaska’s LTC Ombudsman program protects the rights, safety and welfare of older persons residing in assisted living and nursing homes across the state.  Alaska’s LTC Ombudsman program is in the Department of Revenue and administered by the Alaska Mental Health Trust Authority.  The office is located at 3745 Community Park Loop, Suite 200, in Anchorage.
+
+Are Alaska’s LTC Ombudsman services free?
+
+All services provided by our program are free.  Our goal is to make sure every older Alaskan residing in an assisted living or nursing home has access to LTC Ombudsman services to assist them in resolving their issues. LTC Ombudsman make unannounced visits to facilities to monitor conditions and investigate complaints made by, or on behalf of, residents.
+
+Ombudsmen can also investigate complaints from seniors living in their own homes when the complaints relate to problems affecting their residential circumstances.  We are available to provide information, referral, and consultation to seniors, their families and providers.  Contact our office Monday through Friday 8:00 a.m. to 4:30 p.m.  You can call our office at 1-800-730-6393, file a complaint online by clicking here or send us an email at akoltco@alaska.gov.  Sometimes complaints are very serious and involve abuse, neglect, exploitation or the use of undue influence to harm vulnerable seniors.  These complaints receive top priority in our program.
+
+What kinds of complaints does the Ombudsman receive?
+
+Sometimes complaints we receive are very serious and involve abuse, neglect, exploitation or the use of undue influence to harm vulnerable seniors.  These complaints receive top priority in our program.
+
+The top five complaints in nursing homes are:
+
+Discharge & Eviction
+
+Issues with guardian or legal representative
+
+Failure to respond timely to requests for assistance
+
+Less restrictive placement/housing
+
+Ability to exercise rights & personal choice
+
+The top five complaints for assisted living homes are:
+
+Discharge & Eviction
+
+Issues with guardian or legal representative
+
+Ability to exercise rights & personal choice
+
+Least restrictive setting
+
+Food service
+
+How does the Ombudsman resolve complaints?
+
+Our Ombudsmen ask the resident how they would like the complaint resolved.  If the resident is unable to communicate, we take direction for the resident’s representative or guardian.  Our goal is to resolve complaints to the satisfaction of the resident.
+
+Our goal is to resolve complaints in a collaborative manner with the staff from the facility or agency.  However, if that is not possible, we will seek other remedies to ensure that older Alaskans receive the care they need and are treated with respect.
+
+What if my complaint relates to someone who is under 60 years old?
+
+If you want to make a report of harm for someone who is under the age of 60, please contact Adult Protective Services at (907) 269-3666 or (800) 478-9996.  If they have a disability and you believe they have been discriminated against, call Disability Law Center of Alaska at (907) 565-1002 or (800) 478-1234.
+
+If you do not know where to start with resolving a problem in long term care, you are welcome to call us at (907) 334-4480 or (800) 730-6393.  We will do our best to connect you with the help you need.
+
+How Do I File A Complaint Or Ask For Help?
+
+Call (907) 334-4480 or 1-800-730-6393.
+
+You can also submit a complaint online.
+
+Contact Us
+
+3745 Community Park Loop, Suite 200
+
+Anchorage, Alaska 99508
+
+(907) 334-4480
+
+(800) 730-6393
+
+fax: (907) 334-4486
+
+email: akoltco@alaska.gov
+
+Certified Ombudsmen
+
+Username
+
+Password
+
+ Remember Me
+
+Lost Password
+
+© 2026 · The Office of Long Term Care Ombudsman, State of Alaska
+
