@@ -1,0 +1,16 @@
+{
+ "entry": {
+  "file_count": 503,
+  "id": "2026-12-10T085220Z",
+  "manifest_file": "manifests/2026-12-10T085220Z.txt",
+  "manifest_sha256": "9364c749e727b02a5ae1800237200e1ba29c471929e5e41ff851a21fad982763",
+  "note": "nightly review: west-virginia/wisconsin/wyoming/alabama confirmed, alaska unreachable",
+  "paths": [
+   "tools/packets"
+  ],
+  "prev_entry_sha256": "8e9e36fbfabe9f4a26acb26a486a8bc8ed88d660cb3431b6f189c49fcf9340ca",
+  "repo": "transfer-safeguards",
+  "utc": "2026-12-10T08:52:20+00:00"
+ },
+ "entry_sha256": "ff449500e4d3d5492a43465cf3cac4813b7e9be04032173fb9bf445bd4271028"
+}
