@@ -2676,3 +2676,58 @@ published). Review cursor advanced to arizona. No queue entries opened.
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-10. No
 human review is claimed for this entry.
+
+## 2026-12-12 — rotation pass: arizona, arkansas confirmed; california unreachable (3rd consecutive) (scheduled, portfolio-nightly-qc-review)
+
+Cursor read at arizona; batch was arizona, arkansas, california (arizona
+and the next two alphabetically). None of the three is browser-read or
+attended-only at the page level.
+
+- **arizona — confirmed.** Fresh capture of all 5 sources (recipe
+  4bee96ede9a5, curl). Zero fidelity failures, markdown and HTML. Text
+  moved (source 3, AHCCCS grievance page: a menu-category label renamed
+  "Quality of Care Received" to "Quality, Access to Care, and
+  Eligibility", and a transient Outlook-outage banner present on
+  2026-11-15 is gone — neither is quoted on the page) and was retained
+  (hash f4f8edb82945fea4), promoted. Checked date advanced to Dec 12,
+  2026.
+- **arkansas — confirmed.** Fresh capture of all 4 main sources (recipe
+  6b3471c34a8f, curl); 1-character whitespace movement on sources 1-3,
+  no fact affected. Supplement arkansas-dhs (humanservices.arkansas.gov,
+  chrome transport per its recipe — the host still refuses curl with a
+  bare nginx 403) re-captured this pass: the URL was loaded in the
+  built-in browser pane, its body text taken and supplied via
+  `--supply`, per FA-D-20261130-01. Zero fidelity failures against the
+  full evidence set (main + refreshed dhs + standing medicaid
+  supplement), markdown and HTML, both before and after promoting.
+  Supplement arkansas-medicaid (a PDF requiring an owner-approved
+  attended download) left standing, not attempted. Checked date advanced
+  to Dec 12, 2026.
+- **california — UNREACHABLE (7 of 9 sources; 3rd consecutive pass).**
+  Recipe capture (recipe d54553fc0578) over curl, the recipe's own
+  documented transport, run twice with identical results both times:
+  sources 4 and 9 (leginfo.legislature.ca.gov) and 5-8
+  (govt.westlaw.com/calregs) returned HTTP 403; source 2 (dhcs.ca.gov)
+  failed with a `main` scope-selector miss. Only sources 1 (cdph.ca.gov)
+  and 3 (aging.ca.gov) captured cleanly, both times. Diagnostic: curled
+  sources 4 and 5 directly with and without `--http1.1` — both returned
+  403 under both protocols, ruling out the HTTP/2-negotiation-refusal
+  pattern CLAUDE.md documents for Arizona/Rhode Island (so the
+  http_version fix proposed on 2026-10-20 would not resolve this). The
+  standing packet (last confirmed 2026-09-24, all 9 sources) was checked
+  unchanged and still passes with zero failures; nothing retained; checked
+  date untouched. This is the third consecutive unreachable pass for
+  california (2026-10-20, 2026-11-17, now 2026-12-12), meeting the
+  three-consecutive threshold: queue entry FA-Q-20261212-02
+  (unreachable-repeated) opened in field-assembly-standard. Partial
+  capture preserved at tools/packets/review/california-2026-12-12.txt.
+
+sync-checked-dates.py corrected 4 derived dates (table + JSON for arizona
+and arkansas; california excluded, date unchanged). build-status.py:
+51/51 baseline, 50/51 full (North Dakota gap predates this pass,
+unchanged). build-state-picker.py regenerated (51/51 published). Review
+cursor advanced past california to colorado. Queue entry opened:
+FA-Q-20261212-02.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-12. No
+human review is claimed for this entry.

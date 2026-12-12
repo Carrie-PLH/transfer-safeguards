@@ -1,15 +1,15 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
-STATE: arkansas
-SLUG: arkansas
-ASSEMBLED: 2026-09-04
-SUPPLEMENT: dhs — the Department of Human Services' File an Appeal page, which names the Office of Appeals and Hearings and prints its filing address and email.
+STATE: arkansas-dhs
+ASSEMBLED: 2026-12-12
 
 CAPTURE NOTES:
-- SOURCE 1: transport browser (the session's built-in browser, document.body.innerText, sliced from the breadcrumb "Home > Contact Us > File an Appeal" to the footer's "Learn About Programs"); extractor none; filters none. humanservices.arkansas.gov returns a bare nginx 403 to curl on every path tried, over HTTP/1.1 and HTTP/2, with and without a browser user-agent, Accept and Accept-Language headers; the session fetch tool returns the site's navigation menus twice and none of the page body. A browser rendering was the only transport that produced the page, and this capture is therefore a last-resort transport under PROVENANCE.md: NOT RE-VERIFIABLE BY THE AUTOMATED PASS, and the review pass must not read a failed curl as evidence that the page moved. The page's dropdown headings and their bodies were all present in the rendered text; nothing was expanded by hand. The page nowhere mentions nursing facilities, transfers or discharges: it is carried for the office's address and email only, and the page says so.
-- PENDING: a department page that names the Office of Appeals and Hearings as the office that hears a nursing home resident's objection to transfer or discharge under 20 CAR § 400-2505(d); the Office of Appeals and Hearings' own page (rendered on 2026-09-04, it carries no filing address and was not captured); Arkansas Code § 20-10-1005, which the rule cites, on the Legislature's code site.
+- Captured by tools/capture.py from tools/recipes/arkansas-dhs.json (recipe digest 2d6d69a8bceb). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport chrome; extractor none; slice from 'Home > Contact Us > File an Appeal' to 'Learn About Programs'; filters none (fetched by the session reader and supplied).
+  Recipe written 2026-11-05 for tools/packets/arkansas-packet-dhs.txt, which had none, so no pass could re-fetch it (pass-health finding, 2026-11-05 nightly run). Transport is chrome because the supplement's capture notes record that humanservices.arkansas.gov returns a bare nginx 403 to curl on every path tried, over HTTP/1.1 and HTTP/2, with and without a browser user-agent, Accept and Accept-Language headers, and that the session's web-fetch tool returned the site's navigation menus twice and none of the page body; a browser rendering was the only transport that produced the page. Extractor none, as the capture was document.body.innerText. The slice anchors are the ones that capture already used: the breadcrumb line down to the footer's 'Learn About Programs'. The supplement is carried for the Office of Appeals and Hearings' address and email only — the page nowhere mentions nursing facilities, transfers or discharges, and says so itself. This records the method and makes it executable by a session with a browser; it does not make the source re-verifiable by the unattended pass, which the packet's capture notes state and which stays true.
 
-SOURCE 1: File an Appeal — Arkansas Department of Human Services | https://humanservices.arkansas.gov/contact-us/file-an-appeal/ | source's own date: none stated on page | retrieved: 2026-09-04
+SOURCE 1: File an Appeal — Arkansas Department of Human Services | https://humanservices.arkansas.gov/contact-us/file-an-appeal/ | source date: none published | retrieved: 2026-12-12
 Home > Contact Us > File an Appeal
 
 File An Appeal
@@ -81,7 +81,7 @@ Office of Appeals and Hearings
 P.O. Box 1437, Slot S101
 Little Rock, Arkansas 72203-1437
 
-A Child Maltreatment Investigation Had A “True Finding” That Would Place Me On The Child Maltreatment Registry.
+A Child Maltreatment Investigation Had A "True Finding" That Would Place Me On The Child Maltreatment Registry.
 
 You must ask for an administrative hearing to contest the finding within 30 calendar days of getting a notice about the true findings in the child maltreatment investigation.
 
@@ -95,7 +95,7 @@ Little Rock, Arkansas 72203-1437
 
 The Appeals & Hearing Section will send you a letter about the hearing, including the time, date and place of the hearing. The name of the hearing officer will also be included. Hearings are held by telephone if neither you nor DHS requests the hearing to be in person. If the hearing is held in person, it will be held in a DHS office closest to where you live, unless the Administrative Law Judge decides the hearing should be held by videoconference.
 
-An Adult Maltreatment Investigation Had A “True Finding” That Would Place Me On The Adult Maltreatment Registry.
+An Adult Maltreatment Investigation Had A "True Finding" That Would Place Me On The Adult Maltreatment Registry.
 
 If you disagree with a true finding, you can ask for a hearing to appeal the finding. You must ask for the administrative hearing within 30 calendar days of getting a notice about the true findings in the adult maltreatment investigation.
 
@@ -136,6 +136,4 @@ You may send your request by mail to:
 Medicaid Provider Appeals Office
 4815 West Markham Street – Slot 31
 Little Rock, AR 72205
-END SOURCE 1
 
-END OF PACKET — 1 sources
