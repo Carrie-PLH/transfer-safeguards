@@ -2731,3 +2731,49 @@ FA-Q-20261212-02.
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-12. No
 human review is claimed for this entry.
+
+## 2026-12-13 — rotation pass: colorado unreachable; connecticut, delaware confirmed (scheduled, portfolio-nightly-qc-review)
+
+Cursor read at colorado; batch was colorado, connecticut, delaware (colorado
+and the next two alphabetically). None of the three is browser-read or
+attended-only at the page level (texas carries that status in this
+collection and was not in this batch).
+
+- **colorado — UNREACHABLE (1st pass).** Recipe capture (digest
+  29dfd40e0168) attempted twice, five minutes apart, with identical results
+  both times: sources 1-4 and 6 — all four addressed at
+  www.sos.state.co.us/CCR/GenerateRulePdf.do, the Secretary of State's
+  rule-PDF generator for both rules this page draws from — returned HTTP
+  500 on every attempt; only source 5 (cdhs.colorado.gov, the Ombudsman
+  page) captured cleanly both times. A direct curl to the GenerateRulePdf.do
+  endpoint, with and without `--http1.1`, also returns 500, ruling out an
+  HTTP/2-negotiation refusal of the kind recorded for Arizona and Rhode
+  Island. This reads as a host-side failure on the generator itself, not a
+  fact about either rule's text. The standing packet (last rebuilt
+  2026-11-27, following that date's drift) was not re-verified and is left
+  standing; nothing retained, checked date untouched. No prior "unreachable"
+  result stands in colorado's retention manifest, so this is the first such
+  pass and the three-consecutive threshold for an `unreachable-repeated`
+  queue entry is not met.
+- **connecticut — CONFIRMED.** Recipe capture (digest 5f9a18903066), 4
+  sources, no supplements. Zero fidelity failures, markdown and HTML.
+  Retained — unchanged since 2026-09-17.txt (hash 71b82a37828a13ea).
+  Promoted. Checked date -> 2026-12-13.
+- **delaware — CONFIRMED.** Recipe capture (digest f5369fe37370), 4 sources,
+  no supplements. Zero fidelity failures, markdown and HTML. Retained (hash
+  6b2b3df9c8866025); source 2 (the DHCQ contact page) lost one character of
+  whitespace against the prior capture, cosmetic, no fact affected. Promoted.
+  Checked date -> 2026-12-13.
+
+Source headers moved only in retrieval dates on connecticut and delaware;
+nothing reads as instrument replacement. No `superseded` entry warranted.
+
+Cursor advanced: colorado -> district-of-columbia (past delaware, the third
+selected unit; colorado's unreachable result does not hold the cursor back).
+
+sync-checked-dates.py: 4 derived dates corrected (table + json, connecticut
+and delaware). build-status.py: baseline 51/51, full 50/51 (pre-existing
+gap, unaffected). No queue entries opened.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-13. No human
+review is claimed for this entry.
