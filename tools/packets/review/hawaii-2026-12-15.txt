@@ -4,18 +4,19 @@ STATE: hawaii
 ASSEMBLED: 2026-12-15
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/hawaii.json (recipe digest 637d9ea53696). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/hawaii.json (recipe digest 627b8bc88e34). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text, with the one exception named in the next note.
 - Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Attended source(s) 4: those bytes were delivered once, by hand, out of a browser, so no later run can fetch them again and the sentence above does not hold for them. The artifact hash recorded for an attended source is a one-time witness of the bytes this extractor read -- taken in the page over the buffer that was delivered, and taken again on the delivered file, with both required to agree -- and not a digest a second run reproduces. It is not stable across serializations either: on a host that rewrites the DOM after load, two serializations of a single page load differ, which is why the hash has to cover the buffer actually delivered. The extracted text below is unaffected, because the scope selectors exclude that machinery -- it is the witness that cannot be reproduced, not the body.
 - SOURCE 1: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The department's own index of every Title 11 chapter, with the responsible office, contact and date for each. Its row for 11-94.2 (Nursing Facilities, Office of Health Care Assurance, 09/16/22) is the department's statement that the chapter exists, when it was adopted and who administers it, and the row links source 2. Captured because the chapter itself cannot be quoted (see source 2) and this page can. Cloudflare obfuscates the contact emails on the page; the shared capture reader decodes them.
 - SOURCE 2: transport curl; extractor pdftotext-layout; filters none.
   THE OPERATIVE RULE, AND IT CANNOT BE QUOTED. The file is 66 pages; only the cover sheet has a text layer (pdffonts lists fonts on that page alone, and pdftotext yields seventeen lines), and the remaining pages, including the chapter's admission, transfer and discharge section, are a scanned image. What this capture holds is the department's own cover statement: the repeal of 11-94.1, the adoption of 11-94.2, and the date. That is quotable; nothing beneath it is. OCR is not a capture under PROVENANCE.md and is not used. No second publisher exists: the department's Title 11 index (source 1) links only this file, the Lieutenant Governor's rules page links back to the department, and the Legislature publishes statutes, not administrative rules. The page records the chapter as capture-blocked and links this file so a reader can read the scan, which a person can do and this discipline cannot. If the department posts a text version, this source is re-based to it and the page rebuilt.
 - SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The program's own page on the department's site: its statement of what it does and its contact (an Oahu telephone number and an email, the email Cloudflare-obfuscated and decoded by the shared reader). The page prints no street address for the program; the department's Info Line appears in the site footer.
-- SOURCE 4: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
-  The Medicaid agency's page on appeals. It addresses eligibility determinations and health-plan actions, states the ninety-day window and the ways a hearing may be requested, and prints the division's addresses and telephone numbers; it does not mention nursing facilities or a facility's transfer or discharge decision, and the page says so. The page embeds its own content a second time as a JSON string inside a data attribute, which a body capture carries as escaped markup; the rendered copy is what is quoted.
-- SOURCE 5: transport curl; extractor pdftotext-layout; filters none.
-  The department's hearing request form, linked from source 4. Its checkboxes name the actions it is for (denials, terminations, spenddown and cost-share changes, health-plan denials) and its aid-paid-pending paragraph states the ten- and fifteen-day windows. Nothing on it names a nursing facility's transfer or discharge. The address is the site's content-repository path for the file, as the page links it.
+- SOURCE 4: transport curl; extractor html-text; scope article; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  The Medicaid agency's page on appeals. It addresses eligibility determinations and health-plan actions, states the ninety-day window and the ways a hearing may be requested, and prints the division's addresses and telephone numbers; it does not mention nursing facilities or a facility's transfer or discharge decision, and the page says so. Marked attended 2026-12-15 (FA-Q-20261215-04): the site migrated to a Next.js App Router build that streams this content inside a React Server Components flight payload (self.__next_f.push wire-format arrays, not literal HTML), behind a visible 'Loading page' Suspense fallback in the HTML curl receives; the article element only carries real text after the browser runs the client bundle. The .html address also 403s to curl over HTTP/2 (308-redirects to the extensionless address over HTTP/1.1), which is a separate, now-moot problem once the source is attended. Supply the <article> element's outerHTML from a real browser tab (document.querySelector('article').outerHTML) each pass.
+- SOURCE 5: transport curl; extractor pdftotext-layout; http_version 1.1; filters none.
+  The department's hearing request form, linked from source 4. Its checkboxes name the actions it is for (denials, terminations, spenddown and cost-share changes, health-plan denials) and its aid-paid-pending paragraph states the ten- and fifteen-day windows. Nothing on it names a nursing facility's transfer or discharge. The address is the site's content-repository path for the file, as the page links it. Updated 2026-12-15 (FA-Q-20261215-04): the old jcr:content address 404s; found the current address via the site's own Forms search (same document, same filename, revised Dec. 2018) and confirmed it returns 200 under curl --http1.1.
 
 SOURCE 1: Department of Health Administrative Rules, Title 11 (index) — Hawaii Department of Health, Office of Planning, Policy and Program Development | https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/ | source date: none stated for the page; each chapter row carries the chapter's own adoption or amendment date | retrieved: 2026-12-15
 Skip to Content
@@ -589,4 +590,174 @@ Privacy Policy
 Contact e-mail
 
 Copyright © 2026, State of Hawaii. All rights reserved.
+
+SOURCE 4: Grievance and Appeals — Med-QUEST Division, Hawaii Department of Human Services (Hawaii Medicaid) | https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals | source date: none stated on page | retrieved: 2026-12-15
+Home
+
+Members & Applicants
+
+Rights & Responsibilities
+
+Grievance and Appeals
+
+Grievance and Appeals
+
+Member's Grievance and Appeal Rights with the Health Plans
+
+AlohaCare
+
+HMSA
+
+Under QUEST Integration, select the preferred language and go to pgs. 66-71 of the member handbook.
+
+Kaiser Permanente Member Handbook
+
+No link for member grievances and appeals but the information is found in the member handbook.
+
+'Ohana Health Plan
+
+UnitedHealthcare Community Plan
+
+Click on 'Member resources' towards the bottom of the webpage.
+
+Applicant's Appeal Rights
+
+If you do not agree with the foregoing determination, you may call, write, use other commonly available electronic means, or visit the Med-QUEST Eligibility Branch to request an informal review meeting with the eligibility worker and/or his/her supervisor. In addition, you may request an administrative hearing with a Hearing Officer. You will be given the opportunity to present evidence in support of your position that the intended action is incorrect.  You do not need to first have an informal review meeting in order to request an administrative hearing.
+
+You must make your request for either an informal review or an administrative hearing in-person, by telephone, mail, or through other commonly available electronic means.  If you wish to submit a written request, you may use the Department’s form or write your request on any paper.  Your request must be received by our office within 90 calendar days from the date of this notice.
+
+You may have someone else request, or speak, for you at the informal review or administrative hearing.  This person is called an authorized representative.  If you did not designate an authorized representative on your application, please provide written authorization for the person to represent you or you may use the Department’s Request for a Hearing form.  The written authorization must be received by the Med-QUEST Eligibility Office in order to acknowledge any actions taken by your authorized representative.  An authorized representative must agree to maintain, or be legally bound to the confidentiality of any information regarding the applicant or beneficiary that is provided by the department.  An authorized representative who is a provider, staff member or volunteer of an organization must agree to sign an agreement to comply with regulations relating to confidentiality of information, prohibition against reassignment of provider claims as appropriate for a health facility or an organization acting on the facility’s behalf; must meet the authentication and data security standards required under State and federal law or otherwise specified by the department.  If you choose to have an authorized representative, you may withdraw his or her name or replace the person with another authorized representative at any time.
+
+At the informal review meeting or at the administrative hearing, you and/or your authorized representative will have the opportunity to explain why you do not agree with the decision.  At your request, our office will provide you with information about a Legal Aid Office that may be able to advise or represent you at no cost.  Please let us know if you need an interpreter or other aid to help you communicate with us at the informal review or administrative hearing.
+
+H.A.R. 1703.1-2 & 1703.1-3
+
+Applicant/Eligibility and Contact Information:
+
+Phone: | 800-316-8005 | |
+
+Fax: | 800-576-5504 | |
+
+Mailing Address: | Department of Human Services Med-QUEST Division Attention: Eligibility Section P.O. Box 700190 Kapolei, Hawaii 96709-0190 | |
+
+Member Grievance and Appeal Contact Information: Phone: | 808-692-8094 | |
+
+Fax: | 808-692-8087 | |
+
+Mailing Address: | Department of Human Services Med-QUEST Division Attention: Health Care Services Branch P.O. Box 700190 Kapolei, Hawaii 96709-0190 | |
+
+Provider Enrollment Inquiries: Email: | HCSBInquiries@dhs.hawaii.gov Subject Line: Provider Enrollment Inquiries | |
+
+Phone: | 808-692-8099 | |
+
+ | | |
+
+Provider Grievance and Appeals: | Please contact the Health Plan(s) | |
+
+ | | |
+
+SOURCE 5: DHS 1161, Request for a Hearing (Rev. 12/18) — Med-QUEST Division, Hawaii Department of Human Services (PDF) | https://medquest.hawaii.gov/api/media/file/DHS_1161_Rev_1218_Fillable.pdf | source date: Rev. 12/18, as the form's footer states | retrieved: 2026-12-15
+State of Hawaii                                                                                             CLEAR FORM Med-QUEST Division
+Department of Human Services
+                                                           FOR DEPARTMENT USE ONLY
+Case Name                                                Case Number                          Date Request Received:
+Unit Worker Name:                                        Unit                                 (Check One)     TEL        PER       MAIL   OTH
+
+                                                         REQUEST FOR A HEARING
+I.       I __________________________________ am requesting a hearing for the following reasons:
+              (Print Applicant/Beneficiary First and Last Name)
+         I DO NOT AGREE with the action taken by the Med-QUEST Unit/Office.
+A.
+                  1.   My application was denied.
+                  2.   My redetermination for continued medical assistance was terminated.
+                  3.   Assessment of a spenddown, cost share, or enrollment fee.
+                  4.   Change in spenddown, cost share or enrollment fee amount.
+              
+                   5.   Other (Specify)
+ Explain item(s) checked above
+
+                                                  (Continue on the back of this form if you need more space)
+B.
+         I DO NOT AGREE with the action taken by the managed care health plan.
+              1. My coverage or service was denied or terminated.
+
+               2. Other (Specify)
+ Explain item(s) checked above:
+
+                                                      (Continue on the back of this form if you need more space)
+
+II.      A beneficiary may request for Aid Paid Pending and benefits may be restored while you wait for a
+         hearing decision if:
+A.       Item I-A2-A5 as a beneficiary was selected above and this form received by the Med-QUEST office
+         within 15 calendar days from the date of the adverse notice; or
+B.       Item I-B was selected above and this form received by the Med-QUEST office
+         within 10 calendar days from the date of the adverse notice; and
+C.       Select one option below. (If you do not make a selection, you will not automatically receive Aid Paid Pending.)
+                    Yes. I want my benefits restored while waiting for a hearing decision and acknowledge that if the
+                            hearing decision is in favor of the Department or if I decide to withdraw or abandon my request
+                            for a hearing before a decision is made, I must repay all medical assistance or coverage I received
+                            for this period.
+                    No. I do not want my benefits restored.
+
+III.     Optional Designation of Authorized Representative:
+
+         I give my permission to                                                        to be my Authorized Representative
+                                           Print name of Authorized Representative
+
+         to represent me and act for me in the Hearing.
+
+
+          (Print Applicant/Beneficiary Name)           (Applicant/Beneficiary’s Signature)       (Date)                (Mailing Address)
+
+           Authorized Representative Signature                     (Date)                             (Mailing Address)
+
+IF AN AUTHORIZED REPRESENTATIVE IS SIGNING ON BEHALF OF AN APPLICANT/BENEFICIARY, THEY MUST ATTACH A COPY
+OF THE POWER OF ATTORNEY, GUARDIANSHIP DOCUMENT, A COMPLETED DHS 1121- “DESIGNATION OR REVOCATION OF
+AN AUTHORIZED REPRESENTATIVE” FORM OR DHS 1121A-“AGREEMENT TO ACT AS AN AUTHORIZED REPRESENTATIVE”
+FORM TO THIS SUBMISSION.
+
+       DHS 1161 (Rev. 12/18)                                                Page 1 of 2
+
+FORM PURPOSE
+
+The DHS 1161 “Request for A Hearing” form may be used by the applicant or beneficiary to request a
+hearing. An applicant or beneficiary may also request a hearing through telephone, mail, in-person, or
+other commonly available electronic means.
+
+FORM INSTRUCTIONS
+
+Section I.
+If an Authorized Representative is assisting an Applicant/Beneficiary with the completion of this form the
+Authorized Representative shall read the instructions in Section III.
+    1. Print Applicant/Beneficiary First and Last Name.
+    2. Applicant/Beneficiary/Authorized Representative to check appropriate box and explain.
+
+Section II.A. and Section II.B.
+Applicant/Beneficiary or Authorized Representative is being informed when Aid Paid Pending may be
+restored based upon when the request was received.
+
+Section II.C:
+The beneficiary who:
+             Selects “Yes” shall have his/her benefits restored under Aid Paid Pending a hearing decision.
+             Selects “No” shall not have his/her benefits restored under Aid Paid Pending a hearing decision.
+             Does not select either option, will automatically have his/her benefits restored under Aid Paid
+              Pending a hearing decision.
+
+Section III: If the applicant or beneficiary wishes to designate an Authorized Representative, print name of
+Authorized Representative. The Applicant/Beneficiary shall print their name, sign, date, and print their full
+mailing address. The Authorized Representative, shall sign, date, and print their mailing address.
+
+The Authorized Representative will need to attach a copy of verification of the Power of Attorney, Guardian,
+Surrogacy form DHS 1121A or a completed DHS 1121 Designate Authorized Representative Form signed by
+the individual with the submission of the DHS 1161.
+
+Upon completion of this form, return the original and a copy of the document authorizing you to be a
+representative to your assigned eligibility worker. You may also contact Customer Service at 524-3370
+or for your neighbor islands 1-800-316-8005, (TTY/TDD 711) for additional information. You may keep
+a copy of this form for your records.
+
+
+
+
+DHS 1161 (Rev. 12/18)                          Page 2 of 2
 

@@ -1,22 +1,24 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: hawaii
-ASSEMBLED: 2026-09-29
+ASSEMBLED: 2026-12-15
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/hawaii.json (recipe digest 637d9ea53696). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/hawaii.json (recipe digest 627b8bc88e34). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text, with the one exception named in the next note.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Attended source(s) 4: those bytes were delivered once, by hand, out of a browser, so no later run can fetch them again and the sentence above does not hold for them. The artifact hash recorded for an attended source is a one-time witness of the bytes this extractor read -- taken in the page over the buffer that was delivered, and taken again on the delivered file, with both required to agree -- and not a digest a second run reproduces. It is not stable across serializations either: on a host that rewrites the DOM after load, two serializations of a single page load differ, which is why the hash has to cover the buffer actually delivered. The extracted text below is unaffected, because the scope selectors exclude that machinery -- it is the witness that cannot be reproduced, not the body.
 - SOURCE 1: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The department's own index of every Title 11 chapter, with the responsible office, contact and date for each. Its row for 11-94.2 (Nursing Facilities, Office of Health Care Assurance, 09/16/22) is the department's statement that the chapter exists, when it was adopted and who administers it, and the row links source 2. Captured because the chapter itself cannot be quoted (see source 2) and this page can. Cloudflare obfuscates the contact emails on the page; the shared capture reader decodes them.
 - SOURCE 2: transport curl; extractor pdftotext-layout; filters none.
   THE OPERATIVE RULE, AND IT CANNOT BE QUOTED. The file is 66 pages; only the cover sheet has a text layer (pdffonts lists fonts on that page alone, and pdftotext yields seventeen lines), and the remaining pages, including the chapter's admission, transfer and discharge section, are a scanned image. What this capture holds is the department's own cover statement: the repeal of 11-94.1, the adoption of 11-94.2, and the date. That is quotable; nothing beneath it is. OCR is not a capture under PROVENANCE.md and is not used. No second publisher exists: the department's Title 11 index (source 1) links only this file, the Lieutenant Governor's rules page links back to the department, and the Legislature publishes statutes, not administrative rules. The page records the chapter as capture-blocked and links this file so a reader can read the scan, which a person can do and this discipline cannot. If the department posts a text version, this source is re-based to it and the page rebuilt.
 - SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The program's own page on the department's site: its statement of what it does and its contact (an Oahu telephone number and an email, the email Cloudflare-obfuscated and decoded by the shared reader). The page prints no street address for the program; the department's Info Line appears in the site footer.
-- SOURCE 4: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
-  The Medicaid agency's page on appeals. It addresses eligibility determinations and health-plan actions, states the ninety-day window and the ways a hearing may be requested, and prints the division's addresses and telephone numbers; it does not mention nursing facilities or a facility's transfer or discharge decision, and the page says so. The page embeds its own content a second time as a JSON string inside a data attribute, which a body capture carries as escaped markup; the rendered copy is what is quoted.
-- SOURCE 5: transport curl; extractor pdftotext-layout; filters none.
-  The department's hearing request form, linked from source 4. Its checkboxes name the actions it is for (denials, terminations, spenddown and cost-share changes, health-plan denials) and its aid-paid-pending paragraph states the ten- and fifteen-day windows. Nothing on it names a nursing facility's transfer or discharge. The address is the site's content-repository path for the file, as the page links it.
+- SOURCE 4: transport curl; extractor html-text; scope article; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  The Medicaid agency's page on appeals. It addresses eligibility determinations and health-plan actions, states the ninety-day window and the ways a hearing may be requested, and prints the division's addresses and telephone numbers; it does not mention nursing facilities or a facility's transfer or discharge decision, and the page says so. Marked attended 2026-12-15 (FA-Q-20261215-04): the site migrated to a Next.js App Router build that streams this content inside a React Server Components flight payload (self.__next_f.push wire-format arrays, not literal HTML), behind a visible 'Loading page' Suspense fallback in the HTML curl receives; the article element only carries real text after the browser runs the client bundle. The .html address also 403s to curl over HTTP/2 (308-redirects to the extensionless address over HTTP/1.1), which is a separate, now-moot problem once the source is attended. Supply the <article> element's outerHTML from a real browser tab (document.querySelector('article').outerHTML) each pass.
+- SOURCE 5: transport curl; extractor pdftotext-layout; http_version 1.1; filters none.
+  The department's hearing request form, linked from source 4. Its checkboxes name the actions it is for (denials, terminations, spenddown and cost-share changes, health-plan denials) and its aid-paid-pending paragraph states the ten- and fifteen-day windows. Nothing on it names a nursing facility's transfer or discharge. The address is the site's content-repository path for the file, as the page links it. Updated 2026-12-15 (FA-Q-20261215-04): the old jcr:content address 404s; found the current address via the site's own Forms search (same document, same filename, revised Dec. 2018) and confirmed it returns 200 under curl --http1.1.
 
-SOURCE 1: Department of Health Administrative Rules, Title 11 (index) — Hawaii Department of Health, Office of Planning, Policy and Program Development | https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/ | source date: none stated for the page; each chapter row carries the chapter's own adoption or amendment date | retrieved: 2026-09-29
+SOURCE 1: Department of Health Administrative Rules, Title 11 (index) — Hawaii Department of Health, Office of Planning, Policy and Program Development | https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/ | source date: none stated for the page; each chapter row carries the chapter's own adoption or amendment date | retrieved: 2026-12-15
 Skip to Content
 Skip to Navigation
 Skip to Footer
@@ -215,7 +217,7 @@ Hawaii Administrative Rules chapter 11- | Chapter title | PDF | Effective date |
 
 68 | Litter Control | 11-68 | 11/6/1981 | Solid and Hazardous Waste Branch | Lene Ichinotsubo (808) 586-4226
 
-72 | State Comprehensive Emergency Medical Services System | 11-72 (1996) | 7/1/1996 | Emergency Medical Services System Branch | Garrett Hall (808) 204-2682
+72 | State Comprehensive Emergency Medical Services System | 11-72 Essential Equipment for Basic Life Support Ambulance Service Standards (July 15, 1985) Essential Equipment and Requirements for Air Ambulance Services (July 15, 1985) Essential Equipment for Advanced Life Support Ambulance Service Standards (July 15, 1985) Motor Vehicle Ambulance Design and Performance Standards (July 15, 1985) | 7/1/1996 | Emergency Medical Services System Branch | Garrett Hall (808) 204-2682
 
 79 | Licensing of Dietitians | 11-79 | 1/24/2008 | Office of Health Care Assurance | Paula Cerio (808) 692-7227
 
@@ -257,7 +259,7 @@ Hawaii Administrative Rules chapter 11- | Chapter title | PDF | Effective date |
 
 110.1 | Clinical Laboratories and Laboratory Personnel | 11-110.1 | 7/5/2007 | Office of Health Care Assurance | Paula Cerio (808) 692-7227
 
-113 | Substance Abuse Testing by Laboratories | 11-113 11-113 | 10/19/2007 | State Laboratories Division | Dr. Zou (808) 453-6658
+113 | Substance Abuse Testing by Laboratories | 11-113 | 10/19/2007 | State Laboratories Division | Dr. Zou (808) 453-6658
 
 114 | Testing of Blood, Breath, and Other Bodily Substances for Alcohol Concentration | 11-114 | 12/30/1993 | State Laboratories Division | Dr. Nguyen (808) 453-6676
 
@@ -317,7 +319,7 @@ Hawaii Administrative Rules chapter 11- | Chapter title | PDF | Effective date |
 
 216 | Disability and Communication Access Board Rules of Practice and Procedures | 11-216 | 5/14/2017 | Disability and Community Access Board (Attached Agency) | (808) 586-8121
 
-218 | Communication Access Services for Persons who are Deaf, Hard of Hearing, and Deaf-Blind | 11-218 11-218 | 8/14/2020 | Disability and Communication Access Board (Attached Agency) | (808) 586-8121
+218 | Communication Access Services for Persons who are Deaf, Hard of Hearing, and Deaf-Blind | 11-218 | 8/14/2020 | Disability and Communication Access Board (Attached Agency) | (808) 586-8121
 
 219 | Parking for Persons with Disabilities | 11-219 | 6/25/2021 | Disability and Communication Access Board (Attached Agency) | (808)586-8121
 
@@ -383,6 +385,8 @@ Public Health Regulations chapter 8B | Vital Statistics Registration and Records
 
 chapter 17-1424, Hawaii Administrative Rules | Licensing of Adult Day Care Centers | 17-1424 | 10/4/2001 | Office of Health Care Assurance | Paula Cerio (808) 692-7227 | Program was transferred from Department of Human Services to Department of Health. Planned to be converted to chapter 11-107, Hawaii Administrative Rules.
 
+Please report any problems or inaccuracies on this page to noa.klein@doh.hawaii.gov.
+
 About Us
 Program Directory
 Info Line 808-586-4400
@@ -396,7 +400,7 @@ Contact e-mail
 
 Copyright © 2026, State of Hawaii. All rights reserved.
 
-SOURCE 2: Repeal of Chapter 11-94.1 and Adoption of Chapter 11-94.2, Nursing Facilities, Hawaii Administrative Rules — Hawaii Department of Health (PDF; text layer covers the cover sheet only) | https://health.hawaii.gov/opppd/files/2022/10/11-94.2-2022.pdf | source date: September 16, 2022, as the cover sheet states | retrieved: 2026-09-29
+SOURCE 2: Repeal of Chapter 11-94.1 and Adoption of Chapter 11-94.2, Nursing Facilities, Hawaii Administrative Rules — Hawaii Department of Health (PDF; text layer covers the cover sheet only) | https://health.hawaii.gov/opppd/files/2022/10/11-94.2-2022.pdf | source date: September 16, 2022, as the cover sheet states | retrieved: 2026-12-15
 DEPARTMENT OF HEALTH
 
     Repeal of Chapter 11-94.1, "Nursing Facilities"
@@ -415,7 +419,7 @@ Rules, entitled "Nursing Facilities", is repealed.
      2.   Chapter 11-94.2, Hawaii Administrative
 Rules, entitled "Nursing Facilities", is adopted.
 
-SOURCE 3: Long-Term Care Ombudsman Program — Executive Office on Aging, Hawaii Department of Health | https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/ | source date: none stated on page | retrieved: 2026-09-29
+SOURCE 3: Long-Term Care Ombudsman Program — Executive Office on Aging, Hawaii Department of Health | https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/ | source date: none stated on page | retrieved: 2026-12-15
 Skip to Content
 Skip to Navigation
 Skip to Footer
@@ -587,169 +591,7 @@ Contact e-mail
 
 Copyright © 2026, State of Hawaii. All rights reserved.
 
-SOURCE 4: Grievance and Appeals — Med-QUEST Division, Hawaii Department of Human Services (Hawaii Medicaid) | https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals.html | source date: none stated on page | retrieved: 2026-09-29
-Text Size
-Decrease -
-Increase +
-Reset
-
-Human Services
-Hawaii.gov
-
-Menu
-
-Home
-
-About
-
-What is Medicaid
-
-QUEST Integration
-
-Mission Statement
-
-The Administration
-
-Success Stories
-
-Recent News
-
-Hawai'i Medicaid State Plan and Demonstration
-
-Need to get in touch with us?
-
- Contact Us
-
-Members & Applicants
-
-Get Started
-
-Apply for Medicaid
-
-Choose a Health Plan
-
-Start Your New Health Plan
-
-Medicaid Programs
-
-Already Covered
-
-Health Plans
-
-Change/Update Your Information
-
-My Choice My Way
-
-Going Home Plus
-
-Hawaii HCWIP
-
-Covered Benefits
-
-Member Forms
-
-Provider Directory
-
-Fee-For-Service
-
-Rights & Responsibilities
-
-Grievance and Appeals
-
-HiPAA
-
-Member Resources
-
-Fraud Prevention
-
-Need to get in touch with us?
-
- Contact Us
-
-Plans & Providers
-
-Managed Care Providers
-
-EPSDT
-
-Provider Relation Contact
-
-Primary Care Provider
-
-Fee-For-Service
-
-Fee Schedules
-
-Provider Bulletins
-
-Provider Manual
-
-Be a New Provider
-
-Pharmacy
-
-Provider Forms
-
-Health Plan Resources
-
-Provider Resources
-
-Electronic Visit Verification
-
-Provider Memos
-
-Criminal History Record & Background Check
-
-Provider Exclusion Reinstatement List
-
-Hospital Quality
-
-Dental
-
-Provider Enrollment Modernization
-
-Health Assessment
-
-Grievance and Appeals
-
-Certification Programs
-
-Need to get in touch with us?
-
- Contact Us
-
-Resources
-
-Forms
-
-Reports
-
-Eligibility Branch Offices
-
-Medicaid Ombudsman
-
-Rules & Policies
-
-Quality Strategy
-
-Consumer Guides
-
-Solicitations and Contract
-
-Community Resources
-
-Stay Well Stay Covered
-
-Need to get in touch with us?
-
- Contact Us
-
-FAQ
-
-Need to get in touch with us?
-
- Contact Us
-
+SOURCE 4: Grievance and Appeals — Med-QUEST Division, Hawaii Department of Human Services (Hawaii Medicaid) | https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals | source date: none stated on page | retrieved: 2026-12-15
 Home
 
 Members & Applicants
@@ -808,155 +650,13 @@ Provider Enrollment Inquiries: Email: | HCSBInquiries@dhs.hawaii.gov Subject Lin
 
 Phone: | 808-692-8099 | |
 
- |
+ | | |
 
 Provider Grievance and Appeals: | Please contact the Health Plan(s) | |
 
  | | |
 
-Get Started
-
-Apply for Medicaid
-
-Choose a Health Plan
-
-Start Your New Health Plan
-
-Medicaid Programs
-
-Already Covered
-
-Health Plans
-
-Member Handbook
-
-Benefits
-
-Provider Directory
-
-Change/Update Your Information
-
-My Choice My Way
-
-Going Home Plus
-
-GHP Eligibility Requirements
-
-GHP Services
-
-GHP I/DD Waiver Services
-
-GHP Referrals
-
-GHP Operational Protocol
-
-GHP Project Staff
-
-GHP Foster Home Caregiver Survey
-
-Hawaii Resources
-
-Stay Well Stay Covered
-
-Hawaii CWIP
-
-CWIP Form Fillable
-
-No longer covered
-
-Medicaid Renewal Info
-
-Provider Directory
-
-Covered Benefits
-
-QUEST Integration Benefits
-
-Community Care Services
-
-Dental
-
-Intellectual and Developmental Disabilties (I/DD)
-
-Intentional Termination of Pregnancy
-
-SHOTT
-
-Early Periodic Screening, Diagnostic, and Treatment (EPSDT)
-
-Non-Emergency Medical Transportation
-
-Member Forms
-
-Fee-For-Service
-
-Member Resources
-
-Fraud Prevention
-
-Rights & Responsibilities
-
-Grievance and Appeals
-
-HIPAA
-
-Technical Documents
-
-Dual Eligible Special Needs Plan
-
-Scroll to top
-
-Forms
-
-Search & View all MED-Quest forms
-
-FAQs
-
-General frequently asked questions
-
-KOLEA
-
-Visit the KOLEA website for information on applying
-
-Department of Human Services
-
-Med-QUEST Division
-
- Contact Us
-
-Website
-
-Accessibility
-
-Terms of Use
-
-Privacy Policy
-
-Nondiscrimination Policy
-
-Report Website Problems
-
-About Med-Quest
-
-About Us
-
-Contact Us
-
-News & Updates
-
-Report Fraud, Waste, & Abuse
-
-State of Hawaii
-
-Hawaii.gov
-
-Human Services
-
-Statewide Search
-
- 2024 STATE OF HAWAII MED-QUEST DIVISION ALL RIGHTS RESERVED
-
-SOURCE 5: DHS 1161, Request for a Hearing (Rev. 12/18) — Med-QUEST Division, Hawaii Department of Human Services (PDF) | https://medquest.hawaii.gov/content/dam/formsanddocuments/client-forms/1161-request-for-a-hearing/DHS_1161_Rev_1218_Fillable.pdf/jcr:content?process=&submitUrl=&type=pdf | source date: Rev. 12/18, as the form's footer states | retrieved: 2026-09-29
+SOURCE 5: DHS 1161, Request for a Hearing (Rev. 12/18) — Med-QUEST Division, Hawaii Department of Human Services (PDF) | https://medquest.hawaii.gov/api/media/file/DHS_1161_Rev_1218_Fillable.pdf | source date: Rev. 12/18, as the form's footer states | retrieved: 2026-12-15
 State of Hawaii                                                                                             CLEAR FORM Med-QUEST Division
 Department of Human Services
                                                            FOR DEPARTMENT USE ONLY

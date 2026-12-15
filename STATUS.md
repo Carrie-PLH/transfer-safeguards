@@ -22,7 +22,7 @@ the state's own published translation only.
 | [District of Columbia](site/states/district-of-columbia.html) | [x] | [x] | [ ] | Dec 15, 2026 |
 | [Florida](site/states/florida.html) | [x] | [x] | [ ] | Dec 15, 2026 |
 | [Georgia](site/states/georgia.html) | [x] | [x] | [ ] | Dec 15, 2026 |
-| [Hawaii](site/states/hawaii.html) | [x] | [ ] | [ ] | Sep 29, 2026 |
+| [Hawaii](site/states/hawaii.html) | [x] | [ ] | [ ] | Dec 15, 2026 |
 | [Idaho](site/states/idaho.html) | [x] | [x] | [ ] | Nov 21, 2026 |
 | [Illinois](site/states/illinois.html) | [x] | [x] | [ ] | Nov 22, 2026 |
 | [Indiana](site/states/indiana.html) | [x] | [x] | [ ] | Nov 22, 2026 |
