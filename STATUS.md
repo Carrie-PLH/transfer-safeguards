@@ -15,7 +15,7 @@ the state's own published translation only.
 | [Alaska](site/states/alaska.html) | [x] | [x] | [ ] | Nov 15, 2026 |
 | [Arizona](site/states/arizona.html) | [x] | [x] | [ ] | Dec 12, 2026 |
 | [Arkansas](site/states/arkansas.html) | [x] | [x] | [ ] | Dec 12, 2026 |
-| [California](site/states/california.html) | [x] | [x] | [ ] | Sep 24, 2026 |
+| [California](site/states/california.html) | [x] | [x] | [ ] | Dec 15, 2026 |
 | [Colorado](site/states/colorado.html) | [x] | [x] | [ ] | Nov 27, 2026 |
 | [Connecticut](site/states/connecticut.html) | [x] | [x] | [ ] | Dec 13, 2026 |
 | [Delaware](site/states/delaware.html) | [x] | [x] | [ ] | Dec 13, 2026 |

@@ -1,30 +1,32 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: california
-ASSEMBLED: 2026-09-24
+ASSEMBLED: 2026-12-15
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/california.json (recipe digest d54553fc0578). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/california.json (recipe digest d54553fc0578). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text, with the one exception named in the next note.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Attended source(s) 2, 4, 5, 6, 7, 8, 9: those bytes were delivered once, by hand, out of a browser, so no later run can fetch them again and the sentence above does not hold for them. The artifact hash recorded for an attended source is a one-time witness of the bytes this extractor read -- taken in the page over the buffer that was delivered, and taken again on the delivered file, with both required to agree -- and not a digest a second run reproduces. It is not stable across serializations either: on a host that rewrites the DOM after load, two serializations of a single page load differ, which is why the hash has to cover the buffer actually delivered. The extracted text below is unaffected, because the scope selectors exclude that machinery -- it is the witness that cannot be reproduced, not the body.
 - SOURCE 1: transport curl; extractor html-text; scope #DeltaPlaceHolderMain; filters strip-zero-width, trim-lines, collapse-blank-runs.
   The 2026-08-30 standing packet recorded cdph.ca.gov as returning an incomplete certificate chain to curl and to python/certifi, and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full page, including the eight-item notice-contents list, the four 30-day exceptions and the 'basis under Title 42 CFR section 483.15(c)(1)(i)(A)-(F)' phrase the standing page quotes verbatim. Whatever blocked it on 2026-08-30 no longer does, consistent with the transient-failure pattern CLAUDE.md records for Arkansas's codeofarrules.arkansas.gov. #DeltaPlaceHolderMain is this SharePoint template's own content well, narrower than body (which also carries the site's mega-menu) and wider than any single paragraph; it includes the page's own masthead furniture ('KAREN L. SMITH, MD, MPH' over a governor line reading 'EDMUND G. BROWN JR.' above a May 28, 2025 letter) exactly as the 2026-08-30 packet recorded a similar mismatched-masthead artifact — reproduced as published, not corrected. strip-zero-width removes the SharePoint editor's own U+200B runs between paragraphs (visible as nothing to a reader); it does not touch the curly apostrophes and quotation marks the letter itself prints, which are left exactly as the publisher set them.
-- SOURCE 2: transport curl; extractor html-text; scope main; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
-  The 2026-08-30 standing packet recorded dhcs.ca.gov as returning a 212-byte script shell to curl and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full rendered page (84 KB), including the OAHA phone, fax, email and e-filing-portal sentence and the same 'page modified 2026-07-15' meta value the standing packet recorded — the same document, reachable by a plainer transport. 'main' is this template's own article element and excludes the site's header and footer navigation.
+- SOURCE 2: transport curl; extractor html-text; scope main; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  The 2026-08-30 standing packet recorded dhcs.ca.gov as returning a 212-byte script shell to curl and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full rendered page (84 KB), including the OAHA phone, fax, email and e-filing-portal sentence and the same 'page modified 2026-07-15' meta value the standing packet recorded — the same document, reachable by a plainer transport. 'main' is this template's own article element and excludes the site's header and footer navigation. FA-Q-20261212-02 (2026-12-15): curl is blocked again, this time by a live Incapsula/Imperva bot challenge (confirmed via curl -A "<browser UA>", which returns a 212-byte _Incapsula_Resource script shell; a real browser session loads the page normally, same main element, same content). Marked attended rather than re-tested as a transient failure a third time, since the 2026-09-04 note's own 'transient' theory is now twice contradicted by the same host. Captured by hand in a browser session and supplied via --supply.
 - SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The 2026-08-30 standing packet was captured the same way (curl, browser user-agent) and recorded its own method as a tag strip over the <main> element; this template in fact carries no <main> tag, and '#main-content' omits the site's own top navigation ('About Us', 'Providers & Partners', ...) that the standing packet's body plainly carries ('Skip Navigation Links', 'About Us', 'Careers with CDA', ...). 'body' is the narrowest scope that is honestly stated and a safe superset of the standing packet's own text, matching the convention the Florida and New York recipes already use for this reason.
-- SOURCE 4: transport curl; extractor html-text; scope #codeLawSectionNoHead; filters trim-lines, collapse-blank-runs.
-  Same host, method and scope as the standing packet's Source 4; re-fetched 2026-09-04 and unchanged (same closing credit line, 'Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.'). The line breaks inside sentences are leginfo's own markup.
-- SOURCE 5: transport curl; extractor html-text; scope #co_document; filters trim-lines, collapse-blank-runs.
-  The 2026-08-30 standing packet recorded govt.westlaw.com/calregs as serving rule bodies only to a scripted client, returning a 4.8 KB shell with no rule text to direct capture, and left 72527 capture-pending. That test used the GUID printed on DHCS's own page (I71F6A1A0A39811E08822C131FF5E2170), which returns 'Document not found' from a real browser as well as from curl -- the GUID itself is stale, not the transport. Found again 2026-09-04 by browsing govt.westlaw.com/calregs from its own home page (Title 22 > Division 5 > Chapter 3 > Article 5, no search box or session token involved) to the section's current address, IBAE556025B6111EC9451000D3A7C4BC3, which a plain curl with a browser user-agent resolves directly with no session cookie. This is a stale-link problem, not a scripted-client-over-an-API problem, so it is captured as an ordinary curl source rather than under the agency-API rule. #co_document is the platform's own per-section container: it holds the breadcrumb, the section heading, currentness marker, full text, Credits/NOTE, HISTORY and the 'This database is current through' line, and excludes the page's site chrome and the 'Documents In Sequence' footer navigation.
-- SOURCE 6: transport curl; extractor html-text; scope #co_document; filters trim-lines, collapse-blank-runs.
-  Same host, method, GUID-discovery route and scope as Source 5, found the same session by the same browse path (Article 5's own section list). Also capture-pending in the 2026-08-30 standing packet under the same stale-GUID problem (DHCS's page links I7311F370D4BC11DE8879F88E8B0DAAAE, which also 'Document not found's).
-- SOURCE 7: transport curl; extractor html-text; scope #co_document; filters trim-lines, collapse-blank-runs.
-  Same host, method and scope as Sources 5 and 6, found the same way while reading Article 5's section list (this rule immediately precedes 72520 there). Not linked by either AFL 25-17 or the DHCS OAHA page; captured because its own text cross-references 'Section 72527(a)(5)', which after 72527's 2011 renumbering names a different right (informed consent) than the transfer/discharge right at 72527(a)(6) -- a discrepancy inside the state's own current regulations, recorded as a finding rather than corrected.
-- SOURCE 8: transport curl; extractor html-text; scope #co_document; filters trim-lines, collapse-blank-runs.
-  Found 2026-09-04 by following 72520(a)(2)'s own cross-reference ('Except as provided in Section 51535.1') and browsing to it (Title 22 > Division 3 > Subdivision 1 > Chapter 3 > Article 7's own section list, no search box). Same host, method and #co_document scope as Sources 5-7. This is the Medi-Cal reimbursement counterpart to 72520's licensing bed-hold rule: it states the same seven-day cap for payment purposes and adds the procedural detail (physician notice, day-of-departure/day-of-return counting, termination on death) that 72520 does not. Its own printed payment-rate table runs only through fiscal year 2006-07 despite the section's 'Currentness' marker and a 2013-2014 amendment to the same subsection; both facts are quoted rather than reconciled.
-- SOURCE 9: transport curl; extractor html-text; scope #codeLawSectionNoHead; filters trim-lines, collapse-blank-runs.
-  Same host, method and scope as Source 4. Found 2026-09-04 searching for any California statement of what happens once an OAHA hearing is decided, beyond HSC 1599.1(h)'s Medi-Cal-eligible refusal-to-readmit case; it states a facility must comply within three calendar days of service of an OAHA decision finding an improper transfer, discharge, or refusal to readmit, on pain of a per-day penalty, and applies to TDA and RTR decisions alike rather than only the RTR/Medi-Cal case. It is a post-decision compliance deadline, not a pendency statement (it does not say whether a resident stays in place while the hearing is pending), and its own closing credit line states it is conditionally operative on a skilled-nursing quality-assurance fee remaining approved by CMS and is 'Inoperative after December 31, 2027' -- both quoted rather than assessed, because whether the operative condition is currently met is not a fact this capture can verify.
+- SOURCE 4: transport curl; extractor html-text; scope #codeLawSectionNoHead; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  Same host, method and scope as the standing packet's Source 4; re-fetched 2026-09-04 and unchanged (same closing credit line, 'Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.'). The line breaks inside sentences are leginfo's own markup. FA-Q-20261212-02 (2026-12-15): curl now gets a live Cloudflare JS challenge from this host (confirmed via curl -A "<browser UA>", a 5464-byte 'Just a moment...' page with a challenges.cloudflare.com content-security-policy header, under both HTTP/2 and --http1.1). A real browser session loads the section normally, same #codeLawSectionNoHead text, unchanged from the standing packet. Marked attended; captured by hand and supplied via --supply.
+- SOURCE 5: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  The 2026-08-30 standing packet recorded govt.westlaw.com/calregs as serving rule bodies only to a scripted client, returning a 4.8 KB shell with no rule text to direct capture, and left 72527 capture-pending. That test used the GUID printed on DHCS's own page (I71F6A1A0A39811E08822C131FF5E2170), which returns 'Document not found' from a real browser as well as from curl -- the GUID itself is stale, not the transport. Found again 2026-09-04 by browsing govt.westlaw.com/calregs from its own home page (Title 22 > Division 5 > Chapter 3 > Article 5, no search box or session token involved) to the section's current address, IBAE556025B6111EC9451000D3A7C4BC3, which a plain curl with a browser user-agent resolves directly with no session cookie. This is a stale-link problem, not a scripted-client-over-an-API problem, so it is captured as an ordinary curl source rather than under the agency-API rule. #co_document is the platform's own per-section container: it holds the breadcrumb, the section heading, currentness marker, full text, Credits/NOTE, HISTORY and the 'This database is current through' line, and excludes the page's site chrome and the 'Documents In Sequence' footer navigation. FA-Q-20261212-02 (2026-12-15): curl is 403'd here again (confirmed repeatedly across three review passes, latest 2026-12-12); westlaw.com's publisher requires a real browser and will not resolve to the sandbox fetcher's curl requests under any header set tried, unlike the 2026-09-04 case, which was a stale-GUID problem and not a transport block. Marked attended rather than re-investigated as a link problem a third time. Carrie confirmed this session (2026-12-15) that this public-access CCR mirror may be browsed for capture. Captured by hand (browser session, #co_document scope) and supplied via --supply; content and currentness marker ('database is current through 11/27/26 Register 2026, No. 48') unchanged from the standing packet's own quotations.
+- SOURCE 6: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  Same host, method, GUID-discovery route and scope as Source 5, found the same session by the same browse path (Article 5's own section list). Also capture-pending in the 2026-08-30 standing packet under the same stale-GUID problem (DHCS's page links I7311F370D4BC11DE8879F88E8B0DAAAE, which also 'Document not found's). FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet.
+- SOURCE 7: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  Same host, method and scope as Sources 5 and 6, found the same way while reading Article 5's section list (this rule immediately precedes 72520 there). Not linked by either AFL 25-17 or the DHCS OAHA page; captured because its own text cross-references 'Section 72527(a)(5)', which after 72527's 2011 renumbering names a different right (informed consent) than the transfer/discharge right at 72527(a)(6) -- a discrepancy inside the state's own current regulations, recorded as a finding rather than corrected. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet.
+- SOURCE 8: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  Found 2026-09-04 by following 72520(a)(2)'s own cross-reference ('Except as provided in Section 51535.1') and browsing to it (Title 22 > Division 3 > Subdivision 1 > Chapter 3 > Article 7's own section list, no search box). Same host, method and #co_document scope as Sources 5-7. This is the Medi-Cal reimbursement counterpart to 72520's licensing bed-hold rule: it states the same seven-day cap for payment purposes and adds the procedural detail (physician notice, day-of-departure/day-of-return counting, termination on death) that 72520 does not. Its own printed payment-rate table runs only through fiscal year 2006-07 despite the section's 'Currentness' marker and a 2013-2014 amendment to the same subsection; both facts are quoted rather than reconciled. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet (payment-rate table still runs only through FY 2006-07).
+- SOURCE 9: transport curl; extractor html-text; scope #codeLawSectionNoHead; attended; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
+  Same host, method and scope as Source 4. Found 2026-09-04 searching for any California statement of what happens once an OAHA hearing is decided, beyond HSC 1599.1(h)'s Medi-Cal-eligible refusal-to-readmit case; it states a facility must comply within three calendar days of service of an OAHA decision finding an improper transfer, discharge, or refusal to readmit, on pain of a per-day penalty, and applies to TDA and RTR decisions alike rather than only the RTR/Medi-Cal case. It is a post-decision compliance deadline, not a pendency statement (it does not say whether a resident stays in place while the hearing is pending), and its own closing credit line states it is conditionally operative on a skilled-nursing quality-assurance fee remaining approved by CMS and is 'Inoperative after December 31, 2027' -- both quoted rather than assessed, because whether the operative condition is currently met is not a fact this capture can verify. FA-Q-20261212-02 (2026-12-15): same leginfo.legislature.ca.gov Cloudflare challenge as Source 4; marked attended on the same finding. Captured by hand, unchanged from the standing packet.
 
-SOURCE 1: California Department of Public Health, All Facilities Letter AFL 25-17, SNF Discharge Notice Requirements | https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/AFL-25-17.aspx | source date: May 28, 2025 | retrieved: 2026-09-24
+SOURCE 1: California Department of Public Health, All Facilities Letter AFL 25-17, SNF Discharge Notice Requirements | https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/AFL-25-17.aspx | source date: May 28, 2025 | retrieved: 2026-12-15
 KAREN L. SMITH, MD, MPH
 
 Director and State Public Health Officer
@@ -48,6 +50,8 @@ TO:
 SUBJECT:
 
  SNF Discharge Notice Requirements
+
+This AFL has been superseded - please see AFL 26-37.
 
 AUTHORITY:     Health and Safety Code (HSC) section 1599.1(i)
 
@@ -140,98 +144,80 @@ Deputy Director
 
 Page Last Updated :
 
-SOURCE 2: California Department of Health Care Services, Office of Administrative Hearings and Appeals — Transfer Discharge and Refusal to Readmit Unit | https://www.dhcs.ca.gov/forms-laws-publications/laws-and-regulations/transfer-discharge-and-refusal-to-readmit-unit/ | source date: page modified 2026-07-15 (meta article:modified_time) | retrieved: 2026-09-24
-\n\t\t\t
-\n\t\t\t
-\n\t\t\t\t
-\n\t\t\t\t\t
-\n\t\n
+SOURCE 2: California Department of Health Care Services, Office of Administrative Hearings and Appeals — Transfer Discharge and Refusal to Readmit Unit | https://www.dhcs.ca.gov/forms-laws-publications/laws-and-regulations/transfer-discharge-and-refusal-to-readmit-unit/ | source date: page modified 2026-07-15 (meta article:modified_time) | retrieved: 2026-12-15
 Home Forms, Laws, and Publications  Laws and Regulations Transfer Discharge and Refusal to Readmit Unit
-\n\n\n
-Transfer Discharge and Refusal to Readmit Unit
-\n\n\n\n\n\n
-\n\n\n\n
-The Office of Administrative Hearings and Appeals (OAHA) is responsible for adjudicating appeals of residents who face a facility-initiated transfer or discharge from their nursing facility, or whose nursing facility has refused to readmit the resident following a period of hospitalization or therapeutic leave.
-\n\n\n\n
-Transfer or Discharge Appeals (TDA)
-\n\n\n\n
-Under federal and state law, when a nursing facility initiates the transfer or discharge of a nursing home resident, the resident has established rights that must be addressed in order to ensure that the discharge is fair and appropriate. An essential component to these rights is the right to request a hearing. Only the resident or a resident’s authorized representative may request a transfer/discharge hearing. Residents desiring a hearing should submit a request as soon as possible in order for a decision in the matter to be rendered before the proposed date of discharge.
-\n\n\n\n
-Resources
-\n\n\n\n
-\n
-42 Code of Federal Regulations part 483.15 – Admission, transfer and discharge rights
-\n\n\n\n
-42 Code of Federal Regulations part 483.21(c) – Discharge Planning
-\n\n\n\n
-California Code of Regulations, title 22, section 72527 – Patients’ Rights
-\n\n\n\n
-Directory of Local Ombudsman Programs
-\n
-\n\n\n\n
-Refusal to Readmit (RTR) Appeals
-\n\n\n\n
-Under federal and state law, when a resident is transferred to the hospital or approved for therapeutic leave, they have a right to return to the nursing facility after they are hospitalized or when the period of therapeutic leave has concluded. When the resident is hospitalized and the nursing facility refuses to readmit the resident, the resident may request a hearing. Only the resident or a resident’s authorized representative may request a RTR hearing. Preferably, an RTR hearing request is submitted to OAHA while the resident is still hospitalized. OAHA conducts RTR hearings only for those residents who wish to return to their nursing facility.
-\n\n\n\n
-Resources
-\n\n\n\n
-\n
-42 Code of Federal Regulations part 483.15 – Admission, transfer and discharge rights
-\n\n\n\n
-42 Code of Federal Regulations part 483.21(c) – Discharge Planning
-\n\n\n\n
-California Code of Regulations, title 22, section 72520 – Bed Hold
-\n\n\n\n
-California Code of Regulations, title 22, section 72527 – Patients’ Rights
-\n\n\n\n
-California Health and Safety Code section 1599.1
-\n\n\n\n
-Directory of Local Ombudsman Programs
-\n
-\n\n\n\n
-TDA and RTR Hearings
-\n\n\n\n
-OAHA’s hearing officers conduct the TDA and RTR hearings. Generally, the hearing is held via telephone. The resident or his/her authorized representative must be present at the hearing.
-\n\n\n\n
-The hearing officer controls the course of the proceedings, digitally records the hearing, and takes sworn testimony from participants who are in attendance. The burden of proof is on the nursing facility to present evidence to support that its action is appropriate and in compliance with prevailing federal and state law. The resident or his/her representative will have the opportunity to present testimony, including from witnesses that they compel to appear at the hearing. Only testimony that is relevant to the action will be allowed, at the hearing officer’s discretion. After conclusion of the hearing, the hearing officer writes the final administrative decision of the Department, known as a Decision & Order. The Decision & Order will either “grant,” “deny,” or “dismiss” the residents’ appeal and outline the remedy that has been ordered. RTR hearings that are granted in favor of the resident will require the facility to submit a Certification of Compliance with the Department of Health Care Services.
-\n\n\n\n
-Resources
-\n\n\n\n
-\n
-42 Code of Federal Regulations (CFR), Section 431. Subpart E – Fair Hearings for Applicants and Recipients
-\n\n\n\n
-42 Code of Federal Regulations part 435.923 – Authorized Representatives
-\n\n\n\n
-Certification of Compliance
-\n
-\n\n\n\n
-Requesting a Hearing
-\n\n\n\n
-When submitting a hearing request, an OAHA representative will ask you a series of questions. To avoid unnecessary delay, please have the following information available before making your request:
-\n\n\n\n
-\n
-Full name and date of birth of the affected resident
-\n\n\n\n
-The name of the resident’s nursing facility and address (if you have it)
-\n\n\n\n
-The name of the hospital if the resident is currently an inpatient
-\n\n\n\n
-If filing an appeal on behalf of a resident, be prepared to provide your contact information and information to demonstrate that you are authorized to make the hearing request. For example, the resident asked you to request the hearing on his or her behalf, or you have a Durable Power of Attorney for the resident’s health care.
-\n\n\n\n
-For TDA requests, it is preferable to have the written Notice of Transfer/Discharge available at the time of your call. If the SNF did not provide you with a written notice, ask them to do so.
-\n\n\n\n
-For RTR requests, provide the date of your transfer from the nursing facility to the hospital and the date(s) that the nursing facility refused to readmit you.
-\n
-\n\n\n\n
-A hearing request is complete when all the necessary information is received. OAHA will notify the resident and the nursing facility in writing of the time, date, and location of the hearing.
-\n\n\n\n
-To request a hearing, residents or their authorized representative can contact OAHA via telephone at (916) 445-9775, fax at (916) 440-5105, or email at OAHAefax@dhcs.ca.gov, or by using the OAHA E-Filing Portal.
-\n\n\n\n\n\t\t\t\t
-\n\t\t\t
-\n\t\t
-\n\t
 
-SOURCE 3: California Department of Aging, Long-Term Care Ombudsman (consumer page) | https://aging.ca.gov/programs_and_services/long-term_care_ombudsman/ | source date: none stated on page | retrieved: 2026-09-24
+Transfer Discharge and Refusal to Readmit Unit
+
+The Office of Administrative Hearings and Appeals (OAHA) is responsible for adjudicating appeals of residents who face a facility-initiated transfer or discharge from their nursing facility, or whose nursing facility has refused to readmit the resident following a period of hospitalization or therapeutic leave.
+
+Transfer or Discharge Appeals (TDA)
+
+Under federal and state law, when a nursing facility initiates the transfer or discharge of a nursing home resident, the resident has established rights that must be addressed in order to ensure that the discharge is fair and appropriate. An essential component to these rights is the right to request a hearing. Only the resident or a resident's authorized representative may request a transfer/discharge hearing. Residents desiring a hearing should submit a request as soon as possible in order for a decision in the matter to be rendered before the proposed date of discharge.
+
+Resources
+
+42 Code of Federal Regulations part 483.15 – Admission, transfer and discharge rights
+
+42 Code of Federal Regulations part 483.21(c) – Discharge Planning
+
+California Code of Regulations, title 22, section 72527 – Patients' Rights
+
+Directory of Local Ombudsman Programs
+
+Refusal to Readmit (RTR) Appeals
+
+Under federal and state law, when a resident is transferred to the hospital or approved for therapeutic leave, they have a right to return to the nursing facility after they are hospitalized or when the period of therapeutic leave has concluded. When the resident is hospitalized and the nursing facility refuses to readmit the resident, the resident may request a hearing. Only the resident or a resident's authorized representative may request a RTR hearing. Preferably, an RTR hearing request is submitted to OAHA while the resident is still hospitalized. OAHA conducts RTR hearings only for those residents who wish to return to their nursing facility.
+
+Resources
+
+42 Code of Federal Regulations part 483.15 – Admission, transfer and discharge rights
+
+42 Code of Federal Regulations part 483.21(c) – Discharge Planning
+
+California Code of Regulations, title 22, section 72520 – Bed Hold
+
+California Code of Regulations, title 22, section 72527 – Patients' Rights
+
+California Health and Safety Code section 1599.1
+
+Directory of Local Ombudsman Programs
+
+TDA and RTR Hearings
+
+OAHA's hearing officers conduct the TDA and RTR hearings. Generally, the hearing is held via telephone. The resident or his/her authorized representative must be present at the hearing.
+
+The hearing officer controls the course of the proceedings, digitally records the hearing, and takes sworn testimony from participants who are in attendance. The burden of proof is on the nursing facility to present evidence to support that its action is appropriate and in compliance with prevailing federal and state law. The resident or his/her representative will have the opportunity to present testimony, including from witnesses that they compel to appear at the hearing. Only testimony that is relevant to the action will be allowed, at the hearing officer's discretion. After conclusion of the hearing, the hearing officer writes the final administrative decision of the Department, known as a Decision & Order. The Decision & Order will either "grant," "deny," or "dismiss" the residents' appeal and outline the remedy that has been ordered. RTR hearings that are granted in favor of the resident will require the facility to submit a Certification of Compliance with the Department of Health Care Services.
+
+Resources
+
+42 Code of Federal Regulations (CFR), Section 431. Subpart E – Fair Hearings for Applicants and Recipients
+
+42 Code of Federal Regulations part 435.923 – Authorized Representatives
+
+Certification of Compliance
+
+Requesting a Hearing
+
+When submitting a hearing request, an OAHA representative will ask you a series of questions. To avoid unnecessary delay, please have the following information available before making your request:
+
+Full name and date of birth of the affected resident
+
+The name of the resident's nursing facility and address (if you have it)
+
+The name of the hospital if the resident is currently an inpatient
+
+If filing an appeal on behalf of a resident, be prepared to provide your contact information and information to demonstrate that you are authorized to make the hearing request. For example, the resident asked you to request the hearing on his or her behalf, or you have a Durable Power of Attorney for the resident's health care.
+
+For TDA requests, it is preferable to have the written Notice of Transfer/Discharge available at the time of your call. If the SNF did not provide you with a written notice, ask them to do so.
+
+For RTR requests, provide the date of your transfer from the nursing facility to the hospital and the date(s) that the nursing facility refused to readmit you.
+
+A hearing request is complete when all the necessary information is received. OAHA will notify the resident and the nursing facility in writing of the time, date, and location of the hearing.
+
+To request a hearing, residents or their authorized representative can contact OAHA via telephone at (916) 445-9775, fax at (916) 440-5105, or email at OAHAefax@dhcs.ca.gov, or by using the OAHA E-Filing Portal.
+
+SOURCE 3: California Department of Aging, Long-Term Care Ombudsman (consumer page) | https://aging.ca.gov/programs_and_services/long-term_care_ombudsman/ | source date: none stated on page | retrieved: 2026-12-15
 Skip to Main Content
 
 ×
@@ -287,6 +273,8 @@ How Do I?
 Get home delivered meals
 
 Find a nutrition or exercise class
+
+Caregiver Resource Center
 
 Digital Resources
 
@@ -417,13 +405,13 @@ department of aging youtube channed
  Copyright ©
  State of California
 
-SOURCE 4: California Health and Safety Code section 1599.1 (Skilled Nursing and Intermediate Care Facility Patient's Bill of Rights) | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1599.1 | source date: amended by Stats. 2023, Ch. 794, Sec. 3, effective January 1, 2024 | retrieved: 2026-09-24
+SOURCE 4: California Health and Safety Code section 1599.1 (Skilled Nursing and Intermediate Care Facility Patient's Bill of Rights) | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1599.1 | source date: amended by Stats. 2023, Ch. 794, Sec. 3, effective January 1, 2024 | retrieved: 2026-12-15
 Health and Safety Code - HSC
 
 DIVISION 2. LICENSING PROVISIONS [1200 - 1796.88]
   ( Division 2 enacted by Stats. 1939, Ch. 60. )
 
-CHAPTER 3.9. Skilled Nursing and Intermediate Care Facility Patient’s Bill of Rights [1599 - 1599.4]
+CHAPTER 3.9. Skilled Nursing and Intermediate Care Facility Patient's Bill of Rights [1599 - 1599.4]
   ( Chapter 3.9 added by Stats. 1979, Ch. 893. )
 
 1599.1.
@@ -435,24 +423,24 @@ Written policies regarding the rights of residents shall be established and shal
 (b) Each resident shall show evidence of good personal hygiene and be given care to prevent bedsores, and
  measures shall be used to prevent and reduce incontinence for each resident.
 
-(c) The facility shall provide food of the quality and quantity to meet the residents’ needs in accordance with physicians’ orders.
+(c) The facility shall provide food of the quality and quantity to meet the residents' needs in accordance with physicians' orders.
 
 (d) The facility shall provide an activity program staffed and equipped to meet the needs and interests of each resident and to encourage self-care and resumption of normal activities. Residents shall be encouraged to participate in activities suited to their individual needs.
 
 (e) The facility shall be clean, sanitary, and in good repair at all times.
 
-(f) A nurses’ call system shall be maintained in operating order in all nursing units and provide
- visible and audible signal communication between nursing personnel and residents. Extension cords to each resident’s bed shall be readily accessible to residents at all times.
+(f) A nurses' call system shall be maintained in operating order in all nursing units and provide
+ visible and audible signal communication between nursing personnel and residents. Extension cords to each resident's bed shall be readily accessible to residents at all times.
 
 (g) (1) If a facility has a significant beneficial interest in an
- ancillary health service provider or if a facility knows that an ancillary health service provider has a significant beneficial interest in the facility, as provided by subdivision (a) of Section 1323, or if the facility has a significant beneficial interest in another facility, as provided by subdivision (c) of Section 1323, the facility shall disclose that interest in writing to the resident, or the resident’s representative, and advise the resident, or the resident’s representative, that the resident may choose to have another ancillary health service provider, or facility, as the case may be, provide any supplies or services ordered by a member of the medical staff of the facility.
+ ancillary health service provider or if a facility knows that an ancillary health service provider has a significant beneficial interest in the facility, as provided by subdivision (a) of Section 1323, or if the facility has a significant beneficial interest in another facility, as provided by subdivision (c) of Section 1323, the facility shall disclose that interest in writing to the resident, or the resident's representative, and advise the resident, or the resident's representative, that the resident may choose to have another ancillary health service provider, or facility, as the case may be, provide any supplies or services ordered by a member of the medical staff of the facility.
 
-(2) A facility is not required to make any disclosures required by this subdivision to a resident, or the resident’s representative, if the
+(2) A facility is not required to make any disclosures required by this subdivision to a resident, or the resident's representative, if the
  resident is enrolled in an organization or entity that provides or arranges for the provision of health care services in exchange for a prepaid capitation payment or premium.
 
-(h) (1) If a resident of a long-term health care facility has been hospitalized in an acute care hospital and asserts their rights to readmission pursuant to bed hold provisions, or readmission rights of either state or federal law, and the facility refuses to readmit them, the resident may appeal the facility’s refusal.
+(h) (1) If a resident of a long-term health care facility has been hospitalized in an acute care hospital and asserts their rights to readmission pursuant to bed hold provisions, or readmission rights of either state or federal law, and the facility refuses to readmit them, the resident may appeal the facility's refusal.
 
-(2) The refusal of the facility, as described in this subdivision, shall be treated as if it were an involuntary transfer under federal law, and the rights and procedures that apply to appeals of transfers and discharges of nursing facility residents shall apply to the resident’s
+(2) The refusal of the facility, as described in this subdivision, shall be treated as if it were an involuntary transfer under federal law, and the rights and procedures that apply to appeals of transfers and discharges of nursing facility residents shall apply to the resident's
  appeal under this subdivision.
 
 (3) If the resident appeals pursuant to this subdivision, and the resident is eligible under the Medi-Cal program, the resident shall remain in the hospital and the hospital may be reimbursed at the administrative day rate, pending the final determination of the hearing officer, unless the resident agrees to placement in another facility.
@@ -462,25 +450,25 @@ Written policies regarding the rights of residents shall be established and shal
 (5) If the resident is not eligible for
  participation in the Medi-Cal program and has no other source of payment, the hearing and final determination shall be made within 48 hours.
 
-(i) (1) Sections 483.10, 483.12, 483.15, and 483.24 of Title 42 of the Code of Federal Regulations in effect on July 13, 2017, shall apply to each skilled nursing facility and intermediate care facility, regardless of a resident’s payment source or the Medi-Cal or Medicare certification status of the skilled nursing facility or intermediate care facility in which the resident resides, except that a noncertified facility is not obligated to provide notice of Medicaid or Medicare benefits, covered services, or eligibility procedures.
+(i) (1) Sections 483.10, 483.12, 483.15, and 483.24 of Title 42 of the Code of Federal Regulations in effect on July 13, 2017, shall apply to each skilled nursing facility and intermediate care facility, regardless of a resident's payment source or the Medi-Cal or Medicare certification status of the skilled nursing facility or intermediate care facility in which the resident resides, except that a noncertified facility is not obligated to provide notice of Medicaid or Medicare benefits, covered services, or eligibility procedures.
 
-(2) Sections 483.10, 483.12, 483.15, and 483.24 of Title 42 of the Code of Federal Regulations in effect on July 13, 2017, shall apply to each hospice facility, regardless of a resident’s payment source or the Medi-Cal or Medicare certification status of the hospice facility in which the resident resides, except that a noncertified facility is not obligated to provide notice of Medicaid or Medicare benefits, covered services, or eligibility procedures and a hospice facility is not obligated to comply with the provisions of subdivision (f) of Section 483.15 of Title 42 of the Code of Federal Regulations.
+(2) Sections 483.10, 483.12, 483.15, and 483.24 of Title 42 of the Code of Federal Regulations in effect on July 13, 2017, shall apply to each hospice facility, regardless of a resident's payment source or the Medi-Cal or Medicare certification status of the hospice facility in which the resident resides, except that a noncertified facility is not obligated to provide notice of Medicaid or Medicare benefits, covered services, or eligibility procedures and a hospice facility is not obligated to comply with the provisions of subdivision (f) of Section 483.15 of Title 42 of the Code of Federal Regulations.
 
 (3) All residents of skilled nursing facilities, intermediate care
- facilities, and hospice facilities have the right to appeal an involuntary transfer or discharge through the appeal process provided under Section 483.204 of Title 42 of the Code of Federal Regulations, regardless of a resident’s payment source or the Medi-Cal or Medicare certification status of the skilled nursing facility, intermediate care facility, or hospice facility in which the resident resides.
+ facilities, and hospice facilities have the right to appeal an involuntary transfer or discharge through the appeal process provided under Section 483.204 of Title 42 of the Code of Federal Regulations, regardless of a resident's payment source or the Medi-Cal or Medicare certification status of the skilled nursing facility, intermediate care facility, or hospice facility in which the resident resides.
 
-(j) In addition to other rights to provide or withhold informed consent to a proposed treatment or procedure, a resident shall have the right to receive the information that is material to an individual’s informed consent decision concerning whether to accept or refuse the administration of psychotherapeutic drugs pursuant to
+(j) In addition to other rights to provide or withhold informed consent to a proposed treatment or procedure, a resident shall have the right to receive the information that is material to an individual's informed consent decision concerning whether to accept or refuse the administration of psychotherapeutic drugs pursuant to
  Sections 72528 and 73524 of Title 22 of the California Code of Regulations. The disclosure of material information for administration of psychotherapeutic drugs shall also include the disclosures required by Section 1599.15.
 
 (k) A resident shall have the right to be free from psychotherapeutic drugs used for the purpose of resident discipline or convenience. The resident shall have the right to be free from psychotherapeutic drugs used as a chemical restraint, except in an emergency as described in subdivision (e) of Section 72528 of, or subdivision (e) of Section 73524 of, Title 22 of the
  California Code of Regulations.
- If a chemical restraint is administered during that emergency, that drug shall be only a drug that is required to treat the unanticipated condition, after being deemed the least intrusive treatment alternative for the resident, and used only for a specified and limited period of time. As used in this section, “chemical restraint” means a drug used to control behavior and used in a manner not required to treat the resident’s medical symptoms.
+ If a chemical restraint is administered during that emergency, that drug shall be only a drug that is required to treat the unanticipated condition, after being deemed the least intrusive treatment alternative for the resident, and used only for a specified and limited period of time. As used in this section, "chemical restraint" means a drug used to control behavior and used in a manner not required to treat the resident's medical symptoms.
 
-(l) “Resident” shall have the same
+(l) "Resident" shall have the same
  meaning as provided in Section 1599.15.
 (Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.)
 
-SOURCE 5: 22 CCR 72527, Patients' Rights | https://govt.westlaw.com/calregs/Document/IBAE556025B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last substantively amended 6-23-2011 (Register 2011, No. 25); database current through 8/28/26, Register 2026, No. 35 (both per the document's own Currentness/history text) | retrieved: 2026-09-24
+SOURCE 5: 22 CCR 72527, Patients' Rights | https://govt.westlaw.com/calregs/Document/IBAE556025B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last substantively amended 6-23-2011 (Register 2011, No. 25); database current through 8/28/26, Register 2026, No. 35 (both per the document's own Currentness/history text) | retrieved: 2026-12-15
 Barclays California Code of Regulations
 
 Title 22. Social Security
@@ -575,13 +563,13 @@ History
 
 2. Change without regulatory effect amending adopting subsection (a)(8), renumbering subsections and amending newly designated subsection (a)(17), subsection (d) and Note filed 6-23-2011 pursuant to section 100, title 1, California Code of Regulations (Register 2011, No. 25).
 
-This database is current through 9/11/26 Register 2026, No. 37.
+This database is current through 11/27/26 Register 2026, No. 48.
 
 Cal. Admin. Code tit. 22, § 72527, 22 CA ADC § 72527
 
 End of Document
 
-SOURCE 6: 22 CCR 72520, Bed Hold | https://govt.westlaw.com/calregs/Document/IBABCBF5E5B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last amendment 5-15-85 (Register 85, No. 21), with a clarifying sentence added afterward per History item 3 (undated in the document's own text); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-09-24
+SOURCE 6: 22 CCR 72520, Bed Hold | https://govt.westlaw.com/calregs/Document/IBABCBF5E5B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last amendment 5-15-85 (Register 85, No. 21), with a clarifying sentence added afterward per History item 3 (undated in the document's own text); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-12-15
 Barclays California Code of Regulations
 
 Title 22. Social Security
@@ -624,13 +612,13 @@ History
 
 3. Last sentence added to clarify that Section 72520 as originally adopted was not applicable to patients covered only by Medicare, Title XVIII benefits. (See 42 CFR 489.22(d)(1).)
 
-This database is current through 9/11/26 Register 2026, No. 37.
+This database is current through 11/27/26 Register 2026, No. 48.
 
 Cal. Admin. Code tit. 22, § 72520, 22 CA ADC § 72520
 
 End of Document
 
-SOURCE 7: 22 CCR 72519, Patient Transfer | https://govt.westlaw.com/calregs/Document/IBABA4E545B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: no HISTORY entries printed in the document's own text (Credits/NOTE only); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-09-24
+SOURCE 7: 22 CCR 72519, Patient Transfer | https://govt.westlaw.com/calregs/Document/IBABA4E545B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: no HISTORY entries printed in the document's own text (Credits/NOTE only); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-12-15
 Barclays California Code of Regulations
 
 Title 22. Social Security
@@ -659,13 +647,13 @@ Credits
 
 Note: Authority cited: Sections 208(a) and 1275, Health and Safety Code. Reference: Section 1276, Health and Safety Code.
 
-This database is current through 9/11/26 Register 2026, No. 37.
+This database is current through 11/27/26 Register 2026, No. 48.
 
 Cal. Admin. Code tit. 22, § 72519, 22 CA ADC § 72519
 
 End of Document
 
-SOURCE 8: 22 CCR 51535.1, Bed Hold for Acute Hospitalization | https://govt.westlaw.com/calregs/Document/I6300B9C25B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last operative amendment 12-24-2013, Certificate of Compliance filed 5-22-2014 (Register 2014, No. 21); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-09-24
+SOURCE 8: 22 CCR 51535.1, Bed Hold for Acute Hospitalization | https://govt.westlaw.com/calregs/Document/I6300B9C25B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default) | source date: last operative amendment 12-24-2013, Certificate of Compliance filed 5-22-2014 (Register 2014, No. 21); database current through 8/28/26, Register 2026, No. 35 | retrieved: 2026-12-15
 Barclays California Code of Regulations
 
 Title 22. Social Security
@@ -800,13 +788,13 @@ History
 
 41. Certificate of Compliance as to 12-24-2013 order transmitted to OAL 4-15-2014 and filed 5-22-2014 (Register 2014, No. 21).
 
-This database is current through 9/11/26 Register 2026, No. 37.
+This database is current through 11/27/26 Register 2026, No. 48.
 
 Cal. Admin. Code tit. 22, § 51535.1, 22 CA ADC § 51535.1
 
 End of Document
 
-SOURCE 9: Welfare and Institutions Code section 14126.029 (facility compliance with an OAHA hearing decision) | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14126.029 | source date: added by Stats. 2021, Ch. 143, Sec. 384, effective July 27, 2021; conditionally operative per section 14126.035(a) and inoperative after December 31, 2027 per section 14126.036, both per the document's own closing credit line | retrieved: 2026-09-24
+SOURCE 9: Welfare and Institutions Code section 14126.029 (facility compliance with an OAHA hearing decision) | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14126.029 | source date: added by Stats. 2021, Ch. 143, Sec. 384, effective July 27, 2021; conditionally operative per section 14126.035(a) and inoperative after December 31, 2027 per section 14126.036, both per the document's own closing credit line | retrieved: 2026-12-15
 Welfare and Institutions Code - WIC
 
 DIVISION 9. PUBLIC SOCIAL SERVICES [10000 - 18999.98]
@@ -829,10 +817,10 @@ ARTICLE 3.8. Medi-Cal Long-Term Care Reimbursement Act [14126 - 14126.036]
 
 (2) “Timely” means within three calendar days of a long-term health care facility being served a hearing decision.
 
-(b) A long-term health care facility shall timely comply with a hearing decision, as issued by the department’s Office of Administrative
+(b) A long-term health care facility shall timely comply with a hearing decision, as issued by the department's Office of Administrative
  Hearings and Appeals pursuant to Section 1396r(e)(3) of Title 42 of the United States Code and Section 1599.1 of the Health and Safety Code, that finds that the long-term health care facility improperly transferred, discharged, or refused to readmit a resident.
 
-(c) (1) Notwithstanding any other law, and in addition to any other remedial action available to the department, if a long-term health care facility fails to timely comply with a hearing decision issued by the department’s Office of Administrative Hearings and Appeals, the department may assess penalties pursuant to this subdivision.
+(c) (1) Notwithstanding any other law, and in addition to any other remedial action available to the department, if a long-term health care facility fails to timely comply with a hearing decision issued by the department's Office of Administrative Hearings and Appeals, the department may assess penalties pursuant to this subdivision.
 
 (2) Commencing on the fourth calendar day after the date of service of the hearing decision, the department may assess a penalty of seven hundred fifty dollars
  ($750) for each calendar day the facility fails to comply with the hearing decision.
@@ -842,7 +830,7 @@ ARTICLE 3.8. Medi-Cal Long-Term Care Reimbursement Act [14126 - 14126.036]
 (d) To demonstrate compliance with a hearing decision, a long-term health care facility shall file a certification of compliance with the department within three calendar days of the date the hearing decision is served on that facility, in a form and manner as established by the department. The certification shall specify the date of service of the hearing decision and the date on which the resident was readmitted or the facility otherwise complied with the hearing decision. The department shall make a certificate of compliance available on its internet
  website.
 
-(e) A long-term health care facility’s failure to timely comply with the hearing decision, including, but not limited to, a failure to file the certification of compliance within three calendar days of service of the hearing decision, as described in subdivision (d), shall subject that facility to the issuance of penalties as specified in subdivision (c), except as provided in subdivision (g).
+(e) A long-term health care facility's failure to timely comply with the hearing decision, including, but not limited to, a failure to file the certification of compliance within three calendar days of service of the hearing decision, as described in subdivision (d), shall subject that facility to the issuance of penalties as specified in subdivision (c), except as provided in subdivision (g).
 
 (f) (1) Notwithstanding any other law, the amount of the assessed penalties, as calculated pursuant to subdivision (c), for a long-term health care facility may be deducted by the department from any Medi-Cal payments to that facility until the penalties are paid in full. If the department deducts the penalties from the Medi-Cal payments to the facility, the
  department shall provide prior written notice to the facility, and, in taking into account the financial condition of the facility, may apply that deduction over a period of time.
@@ -852,12 +840,12 @@ ARTICLE 3.8. Medi-Cal Long-Term Care Reimbursement Act [14126 - 14126.036]
 (g) The department may waive all or a portion of the penalties assessed under this section if a facility petitions for a waiver and the department determines, in its sole
  discretion, that the petitioning facility meets both of the following:
 
-(1) The facility complied with the hearing decision or otherwise demonstrated to the department’s satisfaction that sufficient corrective action has been taken to remediate the underlying improper conduct.
+(1) The facility complied with the hearing decision or otherwise demonstrated to the department's satisfaction that sufficient corrective action has been taken to remediate the underlying improper conduct.
 
-(2) The facility demonstrated to the department’s satisfaction that imposing the full amount of penalties under this section has a high likelihood of creating an undue financial hardship for that facility or creates a significant difficulty in providing services to Medi-Cal beneficiaries.
+(2) The facility demonstrated to the department's satisfaction that imposing the full amount of penalties under this section has a high likelihood of creating an undue financial hardship for that facility or creates a significant difficulty in providing services to Medi-Cal beneficiaries.
 
 (h) Any penalties collected by the department pursuant to this section shall be deposited into the General Fund, and, upon appropriation by the Legislature, shall be
- used to improve quality of long-term care services under the Medi-Cal program, and to fund the department’s administrative costs associated with the hearings conducted pursuant to Section 1396r(e)(3) of Title 42 of the United States Code and Section 1599.1 of the Health and Safety Code for purposes of implementing this section.
+ used to improve quality of long-term care services under the Medi-Cal program, and to fund the department's administrative costs associated with the hearings conducted pursuant to Section 1396r(e)(3) of Title 42 of the United States Code and Section 1599.1 of the Health and Safety Code for purposes of implementing this section.
 
 (i) Any penalty the department assesses on a long-term health care facility pursuant to this section is appealable only to the superior court of the county where the facility is located.
 

@@ -31,7 +31,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "The 2026-08-30 standing packet recorded dhcs.ca.gov as returning a 212-byte script shell to curl and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full rendered page (84 KB), including the OAHA phone, fax, email and e-filing-portal sentence and the same 'page modified 2026-07-15' meta value the standing packet recorded — the same document, reachable by a plainer transport. 'main' is this template's own article element and excludes the site's header and footer navigation."
+      "attended": true,
+      "notes": "The 2026-08-30 standing packet recorded dhcs.ca.gov as returning a 212-byte script shell to curl and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full rendered page (84 KB), including the OAHA phone, fax, email and e-filing-portal sentence and the same 'page modified 2026-07-15' meta value the standing packet recorded — the same document, reachable by a plainer transport. 'main' is this template's own article element and excludes the site's header and footer navigation. FA-Q-20261212-02 (2026-12-15): curl is blocked again, this time by a live Incapsula/Imperva bot challenge (confirmed via curl -A \"<browser UA>\", which returns a 212-byte _Incapsula_Resource script shell; a real browser session loads the page normally, same main element, same content). Marked attended rather than re-tested as a transient failure a third time, since the 2026-09-04 note's own 'transient' theory is now twice contradicted by the same host. Captured by hand in a browser session and supplied via --supply."
     },
     {
       "n": 3,
@@ -61,7 +62,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "Same host, method and scope as the standing packet's Source 4; re-fetched 2026-09-04 and unchanged (same closing credit line, 'Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.'). The line breaks inside sentences are leginfo's own markup."
+      "attended": true,
+      "notes": "Same host, method and scope as the standing packet's Source 4; re-fetched 2026-09-04 and unchanged (same closing credit line, 'Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.'). The line breaks inside sentences are leginfo's own markup. FA-Q-20261212-02 (2026-12-15): curl now gets a live Cloudflare JS challenge from this host (confirmed via curl -A \"<browser UA>\", a 5464-byte 'Just a moment...' page with a challenges.cloudflare.com content-security-policy header, under both HTTP/2 and --http1.1). A real browser session loads the section normally, same #codeLawSectionNoHead text, unchanged from the standing packet. Marked attended; captured by hand and supplied via --supply."
     },
     {
       "n": 5,
@@ -76,7 +78,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "The 2026-08-30 standing packet recorded govt.westlaw.com/calregs as serving rule bodies only to a scripted client, returning a 4.8 KB shell with no rule text to direct capture, and left 72527 capture-pending. That test used the GUID printed on DHCS's own page (I71F6A1A0A39811E08822C131FF5E2170), which returns 'Document not found' from a real browser as well as from curl -- the GUID itself is stale, not the transport. Found again 2026-09-04 by browsing govt.westlaw.com/calregs from its own home page (Title 22 > Division 5 > Chapter 3 > Article 5, no search box or session token involved) to the section's current address, IBAE556025B6111EC9451000D3A7C4BC3, which a plain curl with a browser user-agent resolves directly with no session cookie. This is a stale-link problem, not a scripted-client-over-an-API problem, so it is captured as an ordinary curl source rather than under the agency-API rule. #co_document is the platform's own per-section container: it holds the breadcrumb, the section heading, currentness marker, full text, Credits/NOTE, HISTORY and the 'This database is current through' line, and excludes the page's site chrome and the 'Documents In Sequence' footer navigation."
+      "attended": true,
+      "notes": "The 2026-08-30 standing packet recorded govt.westlaw.com/calregs as serving rule bodies only to a scripted client, returning a 4.8 KB shell with no rule text to direct capture, and left 72527 capture-pending. That test used the GUID printed on DHCS's own page (I71F6A1A0A39811E08822C131FF5E2170), which returns 'Document not found' from a real browser as well as from curl -- the GUID itself is stale, not the transport. Found again 2026-09-04 by browsing govt.westlaw.com/calregs from its own home page (Title 22 > Division 5 > Chapter 3 > Article 5, no search box or session token involved) to the section's current address, IBAE556025B6111EC9451000D3A7C4BC3, which a plain curl with a browser user-agent resolves directly with no session cookie. This is a stale-link problem, not a scripted-client-over-an-API problem, so it is captured as an ordinary curl source rather than under the agency-API rule. #co_document is the platform's own per-section container: it holds the breadcrumb, the section heading, currentness marker, full text, Credits/NOTE, HISTORY and the 'This database is current through' line, and excludes the page's site chrome and the 'Documents In Sequence' footer navigation. FA-Q-20261212-02 (2026-12-15): curl is 403'd here again (confirmed repeatedly across three review passes, latest 2026-12-12); westlaw.com's publisher requires a real browser and will not resolve to the sandbox fetcher's curl requests under any header set tried, unlike the 2026-09-04 case, which was a stale-GUID problem and not a transport block. Marked attended rather than re-investigated as a link problem a third time. Carrie confirmed this session (2026-12-15) that this public-access CCR mirror may be browsed for capture. Captured by hand (browser session, #co_document scope) and supplied via --supply; content and currentness marker ('database is current through 11/27/26 Register 2026, No. 48') unchanged from the standing packet's own quotations."
     },
     {
       "n": 6,
@@ -91,7 +94,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "Same host, method, GUID-discovery route and scope as Source 5, found the same session by the same browse path (Article 5's own section list). Also capture-pending in the 2026-08-30 standing packet under the same stale-GUID problem (DHCS's page links I7311F370D4BC11DE8879F88E8B0DAAAE, which also 'Document not found's)."
+      "attended": true,
+      "notes": "Same host, method, GUID-discovery route and scope as Source 5, found the same session by the same browse path (Article 5's own section list). Also capture-pending in the 2026-08-30 standing packet under the same stale-GUID problem (DHCS's page links I7311F370D4BC11DE8879F88E8B0DAAAE, which also 'Document not found's). FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet."
     },
     {
       "n": 7,
@@ -106,7 +110,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "Same host, method and scope as Sources 5 and 6, found the same way while reading Article 5's section list (this rule immediately precedes 72520 there). Not linked by either AFL 25-17 or the DHCS OAHA page; captured because its own text cross-references 'Section 72527(a)(5)', which after 72527's 2011 renumbering names a different right (informed consent) than the transfer/discharge right at 72527(a)(6) -- a discrepancy inside the state's own current regulations, recorded as a finding rather than corrected."
+      "attended": true,
+      "notes": "Same host, method and scope as Sources 5 and 6, found the same way while reading Article 5's section list (this rule immediately precedes 72520 there). Not linked by either AFL 25-17 or the DHCS OAHA page; captured because its own text cross-references 'Section 72527(a)(5)', which after 72527's 2011 renumbering names a different right (informed consent) than the transfer/discharge right at 72527(a)(6) -- a discrepancy inside the state's own current regulations, recorded as a finding rather than corrected. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet."
     },
     {
       "n": 8,
@@ -121,7 +126,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "Found 2026-09-04 by following 72520(a)(2)'s own cross-reference ('Except as provided in Section 51535.1') and browsing to it (Title 22 > Division 3 > Subdivision 1 > Chapter 3 > Article 7's own section list, no search box). Same host, method and #co_document scope as Sources 5-7. This is the Medi-Cal reimbursement counterpart to 72520's licensing bed-hold rule: it states the same seven-day cap for payment purposes and adds the procedural detail (physician notice, day-of-departure/day-of-return counting, termination on death) that 72520 does not. Its own printed payment-rate table runs only through fiscal year 2006-07 despite the section's 'Currentness' marker and a 2013-2014 amendment to the same subsection; both facts are quoted rather than reconciled."
+      "attended": true,
+      "notes": "Found 2026-09-04 by following 72520(a)(2)'s own cross-reference ('Except as provided in Section 51535.1') and browsing to it (Title 22 > Division 3 > Subdivision 1 > Chapter 3 > Article 7's own section list, no search box). Same host, method and #co_document scope as Sources 5-7. This is the Medi-Cal reimbursement counterpart to 72520's licensing bed-hold rule: it states the same seven-day cap for payment purposes and adds the procedural detail (physician notice, day-of-departure/day-of-return counting, termination on death) that 72520 does not. Its own printed payment-rate table runs only through fiscal year 2006-07 despite the section's 'Currentness' marker and a 2013-2014 amendment to the same subsection; both facts are quoted rather than reconciled. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet (payment-rate table still runs only through FY 2006-07)."
     },
     {
       "n": 9,
@@ -136,7 +142,8 @@
         "trim-lines",
         "collapse-blank-runs"
       ],
-      "notes": "Same host, method and scope as Source 4. Found 2026-09-04 searching for any California statement of what happens once an OAHA hearing is decided, beyond HSC 1599.1(h)'s Medi-Cal-eligible refusal-to-readmit case; it states a facility must comply within three calendar days of service of an OAHA decision finding an improper transfer, discharge, or refusal to readmit, on pain of a per-day penalty, and applies to TDA and RTR decisions alike rather than only the RTR/Medi-Cal case. It is a post-decision compliance deadline, not a pendency statement (it does not say whether a resident stays in place while the hearing is pending), and its own closing credit line states it is conditionally operative on a skilled-nursing quality-assurance fee remaining approved by CMS and is 'Inoperative after December 31, 2027' -- both quoted rather than assessed, because whether the operative condition is currently met is not a fact this capture can verify."
+      "attended": true,
+      "notes": "Same host, method and scope as Source 4. Found 2026-09-04 searching for any California statement of what happens once an OAHA hearing is decided, beyond HSC 1599.1(h)'s Medi-Cal-eligible refusal-to-readmit case; it states a facility must comply within three calendar days of service of an OAHA decision finding an improper transfer, discharge, or refusal to readmit, on pain of a per-day penalty, and applies to TDA and RTR decisions alike rather than only the RTR/Medi-Cal case. It is a post-decision compliance deadline, not a pendency statement (it does not say whether a resident stays in place while the hearing is pending), and its own closing credit line states it is conditionally operative on a skilled-nursing quality-assurance fee remaining approved by CMS and is 'Inoperative after December 31, 2027' -- both quoted rather than assessed, because whether the operative condition is currently met is not a fact this capture can verify. FA-Q-20261212-02 (2026-12-15): same leginfo.legislature.ca.gov Cloudflare challenge as Source 4; marked attended on the same finding. Captured by hand, unchanged from the standing packet."
     }
   ]
 }
