@@ -1,0 +1,16 @@
+{
+ "entry": {
+  "file_count": 523,
+  "id": "2026-12-15T084118Z",
+  "manifest_file": "manifests/2026-12-15T084118Z.txt",
+  "manifest_sha256": "4e2dd7d3a49648fbec81c30dc3a79c2d3aee3a607143ac92c788ca77891465ed",
+  "note": "nightly review 2026-12-15: district-of-columbia, federal, florida, georgia confirmed; hawaii unreachable",
+  "paths": [
+   "tools/packets"
+  ],
+  "prev_entry_sha256": "471bcfc8654fd03f67734a745f3f79f85b4362c1eb57e98328eeb1fef105fcfa",
+  "repo": "transfer-safeguards",
+  "utc": "2026-12-15T08:41:18+00:00"
+ },
+ "entry_sha256": "4aa9c94a8dca72a7b9143ae3ac5b13e22edfe07032a9cc4af59bd0692278ac21"
+}
