@@ -52,7 +52,7 @@ the state's own published translation only.
 | [Pennsylvania](site/states/pennsylvania.html) | [x] | [x] | [ ] | Dec 5, 2026 |
 | [Rhode Island](site/states/rhode-island.html) | [x] | [x] | [ ] | Dec 5, 2026 |
 | [South Carolina](site/states/south-carolina.html) | [x] | [x] | [ ] | Dec 5, 2026 |
-| [South Dakota](site/states/south-dakota.html) | [x] | [x] | [ ] | Nov 7, 2026 |
+| [South Dakota](site/states/south-dakota.html) | [x] | [x] | [ ] | Dec 6, 2026 |
 | [Tennessee](site/states/tennessee.html) | [x] | [x] | [ ] | Dec 6, 2026 |
 | [Texas](site/states/texas.html) | [x] | [x] | [ ] | Oct 8, 2026 |
 | [Utah](site/states/utah.html) | [x] | [x] | [ ] | Dec 6, 2026 |

@@ -1,11 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: south-dakota
-ASSEMBLED: 2026-11-07
+ASSEMBLED: 2026-12-06
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/south-dakota.json (recipe digest 634cc3da5d2b). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
-- Capture code 477c3bd21497 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor json-doc; scope Html; slice from "CHAPTER 44:73:11 RESIDENT'S RIGHTS" to 'CHAPTER 44:73:12'; filters none.
   sdlegislature.gov serves only a client-side application shell to curl on the rule pages and on their Word and printer-friendly links; the application itself reads this same-origin JSON endpoint, which returns the whole article (all twelve chapters of 44:73, about 224,000 characters extracted) with the rule text as a Microsoft Word HTML export in the 'Html' field. No query hash or session token in the address, so it is a stable public endpoint (PROVENANCE.md API rule), and it answers plain curl as well as a browser user-agent (tested 2026-09-22). The human-readable page the state page links is https://sdlegislature.gov/Rules/Administrative/44:73. json-doc parses the body as JSON and runs the 'Html' string through the ordinary html-text extraction, which drops the embedded <style> blocks and the Word document-properties XML (revision tokens such as 'lrpr14533', ISO timestamps) that the 2026-09-02 hand capture reproduced as text; those tokens were never quoted. The extraction also puts a space at tag boundaries the hand capture's tag strip closed up (the contents list reads 'Section 44:73:11:01', not 'Section44:73:11:01'); neither difference touches a quoted span. Sliced on the chapter, as the hand capture was: from chapter 44:73:11's own heading to chapter 44:73:12's. Each heading occurs once in the extraction (the article prints no chapter-level contents list with these strings), checked 2026-09-22.
 - SOURCE 2: transport curl; extractor json-doc; scope Html; slice from 'CHAPTER 67:17:02 FAIR HEARINGS' to 'Rule 67:17:02:04.01'; filters none.
@@ -14,12 +14,12 @@ CAPTURE NOTES:
   Server-rendered ASP.NET page, curl-able with a browser user-agent. Scope #leftcolumn is the page's own body copy and holds every fact the state page takes from it (the Office of Administrative Hearings address, 605.773.6851, admhrngs@state.sd.us, the SDCL 1-26 and ARSD 67:17 references); it excludes the site navigation, the language menu and the footer, which the hand capture also trimmed. The footer's department switchboard (605.773.3165) is therefore no longer in the packet; the state page does not publish it.
 - SOURCE 4: transport chrome; extractor none; filters trim-lines, collapse-blank-runs (fetched by the session reader and supplied).
   dhs.sd.gov is a client-rendered application: curl (browser user-agent) receives an empty #root and the page content only as escaped HTML inside a window.INITIAL_STATE script assignment, which is neither a __NEXT_DATA__ island (next-data) nor a bare JSON body (json-doc). The application's own content endpoint (/api/cms/page/...) requires a tenantId request header and returns 404 without it, and a recipe cannot set headers. So the transport is the session browser, as it was for the 2026-09-02 hand capture. Supply document.querySelector('main').innerText from the rendered page (the same text the browser tool's get_page_text returns, headed by its <main> element), unedited: it carries the breadcrumb, the in-page contents list and a trailing 'Skip to menu' link that the hand capture trimmed, and they are left in rather than hand-trimmed, because a hand-trimmed supply is a hand capture. Transferred to the Mac through escaped JSON and checked by SHA-256 against the in-page digest; two independent navigations on 2026-09-22 gave the identical digest (627f20aa9ca8...). The page's non-breaking spaces (after 'By phone:', 'By email:' and before the ZIP code) are the publisher's and are kept.
-- SOURCE 5: transport curl; extractor html-text; scope main; filters none.
+- SOURCE 5: transport curl; extractor html-text; scope main; filters none (fetched by the session reader and supplied).
   The 2026-09-02 hand capture recorded this listing as a client-side shell to curl; on 2026-09-22 it is server-rendered and curl with a browser user-agent returns the listing text, including 'Last Assured 11/20/2025', the address, hours, 833-663-9673 and LTCO@state.sd.us, inside main#main-content. The trailing path segment is the directory's own resource UUID, an application-level identifier: a broken link here is capture drift to re-establish through the directory's search, not evidence the program is gone. Some adjacent elements render run together in extraction ('PrintShareFavorite', and the 'What's Here' taxonomy links); that is the markup's own element adjacency, not text, and no quoted span crosses it.
 - SOURCE 6: transport curl; extractor pdftotext-layout; slice from 'Nursing Facility Leave Days' to 'Out-of-State Services'; filters none.
   Linked from the department's Medicaid Provider Billing Manuals index (dss.sd.gov/medicaid/providers/billingmanuals/default.aspx, 200 to curl with a browser user-agent) as the skilled-nursing/nursing-facility manual. The direct PDF address carries no session token or query hash, so it is a stable, directly-linked download (PROVENANCE.md transport rule), and answers plain curl with a browser user-agent. 12 pages, no scanned image — pdftotext -layout reproduces the running text cleanly (single-column). Sliced from the 'Nursing Facility Leave Days' heading (Covered Services and Limits section) to the next heading, 'Out-of-State Services'; this is the only span stating the reserve-bed-day and therapeutic-leave-day limits. Both anchors occur once in the extracted text (checked 2026-09-24). A second, shorter 'Reserved Bed Days' passage appears later in the manual's Payment section (page 8) restating that a reserved bed is reimbursed at up to 100% of the per diem rate 'in accordance with the criteria in the Covered Services and Limits section' — i.e. it cross-references rather than restates the day limits captured here, so it was not separately sliced.
 
-SOURCE 1: ARSD chapter 44:73:11, Residents' Rights (South Dakota Administrative Rules, Title 44 — Department of Health, Article 44:73, Nursing Facilities) | https://sdlegislature.gov/api/Rules/44%3A73 | source date: no single date for the chapter; each section carries its own "Source:" line — § 44:73:11:14 (Admission, transfer, and discharge policies) states "Source: 19 SDR 95, effective January 7, 1993; 22 SDR 70, effective November 10. 1995; transferred from § 44:04:17:14, 42 SDR 51, effective October 13, 2015; 51 SDR 53, effective November 11, 2024." | retrieved: 2026-11-07
+SOURCE 1: ARSD chapter 44:73:11, Residents' Rights (South Dakota Administrative Rules, Title 44 — Department of Health, Article 44:73, Nursing Facilities) | https://sdlegislature.gov/api/Rules/44%3A73 | source date: no single date for the chapter; each section carries its own "Source:" line — § 44:73:11:14 (Admission, transfer, and discharge policies) states "Source: 19 SDR 95, effective January 7, 1993; 22 SDR 70, effective November 10. 1995; transferred from § 44:04:17:14, 42 SDR 51, effective October 13, 2015; 51 SDR 53, effective November 11, 2024." | retrieved: 2026-12-06
 CHAPTER 44:73:11
 
  
@@ -580,7 +580,7 @@ from § 44:04:17:07, repealed, 42 SDR 51, effective October 13, 2015.
 
     Law Implemented: SDCL 34-12-13.
 
-SOURCE 2: ARSD chapter 67:17:02, Fair Hearings (South Dakota Administrative Rules, Title 67 — Department of Social Services), sections 67:17:02:01 through 67:17:02:04 | https://sdlegislature.gov/api/Rules/67%3A17%3A02 | source date: no single date for the chapter; § 67:17:02:03 (Hearing requests) states "Source: SL 1975, ch 16, § 1; transferred from § 67:12:03:03, 2 SDR 71, effective April 29, 1976; 7 SDR 66, 7 SDR 89, effective July 1, 1981; 35 SDR 166, effective December 24, 2008; 52 SDR 33, effective September 29, 2025." | retrieved: 2026-11-07
+SOURCE 2: ARSD chapter 67:17:02, Fair Hearings (South Dakota Administrative Rules, Title 67 — Department of Social Services), sections 67:17:02:01 through 67:17:02:04 | https://sdlegislature.gov/api/Rules/67%3A17%3A02 | source date: no single date for the chapter; § 67:17:02:03 (Hearing requests) states "Source: SL 1975, ch 16, § 1; transferred from § 67:12:03:03, 2 SDR 71, effective April 29, 1976; 7 SDR 66, 7 SDR 89, effective July 1, 1981; 35 SDR 166, effective December 24, 2008; 52 SDR 33, effective September 29, 2025." | retrieved: 2026-12-06
 CHAPTER 67:17:02
 
 
@@ -906,7 +906,7 @@ Implemented: SDCL 28-1-24.1.
 
     Overpayments -- Hearings -- Payments made pending hearing,§ 67:47:01:25.01.
 
-SOURCE 3: Fair Hearings — South Dakota Department of Social Services | https://dss.sd.gov/keyresources/adminhearings/fairhearing.aspx | source date: none stated on page (footer copyright 2020) | retrieved: 2026-11-07
+SOURCE 3: Fair Hearings — South Dakota Department of Social Services | https://dss.sd.gov/keyresources/adminhearings/fairhearing.aspx | source date: none stated on page (footer copyright 2020) | retrieved: 2026-12-06
 Fair Hearings 
 
 
@@ -1055,15 +1055,21 @@ The ALJ will not participate in a discussion with you or anyone else about the f
 
  Additional information on administrative hearing procedure can be found in South Dakota Codified Law (SDCL) Chapter 1-26 and in Administrative Rules of South Dakota (ARSD) Chapter 67:17.
 
-SOURCE 4: Ombudsman Program — South Dakota Department of Human Services | https://dhs.sd.gov/en/ltss/ombudsman-program | source date: none stated on page | retrieved: 2026-11-07
+SOURCE 4: Ombudsman Program — South Dakota Department of Human Services | https://dhs.sd.gov/en/ltss/ombudsman-program | source date: none stated on page | retrieved: 2026-12-06
 Ombudsman Program
 Home
 |
 Ombudsman Program
 
-The South Dakota Long-Term Care Ombudsman Program provides information and referral assistance, education to increase community awareness of resident’s rights, and training for long-term care facility staff.
+The South Dakota Long-Term Care Ombudsman Program provides information and referral assistance, education to increase community awareness of resident's rights, and training for long-term care facility staff.
 
 Ombudsman Program
+Services
+Who Is Eligible?
+Long-Term Care Facilities
+Resident's Bill of Rights
+How to Learn More
+Report a Transfer or Discharge
 
 Services
 
@@ -1097,13 +1103,13 @@ Nursing facilities
 Assisted living facilities
 Licensed adult foster care homes
 Community living homes
-Resident’s Bill of Rights
+Resident's Bill of Rights
 
-The Bill of Rights for Nursing Home and Assisted Living Center is located here: Chapter 44:73:11 and Chapter:44:70:09.
+The Bill of Rights for Nursing Home and Assisted Living Center is located here: Chapter 44:73:11 and Chapter:44:70:09.
 
 How to Learn More
 
-To learn more, contact Dakota at Home. You can also email the State Ombudsman at LTCO@state.sd.us.
+To learn more, contact Dakota at Home. You can also email the State Ombudsman at LTCO@state.sd.us.
 
 Read the 2025 Ombudsman Annual Report.
 
@@ -1115,25 +1121,19 @@ Contact
 
 You can contact us in one of these ways:
 
-By phone: 833-663-9673
-By email: DakotaAtHome@state.sd.us
+By phone: 833-663-9673
+By email: DakotaAtHome@state.sd.us
 By mail:
 
 Division of Long Term Services and Supports
 Hillsview Plaza, 3800 E Hwy 34
 c/o 500 E. Capitol Avenue
-Pierre, SD  57501
+Pierre, SD  57501
 
-Skip to menu
-
-SOURCE 5: Long-Term Care Ombudsman Program | South Dakota Department of Human Services — Dakota at Home directory listing | https://dakotaathome.sd.gov/search/c5a84daf-cd8f-5ac5-bad2-b72b20ac7b97 | source date: "Last Assured 11/20/2025" | retrieved: 2026-11-07
+SOURCE 5: Long-Term Care Ombudsman Program | South Dakota Department of Human Services — Dakota at Home directory listing | https://dakotaathome.sd.gov/search/c5a84daf-cd8f-5ac5-bad2-b72b20ac7b97 | source date: "Last Assured 11/20/2025" | retrieved: 2026-12-06
 Long-Term Care Ombudsman Program | South Dakota Department of Human Services
 
-Results
-PrintShareFavorite
-
-
-
+Home
 
 
 
@@ -1145,63 +1145,27 @@ Resource Name:Long-Term Care Ombudsman Program | South Dakota Department of Huma
 
 
 
-
 address
 
 3800 E. Highway 34, Pierre, SD 57501
 
 
 
-
-
-
-
-
 Eligibility
-
 
 Anyone residing in or advocating for someone residing in a nursing home, assisted living community, or community living home.
 
 
 
-
-
-
-
-
-
-
 Hours
-
 
 8:00am - 5:00pm (CT), Monday - Friday
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 (833) 663-9673
-
 Voice
 ·
 Toll Free
-
-
-
-
-
-
-
-
 
 
 
@@ -1209,33 +1173,13 @@ Website
 https://dhs.sd.gov/ltss/ombudsman.aspx
 
 
-
-
-
-
-
-
 Email
 LTCO@state.sd.us
 
 
-
-
-
-
-
-
-
-
-
-
 Service area
 
-
 SD
-
-
-
 
 
 
@@ -1279,12 +1223,7 @@ Free
 
 
 
-
-
-
-
-
-Long-Term Care (LTC) Ombudsman programs work to resolve complaints related to the health, safety, welfare and rights of individuals who live in LTC facilities, such as nursing homes, assisted living centers and community living homes.
+Works to resolve complaints related to the health, safety, welfare and rights of individuals who live in LTC facilities, such as nursing homes, assisted living centers and community living homes.
 
 LTC Ombudsman representatives ensure that residents have regular and timely access to ombudsman services, conduct unannounced visits to nursing homes and assisted living communities. The representatives identify, investigate, and work to resolve complaints made by or on behalf of residents. Additionally they provide information to residents, families, and community members about Long-Term Services and Supports.
 
@@ -1296,14 +1235,9 @@ LTC Ombudsman representatives ensure that residents have regular and timely acce
 
 
 
-
-
-
 Last Assured
 
-
-11/20/2025
-
+11/17/2026
 
 
 
@@ -1311,31 +1245,7 @@ Last Assured
 
 
 What's Here
-
 Nursing Facility ComplaintsLong Term Care Ombudsman ProgramsState Government Agencies/Departments
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Get Directions
 
 
 
@@ -1348,10 +1258,7 @@ Get Directions
 
 Providing organization
 
-
 South Dakota Department of Human Services
-
-
 
 DHS
 
@@ -1360,13 +1267,9 @@ DHS
 
 
 
-
-
-
-
 Enhances the quality of life of people with disabilities, in partnership with its stakeholders.
 
-SOURCE 6: South Dakota Medicaid Billing and Policy Manual — Skilled Nursing Facility and Nursing Facility Services (PDF) | https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf | source date: Every page header states "UPDATED" / "July 24"; PDF document properties (Creator: Microsoft Word for Microsoft 365) give CreationDate and ModDate both 2024-07-26T15:00:26-04:00. | retrieved: 2026-11-07
+SOURCE 6: South Dakota Medicaid Billing and Policy Manual — Skilled Nursing Facility and Nursing Facility Services (PDF) | https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf | source date: Every page header states "UPDATED" / "July 24"; PDF document properties (Creator: Microsoft Word for Microsoft 365) give CreationDate and ModDate both 2024-07-26T15:00:26-04:00. | retrieved: 2026-12-06
 Nursing Facility Leave Days
  Reserve Bed Days
  Reserve bed days are days that the recipient is absent from the nursing facility due to an inpatient

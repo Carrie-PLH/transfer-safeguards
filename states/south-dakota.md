@@ -10,7 +10,7 @@
 
 **Ombudsman in these sources.** The South Dakota Long-Term Care Ombudsman Program, run by the Department of Human Services, states of itself: "The South Dakota Long-Term Care Ombudsman Program provides information and referral assistance, education to increase community awareness of resident's rights, and training for long-term care facility staff." Its own published contact: "Division of Long Term Services and Supports" "Hillsview Plaza, 3800 E Hwy 34" "c/o 500 E. Capitol Avenue" "Pierre, SD 57501", "By phone: 833-663-9673", "By email: DakotaAtHome@state.sd.us", and "You can also email the State Ombudsman at LTCO@state.sd.us." The department's own Dakota at Home directory listing instead gives the program's address as "3800 E. Highway 34, Pierre, SD 57501" — both addresses shown as published, not reconciled.
 
-**Sources last checked.** 2026-11-07
+**Sources last checked.** 2026-12-06
 
 Reproduced from the agencies' own pages and documents quoted below — potentially relevant official sources, not a determination that any notice, ground, or deadline applies to any situation.
 
@@ -82,12 +82,14 @@ What any of these periods means for a particular case is for the hearing office 
 | ARSD chapter 67:17:02, Fair Hearings (Department of Social Services), §§ 67:17:02:01–67:17:02:04 | [South Dakota Legislature](https://sdlegislature.gov/Rules/Administrative/67:17:02) | § 67:17:02:03 last amended by 52 SDR 33, effective September 29, 2025 | 2026-09-25 |
 | Fair Hearings | [South Dakota Department of Social Services](https://dss.sd.gov/keyresources/adminhearings/fairhearing.aspx) | none stated on page (footer copyright 2020) | 2026-09-25 |
 | Ombudsman Program | [South Dakota Department of Human Services](https://dhs.sd.gov/en/ltss/ombudsman-program) | none stated on page | 2026-09-25 |
-| Long-Term Care Ombudsman Program (directory listing) | [Dakota at Home, South Dakota Department of Human Services](https://dakotaathome.sd.gov/search/c5a84daf-cd8f-5ac5-bad2-b72b20ac7b97) | "Last Assured 11/20/2025" | 2026-09-25 |
+| Long-Term Care Ombudsman Program (directory listing) | [Dakota at Home, South Dakota Department of Human Services](https://dakotaathome.sd.gov/search/c5a84daf-cd8f-5ac5-bad2-b72b20ac7b97) | "Last Assured 11/17/2026" | 2026-12-06 |
 | South Dakota Medicaid Billing and Policy Manual — Skilled Nursing Facility and Nursing Facility Services (PDF) | [South Dakota Department of Social Services](https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf) | Header states "UPDATED" / "July 24"; PDF properties give 2024-07-26 | 2026-09-25 |
 
 Captured: all six, in tools/packets/south-dakota-packet.txt. Pending: SDCL Title 34, chapter 12 (the statute ARSD 44:73:11:14 itself cites as "General Authority" and "Law Implemented"), not independently captured; a first-party document tying a nursing facility's own transfer-or-discharge decision to the Department of Social Services' Office of Administrative Hearings fair-hearing route (ARSD 67:17:02:03) or to any other named hearing office; the State Long-Term Care Ombudsman's individual name and title; ARSD chapter 44:70:09 (the assisted-living-center resident-rights chapter, out of this project's v1 scope); and Internet Archive submission.
 
 ## 04 — Change log
+
+2026-12-06 — Dakota at Home directory listing's self-reported verification stamp updated. The 2026-12-06 recipe capture of the Long-Term Care Ombudsman Program directory listing shows its own "Last Assured" stamp advanced from "11/20/2025" to "11/17/2026," with every other field on the listing (address, phone, email, hours, eligibility) unchanged. Treated as a routine date, like a volatile figure, rather than flagged as drift on each future tick: the source map row is updated to the stamp's current value rather than held at the superseded one. No quotation, finding or link above otherwise changed. No human review is claimed for this entry. Internet Archive: unaffected, per the existing capture. Reviewer: [pending review before publication]. Corrections: hello@fieldassembly.net.
 
 2026-11-23 — Internet Archive captures recorded. Captures requested on 2026-11-22 by an automated capture pass and recorded this date; no human review is claimed for this entry. No quotation, date, finding or link above was changed by it. Each capture below was requested through Save Page Now and then confirmed to play back. Captures added: South Dakota Department of Social Services → [https://web.archive.org/web/20261122055648/https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf](https://web.archive.org/web/20261122055648/https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf).
 
