@@ -2777,3 +2777,70 @@ gap, unaffected). No queue entries opened.
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-13. No human
 review is claimed for this entry.
+
+## 2026-12-15 — rotation pass: district-of-columbia, federal, florida, georgia confirmed; hawaii unreachable (scheduled)
+
+Cursor read at district-of-columbia; batch was district-of-columbia,
+federal, florida, georgia and hawaii (five, normal budget). None of the
+five is attended-only (texas) or browser-read (kansas, minnesota, montana,
+new-hampshire, south-dakota) in this collection.
+
+- **district-of-columbia — CONFIRMED.** Recipe capture (digest
+  f6b61c9f4ef7), 12 sources, plus the -bedhold supplement (unrefreshable,
+  carried forward unchanged). Zero fidelity failures, markdown and HTML,
+  against the full evidence set. Retained — source 6 lost 24
+  whitespace-collapsed characters against the prior capture (page-template
+  movement, not a quotation change — fidelity verifies cleanly). Promoted.
+  Checked date -> 2026-12-15.
+- **federal — CONFIRMED.** Recipe capture (digest 3994bd0f5431), 3 sources
+  (eCFR versioner + CMS SOM), plus the -scope supplement. Zero fidelity
+  failures, markdown and HTML, against the full evidence set. Retained —
+  unchanged since 2026-11-19.txt (hash f3037e38f27d04c3). Promoted. Checked
+  date -> 2026-12-15.
+- **florida — CONFIRMED.** Recipe capture (digest 63c0a1b05d45), 6 sources,
+  no supplements. Zero fidelity failures, markdown and HTML. Retained —
+  source 4 lost 26 whitespace-collapsed characters against the prior
+  capture (page-template movement, not a quotation change). Promoted.
+  Checked date -> 2026-12-15.
+- **georgia — CONFIRMED, after a transient transport failure.** First
+  capture attempt: source 1 (rules.sos.ga.gov, the operative 111-8-50
+  rule) returned "429 Too Many Requests" from the host's own nginx, which
+  the extractor read as the source's body — producing 39 QUOTE failures on
+  both files, all traceable to source 1's real text being absent. A
+  same-transport retry a few seconds later returned the real rule text
+  cleanly (confirmed by reading the retried capture's source 1 body before
+  trusting it), and both files then returned zero fidelity failures.
+  Classified as a transport fact, not drift, per the retry test: this was
+  not logged as a finding. Recipe capture (digest 45c47b529b1d), 4 sources,
+  no supplements. Retained — source 2 lost 52 whitespace-collapsed
+  characters against the prior capture (cosmetic). Promoted. Checked date
+  -> 2026-12-15.
+- **hawaii — UNREACHABLE, third consecutive occurrence (2026-10-24,
+  2026-11-21, 2026-12-15).** 3 of 5 sources captured (sources 1-3, including
+  the unquotable scanned 11-94.2 PDF); source 4
+  (medquest.hawaii.gov/.../grievance-appeals.html) again returned HTTP 403
+  and source 5 (the same host's hearing-request-form PDF, a long jcr:content
+  URL) again returned HTTP 404 — both confirmed reproducible on a
+  same-pass retry under the recipe's documented curl + browser user-agent
+  transport. No alternate transport is documented for either. No fidelity
+  check run on the incomplete evidence set; nothing retained; checked date
+  and standing packet untouched. Third-strike threshold reached — queue
+  entry FA-Q-20261215-04 opened (`--kind unreachable-repeated`), handoff to
+  rr-state-page.
+
+Source headers moved only in retrieval dates on the four confirmed pages;
+nothing reads as instrument replacement. No `superseded` entry warranted.
+
+Cursor advanced: district-of-columbia -> federal -> florida -> georgia ->
+hawaii -> idaho (past hawaii, the fifth selected unit; hawaii's
+unreachable result does not hold the cursor back).
+
+sync-checked-dates.py: 6 derived dates corrected (table + json;
+district-of-columbia, florida, georgia — federal has no table/JSON row).
+build-status.py: baseline 51/51, full 50/51 (pre-existing North Dakota
+gap, unaffected by this pass). check-all.py: 104 pages across 52 states,
+no unexplained failures. Queue entry opened: FA-Q-20261215-04
+(unreachable-repeated, hawaii).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-15. No
+human review is claimed for this entry.
