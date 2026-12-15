@@ -1,39 +1,39 @@
 /* ============================================================
-   Room & Recourse (repo slug: transfer-safeguards) — design v1
-   Derived from the Gathered Work design system v3 via Rules &
-   Record and Board & Border: same document anchor (a report
-   built to hold up under challenge), same apparatus, different
-   ground. Dark muted garnet in place of B&B's purple, R&R's
-   spruce, and GW's navy — the four sites must read as siblings,
-   not the same site. No warm/beige paper palettes, no royal
-   blue, no neons (standing rule).
-   Fonts: system stacks only — no third-party requests of any
-   kind on this site.
-   Serif for argument, sans for apparatus, mono for data.
-   Token pairs must pass WCAG 2.1 AA (text ≥4.5:1 on every
-   ground painted here; edges ≥3:1) via tools/check-contrast.py
-   before any deploy.
+   Room & Recourse (repo slug: transfer-safeguards). Pilot system
+   (2026-12-15), shared with fieldassembly.net: one neo-grotesque sans
+   at regular weight, a cool rose-gray ground, ink text, gray
+   sentence-case captions, hairline-ruled tables. Its own face is a
+   deep garnet panel on the home page carrying a ledger: the newest
+   change-record entry's rows word for word, superseded wording struck
+   through. Garnet is the one contrasting color. No beige/cream
+   paper, no royal blue, no neons (standing rule). Fonts: device
+   stacks only, no third-party requests. Token pairs checked by
+   tools/check-contrast.py (WCAG 2.1 AA).
    ============================================================ */
 
 :root {
-  --bg: #171013;
-  --bg-raise: #1f1518;
-  --bg-inset: #1a1215;
-  --text: #efe8ea;
-  --text-dim: #b4a4aa;
-  --hair: #332327;
-  --hair-strong: #533a40;
-  --accent: #e0aab5;        /* soft rose — links, data, section numbers */
-  --accent-dim: #a26f7c;    /* link underlines, button edges — never text */
-  --accent-muted: #d097a3;  /* the name in running text; ≥4.5:1 on every ground */
-  --edge: #907279;          /* borders of interactive controls, ≥3:1 per 1.4.11 */
+  --bg: #f1eeef;
+  --bg-raise: #e4dfe1;
+  --bg-inset: #eae5e7;
+  --text: #1c1114;
+  --text-dim: #5a474d;      /* 6.1:1 on --bg-raise */
+  --hair: #d6cdd0;
+  --hair-strong: #9a8a90;
+  --accent: #8a2a3f;        /* garnet: links, data, buttons */
+  --accent-dim: #b06a7a;    /* link underlines, button edges: never text */
+  --accent-muted: #8a2a3f;
+  --edge: #946a74;          /* borders of interactive controls, >=3:1 per 1.4.11 */
+  --panel: #1f1115;         /* the one dark field: the home-page ledger */
+  --on-panel: #f3eaed;
+  --on-panel-dim: #bba5ac;
+  --panel-del: #ff9a8a;
 
-  --font-display: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-display: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
 
   --measure: 42rem;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -46,6 +46,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
+  font-variant-numeric: tabular-nums;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
@@ -104,7 +105,7 @@ body {
 
 h1 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(2.4rem, 6.5vw, 4.75rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -112,7 +113,7 @@ h1 {
 }
 h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -123,7 +124,7 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
+  
   letter-spacing: 0.14em;
   color: var(--text-dim);
   margin-bottom: 0.8rem;
@@ -149,8 +150,8 @@ strong { font-weight: 600; color: var(--text); }
 em { font-style: italic; }
 
 blockquote {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   line-height: 1.7;
   background: var(--bg-inset);
   border: 1px solid var(--hair);
@@ -161,6 +162,26 @@ blockquote {
   color: var(--text-dim);
 }
 blockquote .cite { display: block; margin-top: 0.7rem; font-size: 0.72rem; }
+
+/* ---------- home: headline, ledger panel, introduction ---------- */
+.hero { padding: clamp(1.8rem, 4vw, 3.2rem) var(--gutter) clamp(1.5rem, 3vw, 2.4rem); }
+.hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: -0.035em; max-width: 26ch; }
+.panel { background: var(--panel); color: var(--on-panel); padding: clamp(1.2rem, 2.4vw, 2rem) var(--gutter) clamp(1.4rem, 3vw, 2.4rem); }
+.panel a { color: var(--on-panel); text-decoration-color: var(--on-panel-dim); }
+.panel .cols { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: clamp(0.75rem, 2vw, 1.5rem); font-size: 0.8rem; line-height: 1.4; color: var(--on-panel-dim); padding-bottom: 1rem; }
+.panel .cols span:first-child { color: var(--on-panel); }
+.panel .what { max-width: 44rem; margin: 0 0 1.4rem; font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.4; letter-spacing: -0.01em; color: var(--on-panel); }
+.ledger { margin: 0; }
+.ledger .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: clamp(0.75rem, 2vw, 1.5rem); align-items: baseline; padding: 1.15rem 0; border-top: 1px solid rgba(243, 234, 237, 0.22); }
+.ledger dt { font-size: 0.8rem; line-height: 1.4; color: var(--on-panel-dim); }
+.ledger dd { margin: 0; font-size: clamp(1.3rem, 2.8vw, 2.3rem); line-height: 1.2; letter-spacing: -0.025em; color: var(--on-panel); }
+.ledger del { color: var(--on-panel-dim); text-decoration-line: line-through; text-decoration-color: var(--panel-del); text-decoration-thickness: 2px; }
+.panel .cap { font-size: 0.82rem; line-height: 1.5; color: var(--on-panel-dim); margin: 0.4rem 0 0; max-width: 48rem; border-top: 1px solid rgba(243, 234, 237, 0.22); padding-top: 0.9rem; }
+.intro { padding: clamp(2rem, 4vw, 3.2rem) var(--gutter); max-width: 80rem; }
+.intro .lede { max-width: 46rem; }
+@media (max-width: 719px) {
+  .ledger .row { grid-template-columns: 1fr; gap: 0.4rem; }
+}
 
 /* ---------- report sections ---------- */
 
@@ -173,7 +194,7 @@ blockquote .cite { display: block; margin-top: 0.7rem; font-size: 0.72rem; }
   max-width: 80rem;
 }
 .section:first-of-type { border-top: none; }
-.section--raise { background: var(--bg-raise); }
+.section--raise { background: var(--bg-raise); max-width: none; }
 
 .section-no {
   font-family: var(--font-mono);
@@ -207,13 +228,13 @@ blockquote .cite { display: block; margin-top: 0.7rem; font-size: 0.72rem; }
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
+  
   letter-spacing: 0.1em;
   color: var(--text-dim);
   border-bottom: 1px solid var(--hair-strong);
 }
 .claim-table td { color: var(--text-dim); }
-.claim-table td:first-child { color: var(--text); font-weight: 500; }
+.claim-table td:first-child { color: var(--text); font-weight: 400; }
 .claim-yes { color: var(--accent); }
 
 
@@ -224,7 +245,7 @@ label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
+  
   letter-spacing: 0.1em;
   color: var(--text-dim);
   margin: 1rem 0 0.4rem;
@@ -247,7 +268,7 @@ button, .button {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  
   background: transparent;
   color: var(--accent);
   border: 1px solid var(--accent-dim);
@@ -286,7 +307,7 @@ button:hover, .button:hover { background: var(--accent); color: var(--bg); }
 }
 .finder-results a {
   display: block;
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
@@ -404,7 +425,7 @@ a.state-pill:hover, a.state-pill:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  text-transform: uppercase;
+  
   letter-spacing: 0.1em;
   color: var(--text-dim);
   padding-top: 0.15rem;
@@ -445,7 +466,7 @@ a.state-pill:hover, a.state-pill:focus-visible {
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  
   color: var(--text-dim);
   /* No opacity here. --text-dim is 7.42:1 on --bg, but composited through an
      opacity it would fall under the 4.5:1 that SC 1.4.3 requires at this
