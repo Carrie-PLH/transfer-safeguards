@@ -2844,3 +2844,35 @@ no unexplained failures. Queue entry opened: FA-Q-20261215-04
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-15. No
 human review is claimed for this entry.
+
+## 2026-12-17 (nightly portfolio QC pass)
+
+- idaho: CONFIRMED. Recipe capture (digest 0ca9f5dd1104), 7 sources, no
+  supplements. Zero fidelity failures, md + html. Retained — promoted,
+  hash e297908beb56f30d (sources 6-7 lost a few characters of whitespace
+  against the prior capture; fidelity clean against the fresh body, so
+  spacing/extraction-only). Checked date -> 2026-12-17 (md canonical,
+  re-rendered, synced to table and JSON).
+- illinois: CONFIRMED. Recipe capture (digest 28f20d3e7dc5), 3 sources, no
+  supplements. Zero fidelity failures, md + html. Retained — promoted,
+  hash 30b5136bde48131d (source 3 lost a few characters of whitespace;
+  fidelity clean, spacing/extraction-only). Checked date -> 2026-12-17
+  (md canonical, re-rendered, synced to table and JSON).
+- indiana: CONFIRMED. Recipe capture (digest 00175a9654b0), 5 sources, no
+  supplements. Zero fidelity failures, md + html. Retained — unchanged
+  since 2026-11-22.txt (hash 957bc1ef0cbc492b). Checked date -> 2026-12-17
+  (md canonical, re-rendered, synced to table and JSON).
+
+Source headers moved only in retrieval dates across all three; nothing
+reads as instrument replacement. No `superseded` entry warranted.
+
+Cursor advanced: idaho -> illinois -> indiana -> iowa (past indiana, the
+third selected unit).
+
+sync-checked-dates.py: 6 derived dates corrected (table + json, all
+three). build-status.py: baseline 51/51, full 50/51 (pre-existing North
+Dakota gap, unaffected by this pass). No queue entries opened. Not
+deployed.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-17. No
+human review is claimed for this entry.
