@@ -2876,3 +2876,53 @@ deployed.
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-17. No
 human review is claimed for this entry.
+
+## 2026-12-19 — nightly review: iowa, kansas, kentucky, louisiana, maine confirmed (scheduled)
+
+Cursor stood at `iowa`; batch took iowa, kansas, kentucky, louisiana and
+maine.
+
+- iowa: CONFIRMED. Recipe capture (digest db5675492fce), 3 sources, no
+  supplements. Zero fidelity failures, md + html. Retained — source 2 one
+  character shorter than the previous capture (whitespace collapsed; the
+  fetch differed too). Source headers identical — no replacement signal.
+  Checked date -> 2026-12-19 (md canonical, re-rendered, synced to table
+  and JSON).
+- kansas: CONFIRMED. Recipe capture (digest 405261adf039), 3 sources, 1
+  supplement (`kansas-packet-kancare.txt`). Source 3 (ombudsman.ks.gov's
+  Involuntary Discharge page, `chrome` transport, HTTP 403 to every curl
+  variant) was read in the browser pane as `document.body.innerText`,
+  unedited per the recipe's own notes, and supplied back to `capture.py`.
+  Zero fidelity failures, md + html, checked against the fresh capture
+  plus the supplement. Retained — source 1 somewhat shorter than the
+  previous capture (whitespace collapsed). Source headers identical — no
+  replacement signal. Checked date -> 2026-12-19 (md canonical,
+  re-rendered, synced to table and JSON).
+- kentucky: CONFIRMED. Recipe capture (digest 9c991118c4a6), 3 sources,
+  no supplements. Zero fidelity failures, md + html. Retained — unchanged
+  since 2026-11-29.txt (hash 34ee1ddcba572f14). Checked date -> 2026-12-19
+  (md canonical, re-rendered, synced to table and JSON).
+- louisiana: CONFIRMED. Recipe capture (digest 733a555d0a54), 4 sources,
+  no supplements. Zero fidelity failures, md + html. Retained — source 2
+  somewhat shorter than the previous capture (whitespace collapsed).
+  Source headers identical — no replacement signal. Checked date ->
+  2026-12-19 (md canonical, re-rendered, synced to table and JSON).
+- maine: CONFIRMED. Recipe capture (digest 0f83b9c046a2), 7 sources, no
+  supplements. Zero fidelity failures, md + html. Retained — unchanged
+  since the newest prior retained capture. Source headers identical —
+  no replacement signal. Checked date -> 2026-12-19 (md canonical,
+  re-rendered, synced to table and JSON).
+
+Source headers moved only in retrieval dates across all five; nothing
+reads as instrument replacement. No `superseded` entry warranted.
+
+Cursor advanced: iowa -> kansas -> kentucky -> louisiana -> maine ->
+maryland (past maine, the fifth selected unit).
+
+sync-checked-dates.py: 10 derived dates corrected (table + json, all
+five). build-status.py: baseline 51/51, full 50/51 (pre-existing North
+Dakota gap, unaffected by this pass). build-state-picker.py: regenerated,
+51/51 published on both pages. No queue entries opened. Not deployed.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-19. No
+human review is claimed for this entry.
