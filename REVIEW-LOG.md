@@ -2926,3 +2926,12 @@ Dakota gap, unaffected by this pass). build-state-picker.py: regenerated,
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-19. No
 human review is claimed for this entry.
+
+Attended-only / browser-read sweep (FA-D-20261130-01, all sources, not
+only this pass's batch): kansas (reviewed above, now current), california
+and hawaii (last checked Dec 15, 2026, not due) are current. Due (last
+checked more than 7 days ago), none selected into tonight's batch: texas
+(attended-only, last checked 2026-10-08), minnesota (browser-read,
+2026-11-28), montana (browser-read, 2026-11-28), new-hampshire
+(browser-read, 2026-11-01), south-dakota (browser-read, 2026-12-06).
+Flagged for a future pass or an attended session.
