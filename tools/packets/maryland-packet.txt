@@ -1,11 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: maryland
-ASSEMBLED: 2026-11-26
+ASSEMBLED: 2026-12-20
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/maryland.json (recipe digest 094cd75387b1). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
-- Capture code 477c3bd21497 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor html-text; scope #StatuteText; filters trim-lines, collapse-blank-runs.
   The standing packet's 2026-08-30 capture note says curl returns only site chrome with no statute text here and that this source needed the session's fetch tool. Re-tested 2026-09-13: plain curl with a browser user-agent now returns the full statute text inside div#StatuteText -- a fact about the site today, checked rather than assumed, the same kind of correction recorded for two California sources on 2026-08-30. #StatuteText carries the section text plus 'Previous'/'Next' pager links the standing packet's hand capture omitted; the quoted text itself is unaffected, and is a subset of what this scope captures.
 - SOURCE 2: transport curl; extractor html-text; scope main; filters trim-lines, collapse-blank-runs.
@@ -19,7 +19,7 @@ CAPTURE NOTES:
 - SOURCE 6: transport curl; extractor html-text; scope main; filters trim-lines, collapse-blank-runs.
   301-redirects to aging.maryland.gov/programs-and-services/long-term-care-ombudsman; followed by curl's default -L. main#main-content carries the department's own section menu twice (it precedes and follows the page's own content on this template), matching the duplication already present in the standing packet's capture note for this source.
 
-SOURCE 1: Maryland Code, Health-General § 19-345 (Involuntary transfer or discharge) | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-345&enactments=false | source date: none stated on page | retrieved: 2026-11-26
+SOURCE 1: Maryland Code, Health-General § 19-345 (Involuntary transfer or discharge) | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-345&enactments=false | source date: none stated on page | retrieved: 2026-12-20
 Article - Health - General
 
 PreviousNext
@@ -60,7 +60,7 @@ PreviousNext
 
 PreviousNext
 
-SOURCE 2: COMAR 10.07.09.10, Resident Transfers and Discharges | https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-11-26
+SOURCE 2: COMAR 10.07.09.10, Resident Transfers and Discharges | https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-12-20
 Code of Maryland Regulations
 
 .10 Resident Transfers and Discharges.
@@ -133,7 +133,7 @@ Cross References
 
 10.07.09.13A
 
-SOURCE 3: COMAR 10.07.09.11, Involuntary Discharge or Transfer of a Resident | https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-11-26
+SOURCE 3: COMAR 10.07.09.11, Involuntary Discharge or Transfer of a Resident | https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-12-20
 Code of Maryland Regulations
 
 .11 Involuntary Discharge or Transfer of a Resident.
@@ -214,7 +214,7 @@ Cross References
 
 10.07.09.13B(1)
 
-SOURCE 4: COMAR 10.07.09.12, Resident Relocation and Bed Hold | https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-11-26
+SOURCE 4: COMAR 10.07.09.12, Resident Relocation and Bed Hold | https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-12-20
 Code of Maryland Regulations
 
 .12 Resident Relocation and Bed Hold.
@@ -253,7 +253,7 @@ Cross References
 
 10.07.09.02B(14)(b)
 
-SOURCE 5: COMAR 10.07.09.13, Hearings for Transfers and Discharges, and Establishment of an Escrow Account | https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-11-26
+SOURCE 5: COMAR 10.07.09.13, Hearings for Transfers and Discharges, and Establishment of an Escrow Account | https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx | source date: chapter administrative history: Regulations .01—.20 adopted effective April 22, 1996; Regulation .12A amended effective August 24, 2009 | retrieved: 2026-12-20
 Code of Maryland Regulations
 
 .13 Hearings for Transfers and Discharges, and Establishment of an Escrow Account.
@@ -288,7 +288,7 @@ Cross References
 
 10.07.09.10D(2)
 
-SOURCE 6: Maryland Department of Aging — Long-Term Care Ombudsman | https://aging.maryland.gov/Pages/state-long-term-care-ombudsman.aspx | source date: none stated on page | retrieved: 2026-11-26
+SOURCE 6: Maryland Department of Aging — Long-Term Care Ombudsman | https://aging.maryland.gov/Pages/state-long-term-care-ombudsman.aspx | source date: none stated on page | retrieved: 2026-12-20
 Home
 
 Programs and Services
@@ -301,7 +301,7 @@ Skip sidebar navigation
 
 Close
 
-Section Menu
+Section menu
 
 Programs and Services
 
@@ -343,7 +343,7 @@ Support for Long-Term Care Residents
 
 The Maryland Long-Term Care Ombudsman Program advocates for the health, safety, well-being, and rights of residents in assisted living and nursing homes. Working at the direction of the resident and only taking action with their consent, Ombudsman services are confidential and free of charge. Ombudsman also advocate for laws, regulations, and policies that protect resident rights and improve quality of life.
 
-2025 Impact
+ 2025 Impact
 
 The Maryland Long-Term Care Ombudsman Program serves over 54,000 Maryland residents, visiting more than 1,800 licensed assisted living and nursing homes each year, and resolving 86% of all complaints to the satisfaction of the resident.
 
@@ -359,7 +359,7 @@ Visits to nursing homes and assisted living communities
 
 Resident and family councils attended
 
-Support for Long-Term Care Residents
+ Support for Long-Term Care Residents
 
  Supports and Services Provided
 
