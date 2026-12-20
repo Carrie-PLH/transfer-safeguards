@@ -1,0 +1,16 @@
+{
+ "entry": {
+  "file_count": 548,
+  "id": "2026-12-20T084552Z",
+  "manifest_file": "manifests/2026-12-20T084552Z.txt",
+  "manifest_sha256": "f325ef9eabece74ecf80d1ca35c3c5910fa715e973130e12790f2e092ff35b5c",
+  "note": "nightly review 2026-12-20",
+  "paths": [
+   "tools/packets"
+  ],
+  "prev_entry_sha256": "77ad05949fae78982d8a7d254a709aad130a17149ee6c4c05b8eb1e2fffee816",
+  "repo": "transfer-safeguards",
+  "utc": "2026-12-20T08:45:52+00:00"
+ },
+ "entry_sha256": "9af508dfc5f7343f2d3ecde31445661c73ad1ff9ceb9b45eca3df32f2aeddc03"
+}
