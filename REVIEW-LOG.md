@@ -2935,3 +2935,54 @@ checked more than 7 days ago), none selected into tonight's batch: texas
 2026-11-28), montana (browser-read, 2026-11-28), new-hampshire
 (browser-read, 2026-11-01), south-dakota (browser-read, 2026-12-06).
 Flagged for a future pass or an attended session.
+
+## 2026-12-20 — nightly review: maryland, massachusetts, michigan, minnesota, mississippi (scheduled, portfolio-nightly-qc-review)
+
+Cursor stood at `maryland`; batch maryland, massachusetts, michigan,
+minnesota, mississippi.
+
+- **maryland — confirmed.** Recipe capture (digest 094cd75387b1), 6
+  sources, zero failures md + html. Retained textual movement (retrieval
+  dates only; no source-header movement). Checked date -> Dec 20, 2026.
+- **massachusetts — confirmed, unchanged.** Recipe capture (digest
+  f2c8a6194960), 3 sources + bedhold/regs supplements, zero failures md +
+  html. Unchanged since 2026-11-27. Checked date -> Dec 20, 2026.
+- **michigan — confirmed, unchanged.** Recipe capture (digest
+  508f3660fd67), 4 sources, zero failures md + html. Unchanged since
+  2026-09-13. Checked date -> Dec 20, 2026.
+- **minnesota — confirmed, browser-read (FA-D-20261130-01).** Source 3
+  (mn.gov Office of Ombudsman for Long-Term Care, behind a Radware
+  challenge, transport `chrome`) loaded in the session's browser pane; its
+  raw HTML saved to `tools/supplied/minnesota-source3.html` and supplied
+  with `--supply 3=...`, matching the recipe's own documented transport.
+  Recipe capture (digest 58989314ea0a), 6 sources, zero failures md +
+  html. Retained changed body. Checked date -> Dec 20, 2026.
+- **mississippi — confirmed, unchanged.** Recipe capture (digest
+  99e4226ac738), 7 sources, zero failures md + html. Source 4
+  (mdhs.ms.gov Ombudsman page) failed once with a connection reset and
+  succeeded on a same-transport retry — a transient network fact, not a
+  transport switch. Unchanged since 2026-11-29. Checked date -> Dec 20,
+  2026.
+
+All five pages re-rendered through `render-state.py`; derived date surfaces
+synced via `sync-checked-dates.py` (10 corrections: table and JSON for all
+five). `retain-packet.py --verify`: 0 failures across 264 manifest entries.
+`check-all.py`: no unexplained failures. `build-status.py`: baseline
+51/51, full 50/51 (pre-existing North Dakota gap, unaffected by this
+pass). No queue entries opened.
+
+Cursor advanced: maryland -> massachusetts -> michigan -> minnesota ->
+mississippi -> missouri (past mississippi, the fifth selected page,
+regardless of result).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-20. No
+human review is claimed for this entry.
+
+Attended-only / browser-read sweep (FA-D-20261130-01, all sources, not
+only this pass's batch): california and hawaii (last checked Dec 15,
+2026), kansas (Dec 19, 2026) and minnesota (reviewed above, now current)
+are current, not due. Due (last checked more than 7 days ago), none
+selected into tonight's batch: montana (browser-read, last checked
+2026-11-28), new-hampshire (browser-read, 2026-11-01), south-dakota
+(browser-read, 2026-12-06), texas (attended-only, 2026-10-08). Flagged for
+a future pass or an attended session.
