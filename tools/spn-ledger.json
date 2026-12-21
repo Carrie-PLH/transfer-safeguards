@@ -10,11 +10,14 @@
       "page": "nebraska"
     },
     "http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf": {
-      "attempts": 1,
-      "last_attempt": "2026-12-06T053918Z",
-      "last_detail": "error:service-unavailable",
+      "attempts": 2,
+      "capture": "https://web.archive.org/web/20261221060705/http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf",
+      "capture_submitted": "2026-12-21T060719Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-21T060719Z",
+      "last_detail": "stored",
       "last_message": "The target server returned a service unavailable error for http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf. (HTTP status=503)",
-      "last_result": "FAILED",
+      "last_result": "PENDING",
       "page": "north-carolina"
     },
     "http://services.dpw.state.pa.us/oimpolicymanuals/ltc/423_Residence/423_6_Discharge_and_Transfer_from_an_LTC_Facility_or_HCBS.htm": {
@@ -45,8 +48,8 @@
       "page": "florida"
     },
     "http://www.oltco.org/contact-us/": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054422Z",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T060933Z",
       "last_detail": "error:not-acceptable",
       "last_message": "The target server replied that the request is not acceptable. http://www.oltco.org/contact-us/. (HTTP status=406)",
       "last_result": "FAILED",
@@ -81,24 +84,24 @@
       "page": "idaho"
     },
     "https://adminrules.utah.gov/public/rule/R410-14/Current%20Rules": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054519Z",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T061039Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://adminrules.utah.gov/public/rule/R410-14/Current%20Rules. (HTTP status=404)",
       "last_result": "FAILED",
       "page": "utah"
     },
     "https://adminrules.utah.gov/public/rule/R414-504/Current%20Rules": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054633Z",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T061113Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://adminrules.utah.gov/public/rule/R414-504/Current%20Rules. (HTTP status=404)",
       "last_result": "FAILED",
       "page": "utah"
     },
     "https://adminrules.utah.gov/public/rule/R432-150/Current%20Rules": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054702Z",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T061146Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://adminrules.utah.gov/public/rule/R432-150/Current%20Rules. (HTTP status=404)",
       "last_result": "FAILED",
@@ -160,16 +163,16 @@
       "page": "new-york"
     },
     "https://aging.ohio.gov/care-and-living/ombudsman/get-help/get-help": {
-      "attempts": 6,
-      "last_attempt": "2026-12-06T054325Z",
+      "attempts": 7,
+      "last_attempt": "2026-12-21T060824Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://aging.ohio.gov/care-and-living/ombudsman/get-help/get-help. (HTTP status=404)",
       "last_result": "FAILED",
       "page": "ohio"
     },
     "https://aging.ohio.gov/care-and-living/ombudsman/residents-rights/discharge-transfer": {
-      "attempts": 6,
-      "last_attempt": "2026-12-06T054353Z",
+      "attempts": 7,
+      "last_attempt": "2026-12-21T060859Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://aging.ohio.gov/care-and-living/ombudsman/residents-rights/discharge-transfer. (HTTP status=404)",
       "last_result": "FAILED",
@@ -709,18 +712,18 @@
       "page": "vermont"
     },
     "https://docs.legis.wisconsin.gov/code/admin_code/dhs/101/107/09": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054802Z",
-      "last_detail": "error:gateway-timeout",
-      "last_message": "The target server didn't respond in time for https://docs.legis.wisconsin.gov/code/admin_code/dhs/101/107/09. Please try again later. (HTTP status=504)",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T061236Z",
+      "last_detail": "error:no-captures",
+      "last_message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
       "last_result": "FAILED",
       "page": "wisconsin"
     },
     "https://docs.legis.wisconsin.gov/code/admin_code/dhs/110/132/V/53": {
-      "attempts": 5,
-      "last_attempt": "2026-12-06T054902Z",
-      "last_detail": "error:gateway-timeout",
-      "last_message": "The target server didn't respond in time for https://docs.legis.wisconsin.gov/code/admin_code/dhs/110/132/V/53. Please try again later. (HTTP status=504)",
+      "attempts": 6,
+      "last_attempt": "2026-12-21T061340Z",
+      "last_detail": "error:no-captures",
+      "last_message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
       "last_result": "FAILED",
       "page": "wisconsin"
     },
@@ -743,43 +746,43 @@
       "page": "montana"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261202055001/https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx",
-      "capture_submitted": "2026-12-02T055027Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261221060205/https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx",
+      "capture_submitted": "2026-12-21T060222Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T053900Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060222Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261202055043/https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx",
-      "capture_submitted": "2026-12-02T055056Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261221060252/https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx",
+      "capture_submitted": "2026-12-21T060328Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T053901Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060328Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261206054003/https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx",
-      "capture_submitted": "2026-12-06T054015Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261221060349/https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx",
+      "capture_submitted": "2026-12-21T060402Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-07T054031Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060402Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261206054032/https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx",
-      "capture_submitted": "2026-12-06T054044Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261221060435/https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx",
+      "capture_submitted": "2026-12-21T060451Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-07T054032Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060451Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "maryland"
     },
     "https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf": {
@@ -984,13 +987,13 @@
       "page": "alaska"
     },
     "https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/": {
-      "attempts": 5,
-      "capture": "https://web.archive.org/web/20261202054932/https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/",
-      "capture_submitted": "2026-12-02T054944Z",
+      "attempts": 6,
+      "capture": "https://web.archive.org/web/20261221060032/https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/",
+      "capture_submitted": "2026-12-21T060056Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T053859Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060056Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "hawaii"
     },
     "https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/": {
@@ -1286,12 +1289,32 @@
       "last_result": "OK",
       "page": "delaware"
     },
+    "https://medquest.hawaii.gov/api/media/file/DHS_1161_Rev_1218_Fillable.pdf": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261221055831/https://medquest.hawaii.gov/api/media/file/DHS_1161_Rev_1218_Fillable.pdf",
+      "capture_submitted": "2026-12-21T055846Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-21T055846Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
+      "page": "hawaii"
+    },
     "https://medquest.hawaii.gov/content/dam/formsanddocuments/client-forms/1161-request-for-a-hearing/DHS_1161_Rev_1218_Fillable.pdf/jcr:content?process=&submitUrl=&type=pdf": {
       "attempts": 6,
       "last_attempt": "2026-12-06T053947Z",
       "last_detail": "error:not-found",
       "last_message": "The target server cannot find https://medquest.hawaii.gov/content/dam/formsanddocuments/client-forms/1161-request-for-a-hearing/DHS_1161_Rev_1218_Fillable.pdf/jcr:content?process=&submitUrl=&type=pdf. (HTTP status=404)",
       "last_result": "FAILED",
+      "page": "hawaii"
+    },
+    "https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals": {
+      "attempts": 1,
+      "capture": "https://web.archive.org/web/20261221055904/https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals",
+      "capture_submitted": "2026-12-21T055919Z",
+      "consecutive_hard_failures": 0,
+      "last_attempt": "2026-12-21T055919Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "hawaii"
     },
     "https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals.html": {
@@ -1883,9 +1906,9 @@
       "page": "kentucky"
     },
     "https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx": {
-      "attempts": 2,
-      "consecutive_hard_failures": 2,
-      "last_attempt": "2026-12-09T091632Z",
+      "attempts": 3,
+      "consecutive_hard_failures": 3,
+      "last_attempt": "2026-12-21T060133Z",
       "last_detail": "error:no-request",
       "last_message": "The target server blocks access to https://www.chfs.ky.gov/agencies/dail/dql/Pages/ltcomb.aspx. (HTTP status=403)",
       "last_result": "FAILED",
@@ -1973,13 +1996,13 @@
       "page": "federal"
     },
     "https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29": {
-      "attempts": 1,
-      "capture": "https://web.archive.org/web/20261202054709/https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29",
-      "capture_submitted": "2026-12-02T054721Z",
+      "attempts": 2,
+      "capture": "https://web.archive.org/web/20261221060521/https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29",
+      "capture_submitted": "2026-12-21T060541Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-06T053852Z",
-      "last_detail": "no-playback",
-      "last_result": "FAILED",
+      "last_attempt": "2026-12-21T060541Z",
+      "last_detail": "stored",
+      "last_result": "PENDING",
       "page": "new-mexico"
     },
     "https://www.hca.nm.gov/form/ofh-fair-hearing-request": {
@@ -2628,5 +2651,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-09T091632Z"
+  "updated": "2026-12-21T061340Z"
 }
