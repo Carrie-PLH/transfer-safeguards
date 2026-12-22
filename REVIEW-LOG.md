@@ -2986,3 +2986,38 @@ selected into tonight's batch: montana (browser-read, last checked
 2026-11-28), new-hampshire (browser-read, 2026-11-01), south-dakota
 (browser-read, 2026-12-06), texas (attended-only, 2026-10-08). Flagged for
 a future pass or an attended session.
+
+## 2026-12-22 (nightly review, portfolio-nightly-qc-review)
+
+- **missouri — confirmed, unchanged.** Recipe capture (digest 9d0acc95d4b4),
+  3 sources, zero failures md + html. Checked date -> Dec 22, 2026.
+- **montana — confirmed, unchanged (browser-read).** Recipe capture (digest
+  a5a560fac077), 6 sources: sources 1 and 5 by curl, sources 2, 3, 4 and 6
+  (rules.mt.gov) read in the browser pane via get_page_text and supplied
+  back with `--supply`, per FA-D-20261130-01. Effective dates on all four
+  rules.mt.gov rules unchanged from the standing packet (09/24/2022,
+  06/30/2000, 03/27/2015, 02/11/2000). Zero failures md + html. Checked
+  date -> Dec 22, 2026.
+- **nebraska — confirmed, unchanged.** Recipe capture (digest 27b925a0693b),
+  10 sources, zero failures md + html. Checked date -> Dec 22, 2026.
+
+All three pages re-rendered through `render-state.py`; derived date
+surfaces synced via `sync-checked-dates.py` (6 corrections: table and JSON
+for missouri, montana, nebraska). `check-all.py`: no unexplained failures.
+`build-status.py`: baseline 51/51, full 50/51 (pre-existing North Dakota
+gap, unaffected by this pass). No queue entries opened.
+
+Cursor advanced: missouri -> montana -> nebraska -> nevada (past nebraska,
+the third selected page, regardless of result).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-22. No
+human review is claimed for this entry.
+
+Attended-only / browser-read sweep (FA-D-20261130-01, all sources, not
+only this pass's batch): california and hawaii (last checked Dec 15,
+2026), kansas (Dec 19, 2026), minnesota (Dec 20, 2026), and montana
+(reviewed above, now current) are current, not due. Due (last checked
+more than 7 days ago), none selected into tonight's batch: new-hampshire
+(browser-read, 2026-11-01), south-dakota (browser-read, 2026-12-06),
+texas (attended-only, 2026-10-08). Flagged for a future pass or an
+attended session.
