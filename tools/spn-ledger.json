@@ -14,10 +14,10 @@
       "capture": "https://web.archive.org/web/20261221060705/http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf",
       "capture_submitted": "2026-12-21T060719Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060719Z",
-      "last_detail": "stored",
+      "last_attempt": "2026-12-23T055450Z",
+      "last_detail": "ok",
       "last_message": "The target server returned a service unavailable error for http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf. (HTTP status=503)",
-      "last_result": "PENDING",
+      "last_result": "OK",
       "page": "north-carolina"
     },
     "http://services.dpw.state.pa.us/oimpolicymanuals/ltc/423_Residence/423_6_Discharge_and_Transfer_from_an_LTC_Facility_or_HCBS.htm": {
@@ -750,9 +750,9 @@
       "capture": "https://web.archive.org/web/20261221060205/https://dsd.maryland.gov/regulations/Pages/10.07.09.10.aspx",
       "capture_submitted": "2026-12-21T060222Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060222Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055445Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx": {
@@ -760,9 +760,9 @@
       "capture": "https://web.archive.org/web/20261221060252/https://dsd.maryland.gov/regulations/Pages/10.07.09.11.aspx",
       "capture_submitted": "2026-12-21T060328Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060328Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055446Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx": {
@@ -770,9 +770,9 @@
       "capture": "https://web.archive.org/web/20261221060349/https://dsd.maryland.gov/regulations/Pages/10.07.09.12.aspx",
       "capture_submitted": "2026-12-21T060402Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060402Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055446Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx": {
@@ -780,9 +780,9 @@
       "capture": "https://web.archive.org/web/20261221060435/https://dsd.maryland.gov/regulations/Pages/10.07.09.13.aspx",
       "capture_submitted": "2026-12-21T060451Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060451Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055447Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "maryland"
     },
     "https://dss.sd.gov/docs/medicaid/providers/billingmanuals/Institutional/Skilled_Nursing_Facilities_and_Nursing_Facilities.pdf": {
@@ -991,9 +991,9 @@
       "capture": "https://web.archive.org/web/20261221060032/https://health.hawaii.gov/eoa/home/long-term-care-ombudsman/",
       "capture_submitted": "2026-12-21T060056Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060056Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055444Z",
+      "last_detail": "no-playback",
+      "last_result": "FAILED",
       "page": "hawaii"
     },
     "https://health.hawaii.gov/opppd/department-of-health-administrative-rules-title-11/": {
@@ -1294,9 +1294,9 @@
       "capture": "https://web.archive.org/web/20261221055831/https://medquest.hawaii.gov/api/media/file/DHS_1161_Rev_1218_Fillable.pdf",
       "capture_submitted": "2026-12-21T055846Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T055846Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055443Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "hawaii"
     },
     "https://medquest.hawaii.gov/content/dam/formsanddocuments/client-forms/1161-request-for-a-hearing/DHS_1161_Rev_1218_Fillable.pdf/jcr:content?process=&submitUrl=&type=pdf": {
@@ -1312,9 +1312,9 @@
       "capture": "https://web.archive.org/web/20261221055904/https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals",
       "capture_submitted": "2026-12-21T055919Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T055919Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055443Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "hawaii"
     },
     "https://medquest.hawaii.gov/en/members-applicants/rights-and-responsibilities/grievance-appeals.html": {
@@ -2000,9 +2000,9 @@
       "capture": "https://web.archive.org/web/20261221060521/https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29",
       "capture_submitted": "2026-12-21T060541Z",
       "consecutive_hard_failures": 0,
-      "last_attempt": "2026-12-21T060541Z",
-      "last_detail": "stored",
-      "last_result": "PENDING",
+      "last_attempt": "2026-12-23T055448Z",
+      "last_detail": "ok",
+      "last_result": "OK",
       "page": "new-mexico"
     },
     "https://www.hca.nm.gov/form/ofh-fair-hearing-request": {
@@ -2651,5 +2651,5 @@
       "page": "wyoming"
     }
   },
-  "updated": "2026-12-21T061340Z"
+  "updated": "2026-12-23T055450Z"
 }
