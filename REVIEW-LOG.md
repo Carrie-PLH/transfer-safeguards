@@ -3021,3 +3021,63 @@ more than 7 days ago), none selected into tonight's batch: new-hampshire
 (browser-read, 2026-11-01), south-dakota (browser-read, 2026-12-06),
 texas (attended-only, 2026-10-08). Flagged for a future pass or an
 attended session.
+
+## 2026-12-24 — nightly review: nevada, new-jersey, new-york confirmed; new-hampshire drift (browser-read); new-mexico unreachable (partial) (scheduled, portfolio-nightly-qc-review)
+
+Cursor stood at `nevada`; batch nevada, new-hampshire, new-jersey,
+new-mexico, new-york.
+
+- **nevada — confirmed, unchanged.** Recipe capture (digest dc167f8f2e6b),
+  9 sources, zero failures md + html (supplement
+  `tools/packets/nevada-packet-moved.txt` included). Unchanged since
+  2026-10-06-b. Checked date -> Dec 24, 2026.
+- **new-hampshire — DRIFT (browser-read, FA-D-20261130-01).** Recipe
+  capture (digest 55e50782350a), 9 sources: sources 4, 5 and 6
+  (www.dhhs.nh.gov) are chrome sources, read in the browser pane via
+  `document.querySelector('main').innerText` and each verified
+  byte-exact against an in-page `crypto.subtle.digest` SHA-256 before
+  being supplied back with `--supply`. Fidelity failed md + html:
+  `ADDRESS not in packet: 129 pleasant street`. The Long-Term Care
+  Ombudsman's mailing address (sources 4 and 5, independently, agree)
+  now reads "Brown Building, 17 Ash Street, Concord, NH 03301" in place
+  of the standing packet's "Brown Building, 129 Pleasant Street, Concord,
+  NH 03301"; email, phones and fax unchanged, and the Administrative
+  Appeals Unit's separate address (source 6) is unchanged. Retained as
+  drift (hash 3f7b430db13c5f09), not promoted. Checked date untouched.
+  Queue entry FA-Q-20261224-06 opened.
+- **new-jersey — confirmed.** Recipe capture (digest 191d87d35358), 2
+  sources, zero failures md + html. Retained — body changed, no quoted
+  fact moved. Checked date -> Dec 24, 2026.
+- **new-mexico — UNREACHABLE (partial).** Sources 1-2 (srca.nm.gov, the
+  two NMAC regulation citations) returned HTTP 403 on two attempts;
+  sources 3-7 (hca.nm.gov, aging.nm.gov) captured cleanly. No alternate
+  transport is documented for srca.nm.gov in the recipe or CLAUDE.md.
+  First occurrence for these two sources since this slug's last
+  confirmation (2026-11-03) and rebuild (2026-11-29, unrelated
+  hca.nm.gov sources). Fidelity not run against the incomplete evidence
+  set. Nothing retained, checked date untouched.
+- **new-york — confirmed, unchanged.** Recipe capture (digest
+  2578dffd9ed4), 6 sources, zero failures md + html. Unchanged since
+  2026-10-08. Checked date -> Dec 24, 2026.
+
+Nevada, new-jersey and new-york re-rendered through `render-state.py`;
+derived date surfaces synced via `sync-checked-dates.py` (6 corrections:
+all three on both the table and JSON surfaces). New-hampshire and
+new-mexico left unmodified. Queue entry opened this pass:
+FA-Q-20261224-06 (new-hampshire, drift).
+
+Cursor advanced: nevada -> new-hampshire -> new-jersey -> new-mexico ->
+new-york -> north-carolina (past new-york, the fifth selected page,
+regardless of result).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-24. No
+human review is claimed for this entry.
+
+Attended-only / browser-read sweep (FA-D-20261130-01, all sources, not
+only this pass's batch): kansas (Dec 19, 2026), minnesota (Dec 20, 2026),
+montana (Dec 22, 2026), and new-hampshire (reviewed above, now current)
+are current, not due. Due (last checked more than 7 days ago), none
+selected into tonight's batch: california and hawaii (attended-only,
+Dec 15, 2026), south-dakota (browser-read, Dec 6, 2026), texas
+(attended-only, Oct 8, 2026). Flagged for a future pass or an attended
+session.

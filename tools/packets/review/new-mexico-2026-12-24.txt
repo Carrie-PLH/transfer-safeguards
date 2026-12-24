@@ -1,0 +1,3595 @@
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
+
+STATE: new-mexico
+ASSEMBLED: 2026-12-24
+
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/new-mexico.json (recipe digest f6fd8a5b3b46). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport curl; extractor html-text; scope body; encoding cp1252; filters none.
+  DRAFT — replace before promoting.
+- SOURCE 2: transport curl; extractor html-text; scope body; encoding cp1252; filters none.
+  DRAFT — replace before promoting.
+- SOURCE 3: transport curl; extractor html-text; scope main; filters none.
+  Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). This is the successor of the FAQ page: the agency's FAQ list with its own Division filter set to the Office of Fair Hearings, the address the Fair Hearings page's 'Frequently Asked Questions — Learn More' link opens (it redirects from /get-help/frequently-asked-questions to /about-us/frequently-asked-questions-faqs with the same query). Server-rendered; plain curl with a browser user-agent returns every question and answer. Scope main: the questions and answers, with the filter list above them. The answers read as the old page's did, without its 'Q:' and 'A:' labels.
+- SOURCE 4: transport curl; extractor html-text; scope main; filters none.
+  Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). The English request form is no longer a PDF; the Fair Hearings page links this web form in its place (a Spanish PDF remains). The form carries the same Sections A through F as the PDF, including Section C's program list and Section E, Continuation of Benefits. Scope main captures the form's labels and option text; the long state and country option lists are part of the form as served and are left in. Nothing is submitted: the capture is a GET of the form page.
+- SOURCE 5: transport curl; extractor html-text; scope body; filters none.
+  DRAFT — replace before promoting.
+- SOURCE 6: transport curl; extractor html-text; scope body; filters none.
+  DRAFT — replace before promoting.
+- SOURCE 7: transport curl; extractor html-text; scope main; filters none.
+  Written 2026-11-29 in an attended session. hca.nm.gov was rebuilt: /office-of-fair-hearings-faq/ and /wp-content/uploads/Fair-Hearing-Request-Form-2024.pdf return HTTP 404 by curl and in a browser (first seen on the 2026-11-29 nightly pass). New source: the Office of Fair Hearings' page on the rebuilt site, which states the process, links the request form and the FAQ list, and prints the office's mailing address, email and phone numbers.
+
+SOURCE 3: Frequently Asked Questions (FAQs), filtered to the Office of Fair Hearings (OFH) | https://www.hca.nm.gov/about-us/frequently-asked-questions-faqs?f%5B0%5D=faqs_division%3AOffice%20of%20Fair%20Hearings%20%28OFH%29 | source date: none stated on page | retrieved: 2026-12-24
+Home
+
+
+
+
+About Us
+
+
+
+
+Frequently Asked Questions (FAQs)
+
+
+
+
+
+
+
+
+
+
+Frequently Asked Questions (FAQs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Fulltext search
+
+
+
+
+
+
+
+
+
+
+
+
+
+Search
+
+
+
+Reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Filter By
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+What is a Fair Hearing?
+
+
+A Fair Hearing is an administrative challenge to an adverse action taken by the HCA. The hearing is conducted by a Hearing Officer who was not involved in the action taken. “Adverse actions” may include a denial, closure, reduction, sanction or delay of benefits. During the hearing, you and the HCA will present your cases as to why the action was correct or incorrect. Each party has the right to submit evidence, call witnesses and ask questions of the other party. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+Who can request a hearing?
+
+
+Any applicant or beneficiary can request a Fair Hearing. Fair Hearings can also be requested by an attorney, guardian or an authorized representative.  If requesting a hearing for someone else, you must provide proof of your authority to act on behalf of that individual. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+How long do I have to file my appeal?
+
+
+Most appeals must be requested no later than 90 days from the date the action was taken by the HCA or its agent. The notice of adverse action that you received should identify the timeframe to request your hearing by.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+Can I continue to receive my benefits during the appeal process?
+
+
+You may be able to continue receiving your benefits at the prior level. The OFH does not administer benefits and this determination is made through the Income Support Division or the Medical Assistance Division. You do not have to continue receiving benefits during your appeal. If you do continue to receive your benefits during the appeal, you may have to pay back any benefits issued to you if you lose your appeal. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+Do I need an attorney?
+
+
+You have the right to represent yourself, have an attorney represent you or have an authorized representative (i.e. family member, friend, social worker, etc.) represent you. Most people who have hearings at the OFH do not have an attorney. The OFH cannot advise which course of action is best for you and does not endorse or recommend specific attorneys or community resources. You can contact the NM State Bar Association at 505-797-6000 for available legal resources.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+What will I receive from the OFH?
+
+
+The OFH will send you an Acknowledgement Notice which will tell you your case number and the issue being appealed. You will also receive a Schedule Notice of Hearing which will provide you with the date and time of the hearing as well as the number to call to participate in the hearing. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+How will my hearing be conducted?
+
+
+Hearings are primarily held telephonically but can be held in-person or on video conference if requested and approved. When requesting a hearing, please indicate if you require an accommodation and the accommodation needed so this can be reviewed. You will have 15 minutes from the scheduled start time to appear for your hearing. THE OFH DOES NOT CALL YOU FOR YOUR HEARING. You must call the number on the Schedule Notice at the date and time your hearing is scheduled for.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+My hearing is scheduled for a date and/or time I am not available. How can I get it rescheduled?
+
+
+You can contact the OFH and request that your hearing be rescheduled. Please contact the OFH as soon as you know you will not be able to attend and provide any alternative dates/times for your hearing. Your hearing can be rescheduled one (1) time. Any additional requests for rescheduling will be at the discretion of the ALJ. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+What should I tell the ALJ and what evidence do I need to submit?
+
+
+The OFH cannot advise you on what to say or what evidence to submit.  8.50.130 NMAC, 8.100.970 NMAC, and 8.352.2 NMAC are the state regulations about the Fair Hearing process. The hearing is your opportunity to present testimony and other evidence that you believe best supports your position.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+I have evidence I would like the ALJ to review, how do I submit it?
+
+
+You can fax it to (505) 476-6215, email it to HCA-FairHearings@hca.nm.gov , send it via postal mail to Health Care Authority, Attn: Office of Fair Hearings, PO Box 2348, Santa Fe, NM 87504 or you can turn it in at any local ISD office and ask that they send it to the OFH via email.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+Can I have witnesses at my hearing?
+
+
+Yes, you can have witnesses attend your hearing.  You will have to provide them with the hearing information. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+When will the decision on my appeal be made?
+
+
+Most hearings will result in the Hearing Officer submitting a Recommendation to the appropriate Division Director, who will then issue the final decision. The final decision will be sent to the mailing address on file. Unless the appeal is dismissed, a decision WILL NOT be issued at the hearing. Depending on the issue appealed, most decisions are issued within 60 or 90 days from the date of your appeal request.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+I disagree with the final decision, what should I do next?
+
+
+You have 30 days from the date of the final decision to appeal to the NM District Court (NM Court of Appeals if a TANF hearing). The OFH and HCA will not pay for any expenses you may incur as a part of your appeal.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+The issue with my benefits is resolved, how do I cancel my hearing?
+
+
+Most appeals can be withdrawn verbally over the phone. Appeals involving the DD and Mi Via Waivers, Managed Care Organizations and Child Support actions must be withdrawn in writing. Your written request to withdraw your appeal can be emailed to HCA-FairHearings@hca.nm.gov , faxed to (505) 476-6215, or sent through postal mail to Health Care Authority, Attn: Office of Fair Hearings, PO Box 2348, Santa Fe, NM 87504. 
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+
+
+
+What do I do if I missed my hearing?
+
+
+You will have 10 days from the date of the hearing to contact the OFH and provide the reason you missed the hearing. If your reason is determined to be ‘good cause”, the hearing may be rescheduled. “Good case” is typically defined as a death in the family, disabling illness or other significant emergency or exceptional circumstance.
+
+
+DivisionOffice of Fair Hearings (OFH)
+
+Program
+
+SOURCE 4: OFH - Fair Hearing Request (web form) | https://www.hca.nm.gov/form/ofh-fair-hearing-request | source date: none stated on page | retrieved: 2026-12-24
+Home
+
+
+
+
+Form
+
+
+
+
+OFH - Fair Hearing Request
+
+
+
+
+
+
+
+
+
+
+OFH - Fair Hearing Request
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Section A - Claimant Information
+
+
+
+
+
+Claimant Name
+
+
+
+
+
+First
+
+
+
+
+
+Middle
+
+
+
+
+
+Last
+
+
+
+
+
+Suffix
+
+
+
+
+
+
+
+
+Case Number
+
+
+
+
+
+Claimant Phone Number
+
+
+
+
+
+Claimant Mailing Address
+
+
+
+
+
+Address
+
+
+
+
+
+Address 2
+
+
+
+
+
+City/Town
+
+
+
+
+
+State/Province
+- None -AlabamaAlaskaAmerican SamoaArizonaArkansasArmed Forces (Canada, Europe, Africa, or Middle East)Armed Forces AmericasArmed Forces PacificCaliforniaColoradoConnecticutDelawareDistrict of ColumbiaFederated States of MicronesiaFloridaGeorgiaGuamHawaiiIdahoIllinoisIndianaIowaKansasKentuckyLouisianaMaineMarshall IslandsMarylandMassachusettsMichiganMinnesotaMississippiMissouriMontanaNebraskaNevadaNew HampshireNew JerseyNew MexicoNew YorkNorth CarolinaNorth DakotaNorthern Mariana IslandsOhioOklahomaOregonPalauPennsylvaniaPuerto RicoRhode IslandSouth CarolinaSouth DakotaTennesseeTexasUtahVermontVirgin IslandsVirginiaWashingtonWest VirginiaWisconsinWyomingAlbertaBritish ColumbiaManitobaNew BrunswickNewfoundland and LabradorNova ScotiaNorthwest TerritoriesNunavutOntarioPrince Edward IslandQuebecSaskatchewanYukon
+
+
+
+
+ZIP/Postal Code
+
+
+
+
+
+Country
+- None -AfghanistanAlbaniaAlgeriaAmerican SamoaAndorraAngolaAnguillaAntarcticaAntigua & BarbudaArgentinaArmeniaArubaAscension IslandAustraliaAustriaAzerbaijanBahamasBahrainBangladeshBarbadosBelarusBelgiumBelizeBeninBermudaBhutanBoliviaBosnia & HerzegovinaBotswanaBouvet IslandBrazilBritish Indian Ocean TerritoryBritish Virgin IslandsBruneiBulgariaBurkina FasoBurundiCambodiaCameroonCanadaCanary IslandsCape VerdeCaribbean NetherlandsCayman IslandsCentral African RepublicCeuta & MelillaChadChileChinaChristmas IslandClipperton IslandCocos (Keeling) IslandsColombiaComorosCongo - BrazzavilleCongo - KinshasaCook IslandsCosta RicaCroatiaCubaCuraçaoCyprusCzechiaCôte d’IvoireDenmarkDiego GarciaDjiboutiDominicaDominican RepublicEcuadorEgyptEl SalvadorEquatorial GuineaEritreaEstoniaEswatiniEthiopiaFalkland IslandsFaroe IslandsFijiFinlandFranceFrench GuianaFrench PolynesiaFrench Southern TerritoriesGabonGambiaGeorgiaGermanyGhanaGibraltarGreeceGreenlandGrenadaGuadeloupeGuamGuatemalaGuernseyGuineaGuinea-BissauGuyanaHaitiHeard & McDonald IslandsHondurasHong Kong SAR ChinaHungaryIcelandIndiaIndonesiaIranIraqIrelandIsle of ManIsraelItalyJamaicaJapanJerseyJordanKazakhstanKenyaKiribatiKosovoKuwaitKyrgyzstanLaosLatviaLebanonLesothoLiberiaLibyaLiechtensteinLithuaniaLuxembourgMacao SAR ChinaMadagascarMalawiMalaysiaMaldivesMaliMaltaMarshall IslandsMartiniqueMauritaniaMauritiusMayotteMexicoMicronesiaMoldovaMonacoMongoliaMontenegroMontserratMoroccoMozambiqueMyanmar (Burma)NamibiaNauruNepalNetherlandsNetherlands AntillesNew CaledoniaNew ZealandNicaraguaNigerNigeriaNiueNorfolk IslandNorthern Mariana IslandsNorth KoreaNorth MacedoniaNorwayOmanOutlying OceaniaPakistanPalauPalestinian TerritoriesPanamaPapua New GuineaParaguayPeruPhilippinesPitcairn IslandsPolandPortugalPuerto RicoQatarRomaniaRussiaRwandaRéunionSamoaSan MarinoSarkSaudi ArabiaSenegalSerbiaSeychellesSierra LeoneSingaporeSint MaartenSlovakiaSloveniaSolomon IslandsSomaliaSouth AfricaSouth Georgia & South Sandwich IslandsSouth KoreaSouth SudanSpainSri LankaSt. BarthélemySt. HelenaSt. Kitts & NevisSt. LuciaSt. MartinSt. Pierre & MiquelonSt. Vincent & GrenadinesSudanSurinameSvalbard & Jan MayenSwedenSwitzerlandSyriaSão Tomé & PríncipeTaiwanTajikistanTanzaniaThailandTimor-LesteTogoTokelauTongaTrinidad & TobagoTristan da CunhaTunisiaTurkmenistanTurks & Caicos IslandsTuvaluTürkiyeU.S. Outlying IslandsU.S. Virgin IslandsUgandaUkraineUnited Arab EmiratesUnited KingdomUnited StatesUruguayUzbekistanVanuatuVatican CityVenezuelaVietnamWallis & FutunaWestern SaharaYemenZambiaZimbabweÅland Islands
+
+
+
+
+
+
+
+
+Interpreter Needed
+
+
+
+Check if you need an interpreter.
+
+
+
+
+
+
+
+Interpreter Language
+
+
+
+
+(if applicable)
+
+
+
+
+
+
+
+Agency that issued notice
+
+
+
+
+(e.g. ISD, DDSD, CSSD, Presbyterian, Blue Cross Blue Shield, United Healthcare, Molina, Comagine)
+
+
+
+
+
+
+
+
+Section B - Representative Information
+
+
+
+
+
+
+Representative
+
+
+
+Check this box if you have a representative. Complete the
+
+information below
+
+
+
+
+
+
+
+Representative Name
+
+
+
+
+
+First
+
+
+
+
+
+Last
+
+
+
+
+
+
+
+
+Agency Name
+
+
+
+
+(if applicable)
+
+
+
+
+
+
+
+Representative Address
+
+
+
+
+
+Address
+
+
+
+
+
+Address 2
+
+
+
+
+
+City/Town
+
+
+
+
+
+State/Province
+- None -AlabamaAlaskaAmerican SamoaArizonaArkansasArmed Forces (Canada, Europe, Africa, or Middle East)Armed Forces AmericasArmed Forces PacificCaliforniaColoradoConnecticutDelawareDistrict of ColumbiaFederated States of MicronesiaFloridaGeorgiaGuamHawaiiIdahoIllinoisIndianaIowaKansasKentuckyLouisianaMaineMarshall IslandsMarylandMassachusettsMichiganMinnesotaMississippiMissouriMontanaNebraskaNevadaNew HampshireNew JerseyNew MexicoNew YorkNorth CarolinaNorth DakotaNorthern Mariana IslandsOhioOklahomaOregonPalauPennsylvaniaPuerto RicoRhode IslandSouth CarolinaSouth DakotaTennesseeTexasUtahVermontVirgin IslandsVirginiaWashingtonWest VirginiaWisconsinWyomingAlbertaBritish ColumbiaManitobaNew BrunswickNewfoundland and LabradorNova ScotiaNorthwest TerritoriesNunavutOntarioPrince Edward IslandQuebecSaskatchewanYukon
+
+
+
+
+ZIP/Postal Code
+
+
+
+
+
+Country
+- None -AfghanistanAlbaniaAlgeriaAmerican SamoaAndorraAngolaAnguillaAntarcticaAntigua & BarbudaArgentinaArmeniaArubaAscension IslandAustraliaAustriaAzerbaijanBahamasBahrainBangladeshBarbadosBelarusBelgiumBelizeBeninBermudaBhutanBoliviaBosnia & HerzegovinaBotswanaBouvet IslandBrazilBritish Indian Ocean TerritoryBritish Virgin IslandsBruneiBulgariaBurkina FasoBurundiCambodiaCameroonCanadaCanary IslandsCape VerdeCaribbean NetherlandsCayman IslandsCentral African RepublicCeuta & MelillaChadChileChinaChristmas IslandClipperton IslandCocos (Keeling) IslandsColombiaComorosCongo - BrazzavilleCongo - KinshasaCook IslandsCosta RicaCroatiaCubaCuraçaoCyprusCzechiaCôte d’IvoireDenmarkDiego GarciaDjiboutiDominicaDominican RepublicEcuadorEgyptEl SalvadorEquatorial GuineaEritreaEstoniaEswatiniEthiopiaFalkland IslandsFaroe IslandsFijiFinlandFranceFrench GuianaFrench PolynesiaFrench Southern TerritoriesGabonGambiaGeorgiaGermanyGhanaGibraltarGreeceGreenlandGrenadaGuadeloupeGuamGuatemalaGuernseyGuineaGuinea-BissauGuyanaHaitiHeard & McDonald IslandsHondurasHong Kong SAR ChinaHungaryIcelandIndiaIndonesiaIranIraqIrelandIsle of ManIsraelItalyJamaicaJapanJerseyJordanKazakhstanKenyaKiribatiKosovoKuwaitKyrgyzstanLaosLatviaLebanonLesothoLiberiaLibyaLiechtensteinLithuaniaLuxembourgMacao SAR ChinaMadagascarMalawiMalaysiaMaldivesMaliMaltaMarshall IslandsMartiniqueMauritaniaMauritiusMayotteMexicoMicronesiaMoldovaMonacoMongoliaMontenegroMontserratMoroccoMozambiqueMyanmar (Burma)NamibiaNauruNepalNetherlandsNetherlands AntillesNew CaledoniaNew ZealandNicaraguaNigerNigeriaNiueNorfolk IslandNorthern Mariana IslandsNorth KoreaNorth MacedoniaNorwayOmanOutlying OceaniaPakistanPalauPalestinian TerritoriesPanamaPapua New GuineaParaguayPeruPhilippinesPitcairn IslandsPolandPortugalPuerto RicoQatarRomaniaRussiaRwandaRéunionSamoaSan MarinoSarkSaudi ArabiaSenegalSerbiaSeychellesSierra LeoneSingaporeSint MaartenSlovakiaSloveniaSolomon IslandsSomaliaSouth AfricaSouth Georgia & South Sandwich IslandsSouth KoreaSouth SudanSpainSri LankaSt. BarthélemySt. HelenaSt. Kitts & NevisSt. LuciaSt. MartinSt. Pierre & MiquelonSt. Vincent & GrenadinesSudanSurinameSvalbard & Jan MayenSwedenSwitzerlandSyriaSão Tomé & PríncipeTaiwanTajikistanTanzaniaThailandTimor-LesteTogoTokelauTongaTrinidad & TobagoTristan da CunhaTunisiaTurkmenistanTurks & Caicos IslandsTuvaluTürkiyeU.S. Outlying IslandsU.S. Virgin IslandsUgandaUkraineUnited Arab EmiratesUnited KingdomUnited StatesUruguayUzbekistanVanuatuVatican CityVenezuelaVietnamWallis & FutunaWestern SaharaYemenZambiaZimbabweÅland Islands
+
+
+
+
+
+
+
+Representative Phone
+
+
+
+
+
+Relationship to Appellant / Claimant
+
+
+
+
+(e.g., POA, Guardian, Authorized Representative)
+
+
+
+
+
+
+
+
+Representative Documentation
+
+
+
+DOCUMENTATION AUTHORIZING REPRESENTATION MUST BE SUBMITTED ALONG WITH THIS FORM.
+
+
+
+
+
+
+
+
+
+One file only.
+
+400 MB limit.
+
+Allowed types: TXT, RTF, PDF, DOC, DOCX, ODT, PPT, PPTX, ODP, XLS, XLSX, ODS.
+
+
+
+
+
+
+
+
+
+
+Section C - Appeal Information
+
+
+
+
+
+I am requesting a Fair Hearing for the following program(s): Check all that apply.
+
+
+
+
+
+
+
+SNAP
+
+
+
+
+
+Temporary Assistance for Needy Families (TANF)
+
+
+
+
+
+LIHEAP
+
+
+
+
+
+Medicaid
+
+
+
+
+
+General Assistance
+
+
+
+
+
+DD/ MiVia Waiver
+
+
+
+
+
+Child Support Services
+
+
+
+
+
+Managed Care Organization (MCO)
+
+
+
+
+
+Nursing Facility Discharge/Admission & PASARR
+
+
+
+
+
+Medicaid Estate Recovery
+
+
+
+
+
+
+
+
+
+Issue(s) to be heard:
+
+
+
+
+
+
+
+Closure
+
+
+
+
+
+Denial
+
+
+
+
+
+Reduction
+
+
+
+
+
+Delay
+
+
+
+
+
+Restoration of Benefits
+
+
+
+
+
+Overpayment
+
+
+
+
+
+Sanction
+
+
+
+
+
+Child Support Enforcement (i.e. tax intercept, bank lien, etc.)
+
+
+
+
+
+DD/MiVia Services (i.e. budget, therapy, etc.)
+
+
+
+
+
+MCO Enrollment
+
+
+
+
+
+MCO Switch
+
+
+
+
+
+Other…
+
+
+
+
+
+
+Enter other…
+
+
+
+
+
+Issue(s) to be heard:
+
+Check all that apply.
+
+ 
+
+
+
+
+
+
+
+
+If the issue involves an MCO, has the MCO’s internal appeal process been completed?:
+
+
+
+
+
+
+
+Yes
+
+
+
+
+
+No
+
+
+
+
+
+
+
+
+
+
+Section D - Reason for Hearing
+
+
+
+
+
+Reason for Hearing
+
+
+
+
+
+
+
+
+Please provide a description below as to why a Fair Hearing is needed and why the action(s) taken is incorrect. Please provide as much detail as you can.
+
+
+
+
+
+
+
+
+Section E – Continuation of Benefits
+
+
+
+
+
+Continuation of Benefits
+- None -If receiving benefits, I want to continue receiving the same amount of benefits while I wait for a Final Decision. I understand I may be responsible for repayment of benefits issued to me if the Final Decision is not in my favor.I do not want to continue receiving the same amount of benefits while I wait for my Final Decision.
+
+
+
+
+Claimant Signature
+
+
+
+
+
+
+
+
+Sign above
+
+
+
+
+
+
+
+
+Section F – Signature
+
+
+
+
+
+Authorized Representative Signature
+
+
+
+
+
+
+
+
+Sign above
+
+
+
+
+
+
+
+Today's Date
+
+
+
+
+
+Telephone Number
+
+
+
+
+
+
+You may contact the NM State Bar Association at 505-797-6000 for available legal resources.
+
+Any evidence you wish to present at your Fair Hearing can be emailed to HCA-FairHearings@hca.nm.gov or faxed to 505-476-6215.
+
+SOURCE 5: Ombudsman Advocacy | https://www.aging.nm.gov/ombudsman/ | source date: page's own JSON-LD metadata: dateModified 2026-07-05 | retrieved: 2026-12-24
+Offices of the Aging and Long-Term Services Department will be closed starting at 1:00 p.m. on Thursday, December 24, and all day Friday, December 25, in observance of the Christmas holiday. Adult Protective Services can still be reached at 866-654-3219.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+1-800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+About NM Aging Services
+
+
+
+Office of the Secretary
+
+
+Policy and Planning
+
+
+
+Aging Network Plans
+
+
+NM Aging County Profiles
+
+
+
+
+
+
+Public Records Request
+
+
+Requests for Proposals
+
+
+Policy Advisory Committee
+
+
+Office Locations
+
+
+External Affairs
+
+
+Volunteer Opportunities
+
+
+NM Generations Magazine
+
+
+Administrative Rules
+
+
+
+
+
+
+News & Events
+
+
+
+Latest News
+
+
+Upcoming Events
+
+
+2026 Senior Day at the State Capitol
+
+
+Sign Up for E-News
+
+
+
+
+
+
+Contact Us
+
+
+Career Opportunities
+
+
+
+Student Practicum
+
+
+
+
+
+
+Sign Up for E-News
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Adult Protective Services
+
+
+
+Avoiding Scams
+
+
+Definition and Signs of Abuse
+
+
+Legal Services
+
+
+Silver Alert
+
+
+
+
+
+
+Aging Network
+
+
+
+Services
+
+
+Senior Centers
+
+
+Senior Center Locations
+
+
+Senior Employment Programs
+
+
+Meal & Nutrition Services
+
+
+Aging Network TIPS Training
+
+
+
+
+
+
+Capital Outlay
+
+
+Consumer & Elder Rights
+
+
+
+Medicare Information (SHIP)
+
+
+
+SHIP and SMP Volunteer Program
+
+
+
+
+
+
+Medicaid Waiver
+
+
+
+Home and Community-Based Waiver FAQ
+
+
+
+
+
+
+Options Counseling, Aging & Disability Resource Center
+
+
+Turquoise Care
+
+
+Senior Medicare Patrol (SMP)
+
+
+Prescription Drug Assistance
+
+
+
+
+
+
+Long-Term Care
+
+
+
+Care Transition Program
+
+
+Caregiver Resources
+
+
+
+Caregiver Planning
+
+
+Caregiver Support
+
+
+Office of Alzheimer’s and Dementia Care
+
+
+Grandparents Raising Grandchildren
+
+
+
+
+
+
+New MexiCare
+
+
+Office of Alzheimer’s and Dementia Care
+
+
+Veteran Directed Care (VDC)
+
+
+Kinship Caregiver
+
+
+
+
+
+
+Office of Indian Elder Affairs
+
+
+
+Providers
+
+
+Elders
+
+
+New Mexico Grown
+
+
+OIEA Events
+
+
+Resources
+
+
+
+
+
+
+Ombudsman Advocacy
+
+
+
+Program and Services
+
+
+Advocate Opportunities
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ombudsman Advocacy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Home
+
+Ombudsman Advocacy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Advocating for New Mexico’s older and disabled adults.
+
+
+Residents, their families, friends, and caregivers entrust long-term care and nursing facilities to provide safe environments that meet standards of care and provide a quality of life. If ever they fall short, the Long-Term Care Ombudsman offers an avenue for expressing and resolving concerns.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Programs & Services
+
+
+
+Adults living in any New Mexico Long-Term Care Facility can access an Aging and Long-Term Services Ombudsman.
+
+
+
+
+
+
+
+
+
+Learn More
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Advocate Opportunities
+
+
+
+As an Ombudsman, you offer long-term care residents the voice they need at times when they need it most. Join other dedicated, caring individuals in a shared quest to provide safety, dignity, and quality of life to our older adults.
+
+
+
+
+
+
+
+
+
+Learn More
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Our advocates visit assisted living facilities and nursing homes on a regular basis, providing valuable services that help residents by:
+
+
+
+
+Advocating for rights
+
+
+Investigating complaints
+
+
+Exploring solutions
+
+
+Ensuring quality of care
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Report Facility Abuse
+
+
+To report facility abuse, neglect, or exploitation, call our hotline or click link below:
+
+
+Call to Report Abuse, Neglect, Exploitation: 800-432-2080
+
+
+
+
+More Resources and Information
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Long-term Care Facility Licensing and Regulation
+
+
+For questions or concerns regarding long-term care facility licensing and regulation, please visit the New Mexico Health Care Authority, Division of Health Improvement.
+
+
+
+
+
+
+
+
+
+
+
+
+
+HCA Division of Health Improvement
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Don’t see what you’re looking for?
+
+
+Give us a call today, we’re happy to help.
+
+
+
+
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Location
+
+2550 Cerrillos Road
+
+Santa Fe, NM 87505
+
+
+
+
+
+
+
+
+
+
+
+Mailing Address
+
+2550 Cerrillos Road
+
+Santa Fe, NM 87505
+
+
+
+
+
+
+
+
+
+
+
+ALTSD Phone Number
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+ALTSD Email
+
+nm.adrc@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Office of the Cabinet Secretary
+
+ALTSD-Executive@altsd.nm.gov
+
+Speaker Engagement Form
+
+
+
+
+
+
+
+
+
+
+
+ADRC (Aging and Disability Resource Center)
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+Adult Protective Services Intake
+
+866-654-3219 Toll-Free
+
+Email Address: nm.aps2@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+Long-Term Care Ombudsman Program
+
+866-451-2901 Toll-Free; Statewide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+If you are interested in having our team participate in your health fair, resource events, or for sponsorship inquiries, email
+
+altsd-outreach@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Career Opportunities
+
+
+Contact Us
+
+
+Calendar Login
+
+
+Opt-out preferences
+
+
+Privacy Statement (US)
+
+
+Accessibility Statement
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Follow
+
+Follow
+
+Follow
+
+Follow
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Powered by Real Time Solutions – Website Design & Document Management
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Manage Consent
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+
+
+
+
+
+
+
+
+Functional
+
+
+
+Functional
+
+ Always active 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Preferences
+
+
+Preferences
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Statistics
+
+
+Statistics
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Marketing
+
+
+Marketing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Manage options
+
+
+Manage services
+
+
+Manage {vendor_count} vendors
+
+
+Read more about these purposes
+
+
+
+
+
+
+
+
+
+
+Accept
+Deny
+View preferences
+Save preferences
+View preferences
+
+
+
+
+
+
+
+{title}
+
+
+{title}
+
+
+{title}
+
+
+
+
+
+
+
+
+
+
+Manage consent
+
+SOURCE 6: Contact Us | https://www.aging.nm.gov/contact-us/ | source date: page's own JSON-LD metadata: dateModified 2026-07-17 | retrieved: 2026-12-24
+Offices of the Aging and Long-Term Services Department will be closed starting at 1:00 p.m. on Thursday, December 24, and all day Friday, December 25, in observance of the Christmas holiday. Adult Protective Services can still be reached at 866-654-3219.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+1-800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+About NM Aging Services
+
+
+
+Office of the Secretary
+
+
+Policy and Planning
+
+
+
+Aging Network Plans
+
+
+NM Aging County Profiles
+
+
+
+
+
+
+Public Records Request
+
+
+Requests for Proposals
+
+
+Policy Advisory Committee
+
+
+Office Locations
+
+
+External Affairs
+
+
+Volunteer Opportunities
+
+
+NM Generations Magazine
+
+
+Administrative Rules
+
+
+
+
+
+
+News & Events
+
+
+
+Latest News
+
+
+Upcoming Events
+
+
+2026 Senior Day at the State Capitol
+
+
+Sign Up for E-News
+
+
+
+
+
+
+Contact Us
+
+
+Career Opportunities
+
+
+
+Student Practicum
+
+
+
+
+
+
+Sign Up for E-News
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Adult Protective Services
+
+
+
+Avoiding Scams
+
+
+Definition and Signs of Abuse
+
+
+Legal Services
+
+
+Silver Alert
+
+
+
+
+
+
+Aging Network
+
+
+
+Services
+
+
+Senior Centers
+
+
+Senior Center Locations
+
+
+Senior Employment Programs
+
+
+Meal & Nutrition Services
+
+
+Aging Network TIPS Training
+
+
+
+
+
+
+Capital Outlay
+
+
+Consumer & Elder Rights
+
+
+
+Medicare Information (SHIP)
+
+
+
+SHIP and SMP Volunteer Program
+
+
+
+
+
+
+Medicaid Waiver
+
+
+
+Home and Community-Based Waiver FAQ
+
+
+
+
+
+
+Options Counseling, Aging & Disability Resource Center
+
+
+Turquoise Care
+
+
+Senior Medicare Patrol (SMP)
+
+
+Prescription Drug Assistance
+
+
+
+
+
+
+Long-Term Care
+
+
+
+Care Transition Program
+
+
+Caregiver Resources
+
+
+
+Caregiver Planning
+
+
+Caregiver Support
+
+
+Office of Alzheimer’s and Dementia Care
+
+
+Grandparents Raising Grandchildren
+
+
+
+
+
+
+New MexiCare
+
+
+Office of Alzheimer’s and Dementia Care
+
+
+Veteran Directed Care (VDC)
+
+
+Kinship Caregiver
+
+
+
+
+
+
+Office of Indian Elder Affairs
+
+
+
+Providers
+
+
+Elders
+
+
+New Mexico Grown
+
+
+OIEA Events
+
+
+Resources
+
+
+
+
+
+
+Ombudsman Advocacy
+
+
+
+Program and Services
+
+
+Advocate Opportunities
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Contact Us
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Home
+
+Contact Us
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Need help? We’re here for you.
+
+
+Please call the ADRC at 1-800-432-2080 if you need assistance.
+
+
+
+
+
+
+
+New Mexico Aging & Long-Term Services Department
+
+
+Includes home and community-based services that allow older individuals to remain in their home and receive supportive services. To find out about other in-home services such as those funded through Medicaid or Veterans services, please call the us at 1-800-432-2080.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Location
+
+
+2550 Cerrillos Road 
+
+Santa Fe, NM 87505
+
+
+
+
+
+
+
+ALTSD Phone Number
+
+
+1-800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+Mailing Address
+
+
+2550 Cerrillos Road
+
+ Santa Fe, NM 87505
+
+
+
+
+
+
+
+ALTSD Email
+
+
+nm.adrc@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Office of the Cabinet Secretary
+
+
+ALTSD-Executive@altsd.nm.gov
+
+
+
+
+
+
+
+Adult Protective Services Intake
+
+
+If you suspect an adult is being abused, neglected, or exploited, call Adult Protective Services statewide intake toll free at: 
+
+866-654-3219 Toll-Free
+
+
+
+
+
+
+
+
+
+
+
+ADRC (Aging and Disability Resource Center)
+
+
+Monday-Friday 7:45am-5pm MT  1-800-432-2080
+
+
+
+
+
+
+
+Long-Term Care Ombudsman Program
+
+
+1-866-451-2901 Toll-Free; Statewide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Contact Form
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Phone
+This field is for validation purposes and should be left unchanged.
+
+
+
+Name(Required)
+
+
+First
+
+
+
+Last
+
+
+
+
+Email(Required)
+
+
+
+
+
+Message(Required)
+Please let us know what's on your mind. Have a question for us? Ask away.
+
+
+
+
+
+
+
+
+
+
+ Submit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Don’t see what you’re looking for?
+
+
+Give us a call today, we’re happy to help.
+
+
+
+
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Location
+
+2550 Cerrillos Road
+
+Santa Fe, NM 87505
+
+
+
+
+
+
+
+
+
+
+
+Mailing Address
+
+2550 Cerrillos Road
+
+Santa Fe, NM 87505
+
+
+
+
+
+
+
+
+
+
+
+ALTSD Phone Number
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+ALTSD Email
+
+nm.adrc@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Office of the Cabinet Secretary
+
+ALTSD-Executive@altsd.nm.gov
+
+Speaker Engagement Form
+
+
+
+
+
+
+
+
+
+
+
+ADRC (Aging and Disability Resource Center)
+
+800-432-2080
+
+
+
+
+
+
+
+
+
+
+
+Adult Protective Services Intake
+
+866-654-3219 Toll-Free
+
+Email Address: nm.aps2@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+Long-Term Care Ombudsman Program
+
+866-451-2901 Toll-Free; Statewide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+If you are interested in having our team participate in your health fair, resource events, or for sponsorship inquiries, email
+
+altsd-outreach@altsd.nm.gov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Career Opportunities
+
+
+Contact Us
+
+
+Calendar Login
+
+
+Opt-out preferences
+
+
+Privacy Statement (US)
+
+
+Accessibility Statement
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Follow
+
+Follow
+
+Follow
+
+Follow
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Powered by Real Time Solutions – Website Design & Document Management
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Manage Consent
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+
+
+
+
+
+
+
+
+Functional
+
+
+
+Functional
+
+ Always active 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Preferences
+
+
+Preferences
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Statistics
+
+
+Statistics
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Marketing
+
+
+Marketing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Manage options
+
+
+Manage services
+
+
+Manage {vendor_count} vendors
+
+
+Read more about these purposes
+
+
+
+
+
+
+
+
+
+
+Accept
+Deny
+View preferences
+Save preferences
+View preferences
+
+
+
+
+
+
+
+{title}
+
+
+{title}
+
+
+{title}
+
+
+
+
+
+
+
+
+
+
+Manage consent
+
+SOURCE 7: Fair Hearings | https://www.hca.nm.gov/get-help/fair-hearings | source date: none stated on page | retrieved: 2026-12-24
+Home
+
+
+
+
+Get Help
+
+
+
+
+Fair Hearings
+
+
+
+
+
+
+
+
+
+
+Fair Hearings
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+If you disagree with a decision about your public assistance or Medicaid benefits, you have the right to ask for a Fair Hearing. 
+
+
+A Fair Hearing is your chance to explain your situation to an impartial Hearing Officer and request a review of the action taken on your case.
+
+
+
+
+
+
+
+
+
+
+
+
+
+What is a Fair Hearing?
+
+
+A Fair Hearing is an official appeal process that lets you challenge decisions related to:
+
+
+
+SNAP and Cash Assistance
+
+Medicaid
+
+LIHEAP
+
+General Assistance
+
+Child Support
+
+Managed Care Organization actions
+
+Certain provider or facility actions
+
+
+
+The Office of Fair Hearings (OFH) conducts hearings following the New Mexico Administrative Code and Federal Regulations to ensure the process is fair and accessible.
+
+
+
+
+
+
+
+
+
+
+
+
+The Fair Hearing Process
+
+
+
+
+
+
+Request a Fair Hearing.
+
+
+Requests can be submitted HERE or on YES.NM.GOV 
+
+
+
+
+
+
+The Office of Fair Hearings registers your request.
+
+
+
+
+
+
+Your fair hearing date & time is scheduled.
+
+
+You'll receive a notice that gives you information about your hearing. Most hearings are held by phone. YOU ARE REQUIRED TO CALL THE NUMBER ON YOUR HEARING NOTICE TO PARTICIPATE IN THE HEARING.
+
+
+
+
+
+
+Prepare for the hearing.
+
+
+Before the hearing, both you and the agency can submit documents or evidence.
+
+
+
+
+
+
+During the hearing
+
+
+An impartial Hearing Officer will review the case and information submitted. They'll also listen to explanations about the case from you and HCA. 
+
+
+
+
+
+
+After the hearing
+
+
+The Hearing Officer will make a recommendation on the hearing outcome. You'll receive the final decision about what it means. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Request a Fair Hearing
+
+
+
+
+
+
+You can request a Fair Hearing if you believe a decision made about your benefits is incorrect—such as benefits being reduced, stopped, or denied.
+
+
+When submitting a request, please provide:
+
+
+
+Your name
+
+HCA Case number
+
+Mailing address
+
+The program(s) involved
+
+A clear explanation of why you believe the decision is wrong
+
+
+
+
+
+You can also choose whether you want your current benefits to continue while waiting for the hearing decision. If the decision does not go in your favor, you may have to repay benefits received during this period.
+
+
+
+
+
+
+
+
+Fair Hearing Request Form
+
+
+
+
+Fair Hearing Request Form – Español
+
+
+
+
+Entry of Appearance Form
+
+
+
+
+
+
+Fair Hearing Authorized Representative Form
+
+
+
+
+
+
+Request to Withdraw a Fair Hearing Form
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Need Help or Have Questions?
+
+
+Office of Fair Hearings
+
+P.O. Box 2348
+
+Santa Fe, NM 87504
+
+Email: HCA-FairHearings@hca.nm.gov
+
+Phone: 1-505-476‑6213 or 1‑800‑283‑4465
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Related Information
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Frequently Asked Questions
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Learn More about Frequently Asked Questions →
+
