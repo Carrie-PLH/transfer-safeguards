@@ -3081,3 +3081,58 @@ selected into tonight's batch: california and hawaii (attended-only,
 Dec 15, 2026), south-dakota (browser-read, Dec 6, 2026), texas
 (attended-only, Oct 8, 2026). Flagged for a future pass or an attended
 session.
+
+2026-12-26 — portfolio-nightly-qc-review. Rotation (FA-D-20261125-02
+snippet): this pass starts at gathered work; the alphabetical cursor for
+this repo was at north-carolina. Selected five pages (the global budget,
+matching the prior pass's precedent rather than the skill's own
+page-plus-two default of three): north-carolina, north-dakota, ohio,
+oklahoma, oregon.
+
+north-carolina: CONFIRMED. All 7 recipe sources re-captured (recipe
+7abcaacf593e), source text moved; no quoted content affected. Zero
+fidelity failures, retained and promoted.
+
+north-dakota: UNREACHABLE. capture.py aborted on source 5 (Long Term Care
+Ombudsman Program directory listing, ndcarechoice.hhs.nd.gov) — the slice
+anchor "Long Term Care Ombudsman Program (North Dakota)..." matched zero
+times. A direct curl of the URL (browser user-agent, same as the recipe)
+confirms why: the Joomla-based directory this recipe was built against
+has been replaced wholesale by a WellSky Resource Directory Angular SPA
+(served from a `/nd-rdv2/` base with `main-*.js`/`polyfills-*.js` bundles
+and no server-rendered content or visible JSON API in the static HTML).
+The old query-string resource address (id=4769615,
+search_history_id=267327296) almost certainly no longer resolves to
+anything on the new platform. No output was written for any of this
+page's 7 sources because capture.py aborts the whole capture rather than
+writing a partial packet; nothing was retained and the checked date was
+not changed. This is a platform-migration finding, not a one-off
+transport hiccup, and finding the new platform's equivalent listing is
+successor-page research this pass does not perform. First occurrence of
+this specific failure; not yet queued (one unreachable pass is log
+material per the skill; three consecutive would open
+unreachable-repeated).
+
+ohio: CONFIRMED. All 7 recipe sources re-captured (recipe 7feaef9993da),
+unchanged since the 2026-10-10 standing capture. Zero fidelity failures,
+retained and promoted.
+
+oklahoma: CONFIRMED. All 4 recipe sources re-captured (recipe
+5f05ccef0701), unchanged since the 2026-09-18 standing capture. Zero
+fidelity failures, retained and promoted.
+
+oregon: CONFIRMED. All 7 recipe sources re-captured (recipe 411d9b92b896),
+unchanged since the 2026-10-11 standing capture. Zero fidelity failures,
+retained and promoted.
+
+Derived date surfaces synced via `sync-checked-dates.py` (4 corrections
+each pass covering north-carolina/ohio and oklahoma/oregon separately, 8
+total, on both the table and JSON surfaces). north-dakota left
+unmodified. No queue entry opened this pass.
+
+Cursor advanced: north-carolina -> north-dakota -> ohio -> oklahoma ->
+oregon -> pennsylvania (past oregon, the fifth selected page, regardless
+of result).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-26. No
+human review is claimed for this entry.
