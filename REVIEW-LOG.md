@@ -3176,5 +3176,10 @@ Cursor advanced: pennsylvania -> rhode-island -> south-carolina ->
 south-dakota -> tennessee -> texas (past tennessee, the fifth selected
 page, regardless of result).
 
+Browser-read pages due (last checked more than 7 days ago, per
+FA-D-20261130-01): kansas (last checked Dec 19, 2026), new-hampshire
+(last checked Nov 1, 2026). minnesota (Dec 20, 2026) and montana
+(Dec 22, 2026) are not yet due.
+
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-27. No
 human review is claimed for this entry.
