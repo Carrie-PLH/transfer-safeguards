@@ -3136,3 +3136,45 @@ of result).
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-26. No
 human review is claimed for this entry.
+
+## 2026-12-27 (scheduled nightly QC)
+
+pennsylvania: CONFIRMED. All 6 recipe sources re-captured (recipe
+e41d22209ad8), unchanged since the 2026-12-05 standing capture. Zero
+fidelity failures, retained and promoted.
+
+rhode-island: CONFIRMED. All 11 recipe sources re-captured (recipe
+87d81ca11930). Zero fidelity failures. Sources 7-8 (sitewide alert/
+announcement banner text, unrelated to the page's cited content) showed
+less text than the prior capture — compared source-by-source: the lost
+text is a rotating "Agency Announcements" banner (a Medicaid work-
+requirements notice and a Medicare Open Enrollment notice), not any fact
+this page quotes. Retained and promoted.
+
+south-carolina: CONFIRMED. All 3 recipe sources re-captured (recipe
+da788e39c404), textual movement retained, zero fidelity failures,
+retained and promoted.
+
+south-dakota: CONFIRMED (BROWSER-READ, FA-D-20261130-01). Source 4
+(dhs.sd.gov Ombudsman Program) needs the chrome transport per its recipe;
+capture.py stopped on it as designed. Loaded the one named URL in the
+browser pane, took `document.querySelector('main').innerText` as the
+recipe's notes specify, and handed it back via `--supply 4=<path>`. All
+6 sources then verified with zero fidelity failures against both
+states/south-dakota.md and site/states/south-dakota.html. Retained and
+promoted.
+
+tennessee: CONFIRMED. All 4 recipe sources re-captured (recipe
+218e67906405), unchanged, zero fidelity failures, retained and promoted.
+
+Checked dates updated to 2026-12-27 for all five pages; pages re-rendered
+from Markdown; derived dates synced (sync-checked-dates.py: 10 date(s)
+corrected, table and JSON surfaces); STATUS.md rebuilt (baseline 51/51,
+full 50/51). No queue entry opened this pass.
+
+Cursor advanced: pennsylvania -> rhode-island -> south-carolina ->
+south-dakota -> tennessee -> texas (past tennessee, the fifth selected
+page, regardless of result).
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-27. No
+human review is claimed for this entry.
