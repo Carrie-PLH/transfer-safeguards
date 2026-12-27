@@ -81,6 +81,37 @@
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
       "notes": "The Office of Administrative Hearings' single-rule PDF from the North Carolina Administrative Code, captured whole because the document is the rule. The host answers on http only; an https request to the same path times out. Added 2026-12-03 because the notice form (source 2) states the eleven-day deadline without the rule's sentence on a Saturday, Sunday, or legal holiday. The source date is the last line of the rule's own history note."
+    },
+    {
+      "n": 8,
+      "title": "NC Medicaid, Nursing Home Hearing Request Form, NC Medicaid-9051 (PDF)",
+      "url": "https://medicaid.ncdhhs.gov/nursing-home-hearing-request-form-06182026/download?attachment",
+      "source_date": "NC Medicaid-9051 (6/2026)",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "pdftotext-layout",
+      "notes": "The department's one-page hearing request form, captured whole. The address is the one NC Medicaid's own appeals page (medicaid.ncdhhs.gov/resources/appeals, last modified 06/19/2026) gives for its 'Nursing Home Hearing Request Form' link, query string included; the path carries the form's revision date, so a later revision is likely to move it and this source will then fail loudly rather than drift. Capture-pending from 2026-08-30, when the address then found returned HTTP 404. Added 2026-12-27 after a reader wrote with the current address; it was confirmed on the department's appeals page before use. -layout keeps the form's indented address block as printed."
+    },
+    {
+      "n": 9,
+      "title": "NCDHHS, Ombudsman by County",
+      "url": "https://www.ncdhhs.gov/ombudsman-county-3",
+      "source_date": "Last Updated May 20, 2026",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "html-text",
+      "scope": "body",
+      "notes": "The department's document page for the county listing: title, first-published and last-updated dates, and the link to the file in source 10. Server-rendered, same transport as source 4. Scope 'body' because the dates sit outside the body copy, and because the page's absence of a statewide ombudsman telephone number is recorded as a finding; the only toll-free number on it is the department's Customer Service Center line in the site footer, which is not the ombudsman program's."
+    },
+    {
+      "n": 10,
+      "title": "NCDHHS Division of Aging, Ombudsman Listed by County May 2026 (DOCX)",
+      "url": "https://www.ncdhhs.gov/ombudsman-county-3/open",
+      "source_date": "May 2026 (file name); page Last Updated May 20, 2026",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "docx",
+      "notes": "The file source 9 links as 'Ombudsman Listed by County May 2026.docx': one table, a row per county giving provider type and the regional ombudsman's name, office telephone and email. The document has no paragraphs outside the table and prints no date of its own; the date recorded is the file name's and the linking page's. The names in it are the state's published staff contacts and change with staffing, so expect this source to differ between passes more often than the others."
     }
   ]
 }

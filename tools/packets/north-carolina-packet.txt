@@ -1,10 +1,10 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: north-carolina
-ASSEMBLED: 2026-12-26
+ASSEMBLED: 2026-12-27
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/north-carolina.json (recipe digest 7abcaacf593e). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/north-carolina.json (recipe digest bf6f0658b7a1). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
 - Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor pdftotext-layout; filters none.
   The General Assembly's single-section PDF, captured whole — no slice, because the document is the section. Plain curl with a pinned browser user-agent is enough for ncleg.gov. The Assembly prints its own hyphenation character inside section numbers and defined terms; that character is the document's and is carried through rather than folded to an ASCII hyphen.
@@ -20,8 +20,14 @@ CAPTURE NOTES:
   Same document and transport as source 5, a second slice for the non-adjacent Bed Holds subsection. Same table-of-contents collision, same fix.
 - SOURCE 7: transport curl; extractor pdftotext-layout; filters none.
   The Office of Administrative Hearings' single-rule PDF from the North Carolina Administrative Code, captured whole because the document is the rule. The host answers on http only; an https request to the same path times out. Added 2026-12-03 because the notice form (source 2) states the eleven-day deadline without the rule's sentence on a Saturday, Sunday, or legal holiday. The source date is the last line of the rule's own history note.
+- SOURCE 8: transport curl; extractor pdftotext-layout; filters none.
+  The department's one-page hearing request form, captured whole. The address is the one NC Medicaid's own appeals page (medicaid.ncdhhs.gov/resources/appeals, last modified 06/19/2026) gives for its 'Nursing Home Hearing Request Form' link, query string included; the path carries the form's revision date, so a later revision is likely to move it and this source will then fail loudly rather than drift. Capture-pending from 2026-08-30, when the address then found returned HTTP 404. Added 2026-12-27 after a reader wrote with the current address; it was confirmed on the department's appeals page before use. -layout keeps the form's indented address block as printed.
+- SOURCE 9: transport curl; extractor html-text; scope body; filters none.
+  The department's document page for the county listing: title, first-published and last-updated dates, and the link to the file in source 10. Server-rendered, same transport as source 4. Scope 'body' because the dates sit outside the body copy, and because the page's absence of a statewide ombudsman telephone number is recorded as a finding; the only toll-free number on it is the department's Customer Service Center line in the site footer, which is not the ombudsman program's.
+- SOURCE 10: transport curl; extractor docx; filters none.
+  The file source 9 links as 'Ombudsman Listed by County May 2026.docx': one table, a row per county giving provider type and the regional ombudsman's name, office telephone and email. The document has no paragraphs outside the table and prints no date of its own; the date recorded is the file name's and the linking page's. The names in it are the state's published staff contacts and change with staffing, so expect this source to differ between passes more often than the others.
 
-SOURCE 1: N.C.G.S. § 131E-117, Declaration of patient's rights | https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_131E/GS_131E-117.pdf | source date: none stated on document | retrieved: 2026-12-26
+SOURCE 1: N.C.G.S. § 131E-117, Declaration of patient's rights | https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_131E/GS_131E-117.pdf | source date: none stated on document | retrieved: 2026-12-27
 § 131E‑117. Declaration of patient's rights.
     All facilities shall treat their patients in accordance with the provisions of this Part. Every
 patient shall have the following rights:
@@ -111,7 +117,7 @@ G.S. 131e-117                                                                   
 
 G.S. 131e-117                                                                                 Page 2
 
-SOURCE 2: NC Medicaid, Nursing Home Notice of Transfer/Discharge, NC Medicaid-9050 (PDF) | https://medicaid.ncdhhs.gov/nursing-home-transfer-dicharge-notice/download | source date: NC Medicaid-9050 (6/2026) | retrieved: 2026-12-26
+SOURCE 2: NC Medicaid, Nursing Home Notice of Transfer/Discharge, NC Medicaid-9050 (PDF) | https://medicaid.ncdhhs.gov/nursing-home-transfer-dicharge-notice/download | source date: NC Medicaid-9050 (6/2026) | retrieved: 2026-12-27
 NURSING HOME
                                               NOTICE OF TRANSFER/DISCHARGE
 
@@ -172,7 +178,7 @@ Signature of Administrator                                                Date
 
     NC Medicaid-9050 (6/2026)
 
-SOURCE 3: NC Medicaid, Appeals and Grievances — NC Medicaid Hearing Office | https://medicaid.ncdhhs.gov/beneficiaries/appeals-and-grievances | source date: none stated on page | retrieved: 2026-12-26
+SOURCE 3: NC Medicaid, Appeals and Grievances — NC Medicaid Hearing Office | https://medicaid.ncdhhs.gov/beneficiaries/appeals-and-grievances | source date: none stated on page | retrieved: 2026-12-27
 Skip to main content
  
 
@@ -1364,7 +1370,7 @@ Open Budget
 Hosted on
  Digital Commons
 
-SOURCE 4: NCDHHS Division of Aging, Long-Term Care Ombudsman | https://www.ncdhhs.gov/divisions/aging/long-term-care-ombudsman | source date: none stated on page | retrieved: 2026-12-26
+SOURCE 4: NCDHHS Division of Aging, Long-Term Care Ombudsman | https://www.ncdhhs.gov/divisions/aging/long-term-care-ombudsman | source date: none stated on page | retrieved: 2026-12-27
 Skip to main content
  
 
@@ -2502,7 +2508,7 @@ Price Transparency
 Hosted on
  Digital Commons
 
-SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 5.7 "Therapeutic Leave" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-26
+SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 5.7 "Therapeutic Leave" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-27
 5.7     Therapeutic Leave
                 Therapeutic leave must be provided in accordance with 10A NCAC 22O.0409.
                 a. Each Medicaid eligible resident who is occupying a nursing facility bed for which the
@@ -2539,7 +2545,7 @@ SOURCE 5: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Sub
                    an emergency; therefore, ambulance service for this purpose shall not be reimbursed
                    by Medicaid.
 
-SOURCE 6: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 7.4 "Bed Holds" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-26
+SOURCE 6: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Subsection 7.4 "Bed Holds" (PDF) | https://medicaid.ncdhhs.gov/documents/files/2b1/open | source date: Amended Date: October 1, 2015 | retrieved: 2026-12-27
 7.4     Bed Holds
                 In accordance with 42 CFR 483.12(b), when a resident must be hospitalized, the resident
                 or responsible party may arrange to reserve the resident’s bed in the nursing facility.
@@ -2547,7 +2553,7 @@ SOURCE 6: NC Medicaid, Nursing Facilities Clinical Coverage Policy No. 2B-1, Sub
                 responsible party and the nursing facility. The admission contract must state the charge
                 for bed hold and the resident must be notified of any changes as they are made.
 
-SOURCE 7: 10A NCAC 22H .0203, Initiating a Hearing (PDF) | http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf | source date: Readopted Eff. July 1, 2018 | retrieved: 2026-12-26
+SOURCE 7: 10A NCAC 22H .0203, Initiating a Hearing (PDF) | http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2022%20-%20medical%20assistance%20eligibility/subchapter%20h/10a%20ncac%2022h%20.0203.pdf | source date: Readopted Eff. July 1, 2018 | retrieved: 2026-12-27
 10A NCAC 22H .0203 INITIATING A HEARING
 (a) In order to initiate an appeal of a facility's intent to transfer or discharge, a resident, family member, or legal
 representative shall submit a written request for a hearing to the Hearing Unit. The request for hearing shall be
@@ -2559,4 +2565,1051 @@ requested shall run until the end of the next business day which is not a Saturd
 History Note:     Authority G.S. 108A-25(b); 42 USCS 1396r(e)(3), (f)(3); 42 C.F.R. Part 483, Subpart E;
                   Eff. April 1, 1994;
                   Readopted Eff. July 1, 2018.
+
+SOURCE 8: NC Medicaid, Nursing Home Hearing Request Form, NC Medicaid-9051 (PDF) | https://medicaid.ncdhhs.gov/nursing-home-hearing-request-form-06182026/download?attachment | source date: NC Medicaid-9051 (6/2026) | retrieved: 2026-12-27
+NURSING HOME
+                                               HEARING REQUEST FORM
+
+
+                                    TO BE COMPLETED BY NURSING FACILITY
+
+Resident: ____________________________________________________________________________
+
+Facility: _____________________________________________________________________________
+
+Date of Transfer/Discharge Notice: _______________________________________________________
+
+Date of Scheduled Transfer/Discharge: ____________________________________________________
+
+
+
+I would like to request a hearing to appeal the above resident’s notice of transfer/discharge. I would like for the
+hearing to be held (please check one):
+
+         []                  By telephone
+
+         []                  In person in Raleigh, NC
+
+Name of Person Requesting Hearing:              ________________________________________________
+
+Address:           ____________________________________________________________________
+
+_________________________________________________________________________________
+
+Telephone Number: _______________________                                    Date:     ______________________
+
+Signature:         ____________________________________________________________________
+
+(The signature of resident or family member or legal representative authorizes release of medical records)
+
+If you have questions, you may contact the DHHS Hearing Office by calling (919) 814-0090.
+
+PLEASE COMPLETE THE ABOVE INFORMATION AND ATTACH A COPY OF THE NOTICE OF
+TRANSFER OR DISCHARGE THAT WAS ISSUED TO YOU BY THE NURSING FACILITY. YOUR
+REQUEST MUST BE RECEIVED NO LATER THAN ELEVEN (11) CALENDAR DAYS FROM THE
+DATE OF THE NOTICE OF TRANSFER/DISCHARGE. YOUR REQUEST FORM MAY BE
+SUBMITTED BY MAIL OR FACSIMILE TO:
+                                                          DHHS Hearing Office
+                                                          2501 Mail Service Center
+                                                          Raleigh NC 27699-2501
+
+                                                          Fax: (984) 687-9584
+                                                          Email: Medicaid.Hearings@dhhs.nc.gov
+
+
+Informational webinars regarding the Transfer/Discharge hearing process can be found at http://www.ncdhhs.gov/dma/ahearings.htm
+
+
+
+  NC Medicaid-9051 (6/2026)
+
+SOURCE 9: NCDHHS, Ombudsman by County | https://www.ncdhhs.gov/ombudsman-county-3 | source date: Last Updated May 20, 2026 | retrieved: 2026-12-27
+Skip to main content
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+An official website of the State of North Carolina
+An official website of NC
+
+How you know 
+
+
+
+
+
+
+
+
+
+
+
+
+State Government websites value user privacy. To learn
+ more, view our full
+ privacy policy.
+
+
+
+
+
+
+
+Secure websites use HTTPS certificates. A lock icon or
+ https:// means you’ve safely connected to the official
+ website.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Utility Menu
+
+
+
+
+
+NCDHHS Translation Disclaimer
+
+
+
+
+Report an Accessibility Issue
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Main menu
+
+
+
+
+
+Assistance
+
+
+
+Assistance
+
+
+
+ADA and Civil Rights Grievance Procedure
+
+
+
+
+Assistance with Mental Health, Developmental Disabilities, Substance Use and Traumatic Brain Injury
+
+
+
+
+Assistive Technology
+
+
+
+
+Children's Services
+
+
+
+
+Crisis Services
+
+
+
+
+Deaf-Blind Services 
+
+
+
+
+Disability Services
+
+
+
+
+Disaster Preparation and Recovery
+
+
+
+
+Division of Aging Assistance
+
+
+
+
+Guardianship
+
+
+
+
+Hearing Loss
+
+
+
+
+Low-Income Services
+
+
+
+
+Medicaid
+
+
+
+
+Mental Health Crisis Services 
+
+
+
+
+Nondiscrimination and Accessibility Requirements
+
+
+
+
+North Carolina Reproductive Health Services
+
+
+
+
+Veteran's Services
+
+
+
+
+Vision Loss 
+
+
+
+
+
+
+
+
+Divisions
+
+
+
+Divisions
+
+
+
+Aging
+
+
+
+
+Child and Family Well-Being
+
+
+
+
+Child Development And Early Education 
+
+
+
+
+Disability Determination Services
+
+
+
+
+Employment and Independence for People with Disabilities
+
+
+
+
+Health Benefits (NC Medicaid)
+
+
+
+
+Health Service Regulation
+
+
+
+
+Mental Health, Developmental Disabilities and Substance Use Services
+
+
+
+
+Office of Economic Opportunity
+
+
+
+
+Office of Minority Health and Health Disparities
+
+
+
+
+Office of Rural Health
+
+
+
+
+Public Health
+
+
+
+
+Services for the Blind
+
+
+
+
+Services for the Deaf and Hard of Hearing (DSDHH)
+
+
+
+
+Social Services
+
+
+
+
+State Operated Healthcare Facilities
+
+
+
+
+
+
+
+
+Providers
+
+
+
+Providers
+
+
+
+Child Care
+
+
+
+
+Health Care
+
+
+
+
+Licensure
+
+
+
+
+LME-MCO Directory
+
+
+
+
+Mental Health, Development Disabilities, Substance Use Services and Traumatic Brain Injuries
+
+
+
+
+Policies, Manuals and Forms
+
+
+
+
+
+
+
+
+News
+
+
+
+News
+
+
+
+Press Releases
+
+
+
+
+Events
+
+
+
+
+Newsletter Articles
+
+
+
+
+Follow NCDHHS on Social Media
+
+
+
+
+
+
+
+
+About
+
+
+
+About
+
+
+
+Administrative Offices
+
+
+
+
+Data Dashboards, Action Plans/White Papers
+
+
+
+
+Department Initiatives
+
+
+
+
+DHHS Mission, Vision, Values and Goals
+
+
+
+
+Directives
+
+
+
+
+Federal Government Shutdown
+
+
+
+
+Grant Opportunities
+
+
+
+
+Leadership
+
+
+
+
+Overview
+
+
+
+
+Strategic Plan
+
+
+
+
+
+
+
+
+Contact
+
+
+
+Contact
+
+
+
+Division Contacts
+
+
+
+
+Hotlines
+
+
+
+
+Mail Services for NCDHHS Headquarters
+
+
+
+
+Report Fraud
+
+
+
+
+Vendor Resources
+
+
+
+
+
+
+
+
+
+
+
+Utility Menu
+
+
+
+
+
+NCDHHS Translation Disclaimer
+
+
+
+
+Report an Accessibility Issue
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Search
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Home
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ombudsman by County
+
+
+ Ombudsman Listed by County May 2026.docx 
+
+
+
+
+ Microsoft Word
+ 
+
+ • 31.15 KB
+ 
+
+ - May 20, 2026
+ 
+
+
+
+
+
+
+
+
+
+
+
+Division/Office
+
+
+
+
+Division of Aging
+
+
+
+
+
+
+
+
+Fact Sheets
+
+
+
+
+
+
+First Published
+
+
+August 7, 2025
+
+
+
+
+
+
+
+Last Updated
+
+
+May 20, 2026
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+© 2026 The State of North Carolina. All rights reserved.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Contact Information
+
+
+
+
+
+
+Physical Address 
+
+1915 Health Services Way 
+
+Raleigh, NC 27607
+
+This address does not receive mail. Please use the appropriate mailing address found on the page below.
+
+Find Mailing Addresses for all NCDHHS Divisions
+
+
+
+Customer Service Center: 1-800-662-7030
+
+Visit RelayNC for information about TTY services.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Follow Us
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Network Menu
+
+
+
+
+
+Employee Directory
+
+
+
+
+nc.gov
+
+
+
+
+Website Feedback
+
+
+
+
+Accessibility
+
+
+
+
+Disclaimer & Terms of Use
+
+
+
+
+Privacy Policy
+
+
+
+
+Open Budget
+
+
+
+
+Price Transparency
+
+
+
+
+
+
+
+
+Hosted on
+ Digital Commons
+
+SOURCE 10: NCDHHS Division of Aging, Ombudsman Listed by County May 2026 (DOCX) | https://www.ncdhhs.gov/ombudsman-county-3/open | source date: May 2026 (file name); page Last Updated May 20, 2026 | retrieved: 2026-12-27
+COUNTY 	PROVIDER TYPE 	OMBUDSMAN CONTACT | COUNTY 	PROVIDER TYPE 	OMBUDSMAN CONTACT | COUNTY 	PROVIDER TYPE 	OMBUDSMAN CONTACT
+Alamance | Adult Care Homes & Nursing Homes | Adriene Carmicheal; Office: (336) 904-0300; acarmicheal@ptrc.org
+Alexander | Adult Care Homes & Nursing Homes | Michele Francois; Office: (828) 485-4271; michele.francois@wpcog.org
+Alleghany | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Anson | Adult Care Homes & Nursing Homes | Rachel Kiel; Office: (704) 348-2739; rkiel@centralina.org
+Ashe | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Avery | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Beaufort | Adult Care Homes & Nursing Homes | Laura Jett; Office: (252) 974-1838; ljett@mideastcom.org
+Bertie | Adult Care Homes & Nursing Homes | Laura Jett; Office: (252) 974-1838; ljett@mideastcom.org
+Bladen | Adult Care Homes & Nursing Homes | Markalya Foote; Office: (910) 775-9761; msf@lrcog.org
+Brunswick | Adult Care Homes & Nursing Homes | Jeff Brunsink; Cell: 910-444-8198; jbrunsink@capefearcog.org
+Buncombe | Adult Care Homes & Nursing Homes | Split between Donna Thomason & Donna Case; Main Line: (828) 251-6622
+Burke | Adult Care Homes & Nursing Homes | Michele Francois; Office: (828) 485-4271; michele.francois@wpcog.org
+Cabarrus | Adult Care Homes & Nursing Homes | Rachel Kiel; Office: (704) 348-2739; rkiel@centralina.org
+Caldwell | Adult Care Homes & Nursing Homes | Michele Francois; Office: (828) 485-4271; michele.francois@wpcog.org
+Camden | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Carteret | Adult Care Homes & Nursing Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Caswell | Adult Care Homes & Nursing Homes | Adriene Carmicheal; Office: (336) 904-0300; acarmicheal@ptrc.org
+Catawba | Adult Care Homes & Nursing Homes | Michele Francois; Office: (828) 485-4271; michele.francois@wpcog.org
+Chatham | Adult Care Homes & Nursing Homes | Charlene Purkett; Office: (919) 558-9401; cpurkett@centralpinesnc.gov
+Cherokee | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Chowan | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Clay | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Cleveland | Adult Care Homes & Nursing Homes | Mandy Johnson; Office: (828) 351-2328; mjohnson@foothillsregion.org
+Columbus | Adult Care Homes | Jeff Brunsink; Cell: 910-444-8198; jbrunsink@capefearcog.org
+Columbus | Nursing Homes | Holli Blackwelder; Cell: 910-444-8485 hblackwelder@capefearcog.org
+Craven | Adult Care Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Craven | Nursing Homes | Lauren Latshaw; Office: (252) 638-3185 ext. 3010; llatshaw@eccog.org
+Cumberland | Adult Care Homes & Nursing Homes | Kareem Strong; Office: (910) 323-4191 ext. 25; kstrong@mccog.org
+Currituck | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Dare | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Davidson | Adult Care Homes & Nursing Homes | Beth Johnson; Office: (336) 904-0300; bjohnson@ptrc.org
+Davie | Adult Care Homes & Nursing Homes | Sonya Williams; Office: (336) 904-0300; swilliams@ptrc.org
+Duplin | Adult Care Homes & Nursing Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Durham | Adult Care Homes & Nursing Homes | Tracy Burton; Office: (919) 558-2714; tburton@centralpinesnc.gov
+Edgecombe | Adult Care Homes | Annetta Brown; Office: (252) 234-5962; abrown@ucpcog.org
+Edgecombe | Nursing Homes | Tyronda Whitaker; Office: (252) 234-5963; twhitaker@ucpcog.org
+Forsyth | Adult Care Homes & Nursing Homes | Beth Johnson; Office: (336) 904-0300; bjohnson@ptrc.org
+Franklin | Adult Care Homes & Nursing Homes | Kim Hawkins; Office: (252) 436-2050; khawkins@kerrtarcog.org
+Gaston | Adult Care Homes & Nursing Homes | Rochelle McIver; Office: (704) 348-2736; mciver@centralina.org
+Gates | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Graham | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Granville | Adult Care Homes & Nursing Homes | Kim Hawkins; Office: (252) 436-2050; khawkins@kerrtarcog.org
+Greene | Adult Care Homes & Nursing Homes | Lauren Latshaw; Office: (252) 638-3185 ext. 3010; llatshaw@eccog.org
+Guilford | Adult Care Homes & Nursing Homes | Sonya Williams; Office: (336) 904-0300; swilliams@ptrc.org
+Halifax | Adult Care Homes | Annetta Brown; Office: (252) 234-5962; abrown@ucpcog.org
+Halifax | Nursing Homes | Tyronda Whitaker; Office: (252) 234-5963; twhitaker@ucpcog.org
+Harnett | Adult Care Homes & Nursing Homes | Kareem Strong; Office: (910) 323-4191 ext. 25; kstrong@mccog.org
+Haywood | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Henderson | Adult Care Homes & Nursing Homes | Cori Search; Office: (828) 251-7433; cori@landofsky.org
+Hertford | Adult Care Homes & Nursing Homes | Laura Jett; Office: (252) 974-1838; ljett@mideastcom.org
+Hoke | Adult Care Homes & Nursing Homes | Markalya Foote; Office: (910) 775-9761; msf@lrcog.org
+Hyde | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Iredell | Adult Care Homes & Nursing Homes | Jeanette Mullies; Office: (704) 688-6504; jmullies@centralina.org
+Jackson | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Johnston | Adult Care Homes & Nursing Homes | Carolyn Pennington; Office: (919) 558-2703; cpennington@centralpinesnc.gov
+Jones | Adult Care Homes & Nursing Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Lee | Adult Care Homes | Charlene Purkett; Office: (919) 558-9401; cpurkett@centralpinesnc.gov
+Lee | Nursing Homes | Angela Woodard; Office: (919) 558-9404; awoodard@centralpinesnc.gov
+Lenoir | Adult Care Homes & Nursing Homes | Lauren Latshaw; Office: (252) 638-3185 ext. 3010; llatshaw@eccog.org
+Lincoln | Adult Care Homes & Nursing Homes | Jeanette Mullies; Office: (704) 688-6504; jmullies@centralina.org
+McDowell | Adult Care Homes & Nursing Homes | Mandy Johnson; Office: (828) 351-2328; mjohnson@foothillsregion.org
+Macon | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Madison | Adult Care Homes & Nursing Homes | Donna Thomason; Office: (828) 251-7439; donna@landofsky.org
+Martin | Adult Care Homes & Nursing Homes | Laura Jett; Office: (252) 974-1838; ljett@mideastcom.org
+Mecklenburg | Adult Care Homes | Kisha High; Office: (704) 688-6503; khigh@centralina.org
+Mecklenburg | Nursing Homes | Hillary Kaylor; Office: (704) 348-2724; hkaylor@centralina.org
+Mitchell | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Montgomery | Adult Care Homes & Nursing Homes | Adriene Carmicheal; Office: (336) 904-0300; acarmicheal@ptrc.org
+Moore | Adult Care Homes & Nursing Homes | Carolyn Pennington; Office: (919) 558-2703; cpennington@centralpinesnc.gov
+Nash | Adult Care Homes | Annetta Brown; Office: (252) 234-5962; abrown@ucpcog.org
+Nash | Nursing Homes | Tyronda Whitaker; Office: (252) 234-5963; twhitaker@ucpcog.org
+New Hanover | Adult Care Homes | Jeff Brunsink; Cell: 910-444-8198; jbrunsink@capefearcog.org
+New Hanover | Nursing Homes | Holli Blackwelder; Cell: 910-444-8485; hblackwelder@capefearcog.org
+Northampton | Adult Care Homes | Annetta Brown; Office: (252) 234-5962; abrown@ucpcog.org
+Northampton | Nursing Homes | Tyronda Whitaker; Office: (252) 234-5963; twhitaker@ucpcog.org
+Onslow | Adult Care Homes & Nursing Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Orange | Adult Care Homes & Nursing Homes | Charlene Purkett; Office: (919) 558-9401; cpurkett@centralpinesnc.gov
+Pamlico | Adult Care Homes & Nursing Homes | Angelia Pridgen; Office: (252) 638-3185 ext. 3007; apridgen@eccog.org
+Pasquotank | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Pender | Adult Care Homes & Nursing Homes | Holli Blackwelder; Cell: 910-444-8485; hblackwelder@capefearcog.org
+Perquimans | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Person | Adult Care Homes & Nursing Homes | Kim Hawkins; Office: (252) 436-2050; khawkins@kerrtarcog.org
+Pitt | Adult Care Homes & Nursing Homes | Laura Jett; Office: (252) 974-1838; ljett@mideastcom.org
+Polk | Adult Care Homes & Nursing Homes | Lori Simpson; Office: (828) 351-2326; lsimpson@foothillsregion.org
+Randolph | Adult Care Homes & Nursing Homes | Adriene Carmicheal; Office: (336) 904-0300; acarmicheal@ptrc.org
+Richmond | Adult Care Homes & Nursing Homes | Markalya Foote; Office: (910) 775-9761; msf@lrcog.org
+Robeson | Adult Care Homes & Nursing Homes | Markalya Foote; Office: (910) 775-9761; msf@lrcog.org
+Rockingham | Adult Care Homes & Nursing Homes | Sonya Williams; Office: (336) 904-0300; swilliams@ptrc.org
+Rowan | Adult Care Homes & Nursing Homes | Jeanette Mullies; Office: (704) 688-6504; jmullies@centralina.org
+Rutherford | Adult Care Homes & Nursing Homes | Mandy Johnson; Office: (828) 351-2328; mjohnson@foothillsregion.org
+Sampson | Adult Care Homes & Nursing Homes | Kareem Strong; Office: (910) 323-4191 ext. 25; kstrong@mccog.org
+Scotland | Adult Care Homes & Nursing Homes | Markalya Foote; Office: (910) 775-9761; msf@lrcog.org
+Stanly | Adult Care Homes & Nursing Homes | Rachel Kiel; Office: (704) 348-2739; rkiel@centralina.org
+Stokes | Adult Care Homes & Nursing Homes | Beth Johnson; Office: (336) 904-0300; bjohnson@ptrc.org
+Surry | Adult Care Homes & Nursing Homes | Beth Johnson; Office: (336) 904-0300; bjohnson@ptrc.org
+Swain | Adult Care Homes & Nursing Homes | Anna Franklin; Office: (828) 586-1962 ext. 223; anna@regiona.org
+Transylvania | Adult Care Homes & Nursing Homes | Donna Case; Office: (828) 251-7430; donnac@landofsky.org
+Tyrrell | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Union | Adult Care Homes & Nursing Homes | Rochelle McIver; Office: (704) 348-2736; rmciver@centralina.org
+Vance | Adult Care Homes & Nursing Homes | Kim Hawkins; Office: (252) 436-2050; khawkins@kerrtarcog.org
+Wake | Adult Care Homes | Autumn Cox; Office (919) 558-2719; acox@centralpinesnc.gov
+Wake | Nursing Homes | Angela Woodard; Office: (919) 558-9404; awoodard@centralpinesnc.gov
+Warren | Adult Care Homes & Nursing Homes | Kim Hawkins; Office: (252) 436-2050; khawkins@kerrtarcog.org
+Washington | Adult Care Homes & Nursing Homes | Melissa Hines; Office: (252) 404-7086; mhines@accog.org
+Watauga | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Wayne | Adult Care Homes & Nursing Homes | Lauren Latshaw; (252) 638-3185 ext. 3010; llatshaw@eccog.org
+Wilkes | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
+Wilson | Adult Care Homes | Annetta Brown; Office: (252) 234-5962; abrown@ucpcog.org
+Wilson | Nursing Homes | Tyronda Whitaker; Office: (252) 234-5963; twhitaker@ucpcog.org
+Yadkin | Adult Care Homes & Nursing Homes | Sonya Williams; Office: (336) 904-0300; swilliams@ptrc.org
+Yancey | Adult Care Homes & Nursing Homes | Stevie Welborn; Office: (828) 265-5434 ext. 126; swelborn@hccog.org
 
