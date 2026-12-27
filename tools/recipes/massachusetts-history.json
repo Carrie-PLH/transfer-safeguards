@@ -1,0 +1,62 @@
+{
+  "recipe_version": 1,
+  "state": "massachusetts-history",
+  "sources": [
+    {
+      "n": 1,
+      "title": "MassHealth Transmittal Letter NF-42 (March 2002), Nursing Facility Manual (Fair Hearing Rights) — cover letter",
+      "url": "https://www.mass.gov/doc/nf-42-fair-hearing-rights/download",
+      "source_date": "Transmittal Letter NF-42, March 2002; pages dated 04/01/02",
+      "transport": "curl",
+      "extractor": "pdftotext-layout",
+      "slice": {
+        "from": "TRANSMITTAL LETTER NF-42",
+        "to": "SUBCHAPTER NUMBER AND TITLE"
+      },
+      "filters": [],
+      "notes": "Recipe written 2026-12-27, supplement recipe for tools/packets/massachusetts-packet-history.txt (owner decision 12/27/2026 on the 456.704 cross-references). Transmittal Letter NF-42 is the 2002 letter that created the failure-to-readmit hearing right; its 456.703(B) has three paragraphs. Transport as for the other massachusetts recipes: plain curl with no user-agent option (a browser user-agent draws a 403), and mass.gov's edge answers bursts with a short 403, so capture the massachusetts recipes at least 30 seconds apart and re-run after a pause if a source fails."
+    },
+    {
+      "n": 2,
+      "title": "130 CMR 456.703 and 456.704 as transmitted by Transmittal Letter NF-42 (pages dated 04/01/02)",
+      "url": "https://www.mass.gov/doc/nf-42-fair-hearing-rights/download",
+      "source_date": "Transmittal Letter NF-42, pages dated 04/01/02",
+      "transport": "curl",
+      "extractor": "pdftotext-layout",
+      "slice": {
+        "from": "456.703: Time Frames for Submission of Requests for Fair Hearings (A) Appeals",
+        "to": "456.705: Scheduling by the Board of Hearings (A)"
+      },
+      "filters": [],
+      "notes": "Same PDF as source 1. Sliced from 456.703's body heading plus its first words (the contents list prints the heading with leader dots) to 456.705's body heading, exclusive."
+    },
+    {
+      "n": 3,
+      "title": "MassHealth Transmittal Letter NF-63 (September 2023), Nursing Facility Manual (Updates to 130 CMR 456.000: Long Term Care Services) — cover letter with its lists of new and obsolete pages",
+      "url": "https://www.mass.gov/doc/nf-63-updates-to-130-cmr-456000-long-term-care-services-0/download",
+      "source_date": "Transmittal Letter NF-63, September 2023; pages dated 10/01/23",
+      "transport": "curl",
+      "extractor": "pdftotext-layout",
+      "slice": {
+        "from": "Transmittal Letter NF-63 September 2023 TO:",
+        "to": "Subchapter Number and Title"
+      },
+      "filters": [],
+      "notes": "Recipe written 2026-12-27. Transmittal Letter NF-63 (September 2023, regulations effective October 1, 2023) is the letter that inserted the present 456.703(B)(2). The same letter is also posted as a Word file at the address without the trailing -0; this recipe uses the PDF. Transport note as for source 1."
+    },
+    {
+      "n": 4,
+      "title": "130 CMR 456.703 and 456.704 as transmitted by Transmittal Letter NF-63 (pages dated 10/01/23)",
+      "url": "https://www.mass.gov/doc/nf-63-updates-to-130-cmr-456000-long-term-care-services-0/download",
+      "source_date": "Transmittal Letter NF-63, pages dated 10/01/23",
+      "transport": "curl",
+      "extractor": "pdftotext-layout",
+      "slice": {
+        "from": "456.703: Time Frames for Submission of Requests for Fair Hearings (A) Appeals",
+        "to": "456.705: Scheduling by the Board of Hearings (A)"
+      },
+      "filters": [],
+      "notes": "Same PDF as source 3. Slice as for source 2."
+    }
+  ]
+}
