@@ -1178,7 +1178,20 @@ token) — see `tools/recipes/california.json` for the route and the addresses.
 Before recording a Westlaw CCR citation as capture-blocked, check whether the
 linking page's own GUID is simply out of date.
 
-## capture.py's HTML extractor reads hidden markup as document text — filed, not fixed here (2026-09-04)
+## capture.py's HTML extractor read hidden markup as document text — filed 2026-09-04, fixed 2026-09-05
+
+Fixed on 2026-09-05 in `78adf71` (FA-Q-20260904-08, closed the same day).
+`extract_html` now calls `strip_nonvisible_nodes` from `tools/capture-core.py`
+before it walks the tree, which drops comments and hidden elements. The
+capture tools in `sped-safeguards`, `Licensure Mobility` and `gathered work`
+make the same call (read in the code on 2026-12-28, not exercised against a
+live capture). The routine named below, `room-recourse-nightly-builds`, was
+archived on 2026-12-28; its instructions, with the rule against patching
+tools in a nightly pass, are in
+`field-assembly-standard/archived-routines/room-recourse-nightly-builds/SKILL.md`.
+
+The rest of this section is the account as written on 2026-09-04, while the
+defect was open.
 
 Found deepening California: `extract_html`'s custom walk tests only
 `isinstance(n, NavigableString)`, and bs4's `Comment` class is a subclass of
