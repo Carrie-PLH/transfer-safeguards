@@ -3183,3 +3183,54 @@ FA-D-20261130-01): kansas (last checked Dec 19, 2026), new-hampshire
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-27. No
 human review is claimed for this entry.
+
+## 2026-12-29 (scheduled nightly QC)
+
+Cursor stood at texas. texas: ATTENDED-ONLY — source 1 (the hhs.texas.gov
+PL2022-25 PDF) is marked attended, which classifies the whole page
+attended-only per FA-D-20261130-01; passed over, not counted toward the
+budget, no capture attempted. Took the next page instead.
+
+utah: CONFIRMED. All 12 recipe sources re-captured (recipe a2562eef23d6),
+zero fidelity failures. Retained — body changed (sources 3, 4, 6, 7: a
+few dozen whitespace-collapsed characters each, less text than the prior
+capture). Source headers identical except retrieved date; no new title,
+number or effective date — no replacement signal. Promoted.
+
+vermont: CONFIRMED. All 7 recipe sources re-captured (recipe 97fee5696430),
+zero fidelity failures. Retained — body changed, no header movement.
+Promoted.
+
+virginia: CONFIRMED. All 4 recipe sources re-captured (recipe c974353f8613),
+zero fidelity failures. Retained — body changed, no header movement.
+Promoted.
+
+washington: CONFIRMED. All 8 recipe sources re-captured (recipe
+92618e36b910), unchanged, zero fidelity failures. Retained and promoted.
+
+west-virginia: DRIFT. capture.py reported "SOURCE 4 failed: HTTP 404" for
+the Long-Term Care Ombudsman Program page
+(wvseniorservices.gov/StayingSafe/LongTermCareOmbudsmanProgram/tabid/81/Default.aspx).
+10 failures (5 quotations, 3 phones, 1 address, 1 hostname), all tracing
+to standing source 4 and nowhere else; sources 1, 2, 3 and 5 unchanged.
+Retained without promotion (hash 01f8a31322114e4d). Page and checked date
+untouched. Queue: FA-Q-20261229-02 opened (kind: drift).
+
+Checked dates updated to 2026-12-29 for utah, vermont, virginia,
+washington; pages re-rendered from Markdown; derived dates synced
+(sync-checked-dates.py: 8 date(s) corrected); state picker regenerated
+(51/51 published); STATUS.md rebuilt (baseline 51/51, full 50/51).
+
+Cursor advanced: texas (skipped) -> utah -> vermont -> virginia ->
+washington -> west-virginia -> wyoming (past west-virginia, the fifth
+page reviewed, regardless of result).
+
+Browser-read/attended-only pages due (last checked more than 7 days ago,
+per FA-D-20261130-01): kansas (last checked Dec 19, 2026), new-hampshire
+(last checked Nov 1, 2026), california (last checked Dec 15, 2026),
+hawaii (last checked Dec 15, 2026), texas (last checked Oct 8, 2026,
+attended-only), minnesota (last checked Dec 20, 2026). montana (Dec 22,
+2026) and south-dakota (Dec 27, 2026) are not yet due.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-29. No
+human review is claimed for this entry.
