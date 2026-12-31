@@ -199,15 +199,21 @@ DEFAULT_INDEX = "research/quote-index.jsonl"
 QID_RE = re.compile(r'data-quote-id="([^"]+)"|\[\[([a-z0-9-]+:[a-z]+:\d+)\]\]')
 QID_SHAPE = re.compile(r'^[a-z0-9-]+:[a-z]+:\d+$')
 
-# The separator class covers ASCII hyphen, period, whitespace, and the
-# Unicode dash variants a publisher's own typesetting can use in place of a
-# plain hyphen (U+2010 hyphen, U+2011 non-breaking hyphen, U+2012 figure
-# dash, U+2013 en dash) -- dbu.edu (Gathered Work) prints a phone number
-# with U+2011, and without it PHONE_RE.findall() finds no match at all, so
+# The separator class covers ASCII hyphen, period, whitespace, and U+2011
+# non-breaking hyphen -- dbu.edu (Gathered Work) prints a phone number with
+# U+2011, and without it PHONE_RE.findall() finds no match at all, so
 # canon_phone() never even sees it (FA-Q-20261231-01; ported portfolio-wide).
+# Deliberately NOT widened to U+2010 hyphen, U+2012 figure dash or U+2013 en
+# dash: a broader first attempt turned a statute-citation range joined by
+# an en dash into a false-positive phone match in a sibling repo
+# (sped-safeguards, "NRS 392.4646-392.4648"), caught by that repo's
+# check-all.py immediately after trying it. This repo's own citations (49
+# C.F.R., N.H. Admin. Rules He-P, etc.) carry the same risk even though
+# none has tripped it yet. U+2011 is specifically a non-breaking hyphen, a
+# typesetting choice for phone numbers, never a range dash.
 PHONE_RE = re.compile(
-    r'(?:\+?1[-.\s\u2010\u2011\u2012\u2013]?)?'
-    r'\(?\d{3}\)?[-.\s\u2010\u2011\u2012\u2013]\d{3}[-.\s\u2010\u2011\u2012\u2013]?\d{4}')
+    r'(?:\+?1[-.\s\u2011]?)?'
+    r'\(?\d{3}\)?[-.\s\u2011]\d{3}[-.\s\u2011]?\d{4}')
 EMAIL_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 
 # Postal addresses, added 2026-08-29. Phones, emails and hostnames were checked
@@ -1039,6 +1045,26 @@ def self_test():
         if check(nbh_page, pk_nbh, out=sink.append) != 0:
             failures.append('a phone number the source prints with a '
                             'non-breaking hyphen (U+2011) was not matched: '
+                            + '; '.join(sink))
+
+        # --- a statute-citation range using an EN DASH (U+2013), not a
+        # phone number, must never be read as one. A wider first attempt at
+        # the fix above (U+2010/U+2012/U+2013 all included) turned a
+        # citation range into a false-positive PHONE failure in a sibling
+        # repo (sped-safeguards); caught immediately, which is why the
+        # separator class is U+2011 only. ---
+        pk_range = os.path.join(d, 'packet-en-dash-range.txt')
+        open(pk_range, 'w', encoding='utf-8').write(
+            "SOURCE 1: Test Statute | https://statutes.example.gov/392 | "
+            "retrieved: 2026-01-01\n"
+            "A conference must be held (NRS 392.4646\u2013392.4648).\n")
+        range_page = os.path.join(d, 'en-dash-range.md')
+        open(range_page, 'w', encoding='utf-8').write(
+            'A conference must be held (NRS 392.4646\u2013392.4648).\n')
+        sink = []
+        if check(range_page, pk_range, out=sink.append) != 0:
+            failures.append('a statute-citation range joined by an en dash '
+                            'was misread as a phone number: '
                             + '; '.join(sink))
 
         if failures:
