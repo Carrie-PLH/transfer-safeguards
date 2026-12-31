@@ -1,0 +1,16 @@
+{
+ "entry": {
+  "file_count": 602,
+  "id": "2026-12-31T154526Z",
+  "manifest_file": "manifests/2026-12-31T154526Z.txt",
+  "manifest_sha256": "a08d3ad10c93d268f0e9a37bfe1fea093c14e3a7c73122767bdc3a0237a8dd43",
+  "note": "queue follow-up: new-hampshire, west-virginia, alabama",
+  "paths": [
+   "tools/packets"
+  ],
+  "prev_entry_sha256": "1b2b3a89ab735c8a00d8ee50ee78addb839b844ad15e7b832ab2bc85f1ba0799",
+  "repo": "transfer-safeguards",
+  "utc": "2026-12-31T15:45:26+00:00"
+ },
+ "entry_sha256": "aaf14d6f1b168081d684d79c3f7147e747e38818f5a35cdc0ddd15532068e594"
+}
