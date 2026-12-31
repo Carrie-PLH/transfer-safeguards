@@ -1,259 +1,19 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: alabama
-ASSEMBLED: 2026-12-10
+ASSEMBLED: 2026-12-31
 
 CAPTURE NOTES:
-- Captured by tools/capture.py from tools/recipes/alabama.json (recipe digest 8736087ebf91). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Captured by tools/capture.py from tools/recipes/alabama.json (recipe digest 08fbf51abe58). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
 - Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor pdftotext-layout; pages 21-25; filters none.
   The 2026-08-30 capture sliced this chapter by hand, from the heading SELECTING A NURSING HOME to the start of LONG TERM CARE INSURANCE. This recipe takes printed pages 21 to 25 instead, the range those two headings fall in, which is reproducible where a hand cut is not; the captured text is a superset of the standing one and contains it exactly. The page numbers, the text wrapped around the guide's inset illustrations, and the numbering of the rights list are the document's own.
 - SOURCE 2: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   The 2026-08-30 capture recorded that this page refused plain curl and was taken through a rendered fetch instead. Re-tested 2026-09-04: it answers curl with a pinned browser user-agent normally, so the source is recipe-driven rather than agent-fetched from here on. That is a fact about the host's behaviour today, checked rather than assumed. Re-tested 2026-11-14 (FA-Q-20261114-06): the host also served four plain curl requests in a row at 200 with no user-agent set, which is how alabama-complaints reads this same address. The pinned agent is kept here because changing it would move this recipe's digest for no gain; it is no longer known to be required. The department's email obfuscation left two placeholders in the standing capture; decode_cfemail in the shared reader resolves them (FA-Q-20260902-01, FA-Q-20260904-04).
+- SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  Added 2026-12-31. The Elder Rights Guide PDF (source 1) this page had cited for the Ombudsman program 302s to alabamapublichealth.gov/404page.html; this is the Department of Senior Services' own current Ombudsman program page, previously noted as pending in the source map ("the Department of Senior Services' own ombudsman page (a statewide telephone number beyond the Elder Rights Guide's 1-800-AGELINE)"). Its own alternate phone, 1-800-243-5463, is the Elder Rights Guide's 1-800-AGELINE spelled as digits (A-G-E-L-I-N-E on a phone keypad is 2-4-3-5-4-6-3); both name the same statewide line.
 
-SOURCE 1: Alabama Department of Senior Services, Elder Rights Guide for Older Alabamians — nursing home chapter (PDF, published on alabamapublichealth.gov) | https://www.alabamapublichealth.gov/homehealth/assets/elderrightsguide.pdf | source date: none stated on document | retrieved: 2026-12-10
-CHAPTER 4:
-LONG TERM CARE
-
-Nursing homes provide care to people who can’t be cared for at home or in the
-community. If you think that Medicare will have your costs covered should you need a
-nursing home stay, think again. If you have Medicare and are hospitalized for at least
-three days (not counting the day of discharge) and certified as needing skilled care,
-Medicare will pay all costs for up to 20 days in a skilled care facility. If you continue to
-be certified as needing skilled care, Medicare will pay part of the costs for up to another
-80 days, but you will be responsible for a daily co-payment. This co-pay is covered by
-some Medigap (Medicare Supplement) policies.
-
-Medicare will pay for a limited amount of home health care under certain conditions, but
-even the maximum available reimbursement is not enough to cover twenty-four hour
-care.
-
-
-SELECTING A NURSING HOME
-
-Before selecting a nursing home for you or a
-loved one, it’s important to understand the
-distinction between the types of nursing home
-care. A nursing home generally provides
-several levels of care—skilled nursing care,
-intermediate care and custodial care. Skilled
-nursing care is when you need skilled nursing
-or rehabilitation staff to manage, observe and
-evaluate your care. An example of skilled
-nursing care is when you need intravenous
-injections or physical therapy. A skilled
-nursing facility can be part of a nursing home
-or hospital. At the other end of the scale is
-custodial care. Custodial care is non-skilled
-personal care which helps with activities of
-daily living such as bathing, dressing, eating,
-getting in and out of a bed or chair, moving
-
-
-                                            -19-
-
-around and using the bathroom. In most cases, Medicare does not pay for custodial care.
-
-Nursing homes provide a wide range of personal care and health services. For most
-people, this care is generally to assist with support services such as dressing and bathing
-or assisting those with physical, emotional or mental problems.
-
-When selecting a nursing home, you must consider your medical and physical needs.
-Your family, friends and health care providers can help you decide what kind of care you
-need. You must also consider the costs of each nursing home and your financial resources
-including Long Term Care Insurance, Medicare and Medicaid, to be sure you find a
-nursing home you can afford. Additionally, you should try to find a nursing home located
-convenient to your friends and family because their visits will be important to you.
-
-It is important that you find the nursing home that best suits your needs. When inquiring
-about a specific nursing home, be sure to ask the right questions. Here are some
-important things to consider and questions to ask when you are visiting different nursing
-homes:
-
-                                        Licensure. Is the nursing home and administrator
-                                        licensed and is the license in danger of being
-                                        revoked, suspended, or not renewed?
-
-                                        Nursing/Physician Services. What level of care
-                                        is provided and is there a staff physician who
-                                        makes emergency calls?
-
-                                        Activities. Does the nursing home have a variety
-                                        of scheduled activities that may be of interest to
-                                        you?
-
-                                        Staffing. Is there enough staff available to assist
-                                        residents and do they respond in a timely manner
-                                        to a resident’s call for help?
-
-                                        Cleanliness. Is the nursing home clean and
-                                        pleasant and do the residents appear to be clean
-                                        and well groomed?
-
-                                      Cost. What is the cost of care in the nursing
-                                      home? What services are included in this price
-   and what additional costs will have to be paid?
-
-   Dietary service. Does the nursing home serve attractive, nutritious meals that are
-   planned by a Registered Dietician? Are special diets available?
-
-
-
-
-                                            -20-
-
-   Safety. Is there an adequate fire safety system that includes smoke and heat detectors
-   as well as sprinklers or approved fire resistant construction?
-
-   Privacy and Respect. Are the residents treated with respect and dignity and do they
-   have as much privacy as possible? Are the residents treated as adults and not
-   children?
-
-   Policies. What policies does the nursing home have about visiting hours, gifts of
-   food, etc.?
-
-
-PATIENT RIGHTS
-
-Residents of nursing homes have many rights under state and federal law. Under federal
-guidelines, each nursing facility must develop and implement written policies and
-procedures prohibiting mistreatment, neglect, or abuse of residents. Each facility must
-also ensure that all alleged violations of these policies are reported immediately to the
-facility administrator or other officials and must demonstrate that all alleged policy
-violations are thoroughly investigated.
-
-A resident in a nursing facility is entitled to receive verbal and written notice of the rights
-and services to which he or she is entitled. This notice must be given prior to or upon
-admission, and periodically throughout the resident’s stay, in a language the resident
-understands.
-
-A nursing home resident is entitled to the following:
-
-   1. The right to see family members, ombudsmen, or other resident advocates,
-      physicians, service providers and representatives of the state and federal
-      government.
-
-   2. The right to keep and use personal possessions and clothing unless doing so
-      would endanger health and safety.
-
-   3. The right to apply for and receive Medicare and Medicaid benefits and cannot be
-      asked to leave a home because they receive such benefits.
-
-   4. The right to receive the same treatment as other residents regardless of whether
-      they are private payers or Medicare or Medicaid recipients.
-
-   5. The right to keep clinical and personal records confidential.
-
-   6. The right to choose their own personal physician.
-
-   7. The right to be fully informed about their medical care.
-
-
-
-                                             -21-
-
-8. The right to obtain lists of services paid by Medicare and Medicaid benefits.
-
-9. The right to participate in the planning of care and treatment and to refuse
-   treatment.
-
-10. The right to be free from mental and physical abuse.
-
-11. The right to not be kept apart from other residents against their will.
-
-12. The right to not be tied down or given drugs to restrain when restraint is not
-    necessary to treat medical symptoms.
-
-13. The right to raise grievances and have them resolved in a timely manner.
-
-14. The right to participate in social, religious and community activities to the extent
-                                         that they do not interfere with the rights of other
-                                         residents.
-
-                                    15. The right to choose whether or not personal
-                                        funds are managed by the nursing home.
-
-                                    16. The right to privacy regarding medical
-                                        treatment, visits, communications and meetings
-                                        with family and resident groups.
-
-                                    17. The right to review medical records within 24
-                                        hours of making a request.
-
-                                    18. The right to review the most recent state
-                                        inspection report relating to the nursing home.
-
-19. The right to receive notice before their room or roommate is changed and the right
-    to refuse the transfer if the purpose is to move them from a Medicare bed to a
-    Medicaid bed or vice versa.
-
-20. The right to stay in the nursing home unless removal is necessary for the
-    resident’s welfare, the resident no longer requires services, the failure to pay after
-    reasonable notice, to prevent harm to others or the facility ceases to operate.
-
-21. The right to thirty days notice of a proposed transfer or discharge with the right to
-    appeal.
-
-22. The right to be informed by the nursing home of the length of time that a
-    resident’s bed will be held open for their return in the event they are transferred
-    for hospitalization or therapy, and the right to be readmitted as soon as the first
-
-
-
-
-                                         -22-
-
-       semi-private bed becomes available if returned after the expiration of the bedhold
-       period.
-
-
-
-LONG TERM CARE OMBUDSMAN
-
-The Alabama Department of Senior Services administers a Long Term Care Ombudsman
-program that provides services to protect individuals residing in nursing facilities,
-assisted living facilities, specialty care facilities and boarding homes. Ombudsmen are
-advocates for residents, or their friends and families, who work to protect the health,
-safety, welfare and rights of Alabama’s senior citizens. The Ombudsman’s job is to
-protect the rights of residents and ensure they receive fair treatment and quality care. Call
-1-800-AGELINE to reach your local Ombudsman.
-
-
-
-LONG TERM CARE INSURANCE
-
-Long term care insurance is commercial insurance. Like other private insurance the terms
-and costs vary among different companies. Long term care insurance usually pays a fixed
-amount per day for qualifying care. The periods of coverage may range from two years to
-life. There are many variables that affect the cost of
-premiums: length of the deductible period, period of
-coverage, amount of daily benefit, whether there is an
-automatic inflation factor built in, what kinds of care
-are covered, and others. It pays to shop around and
-seek the features you want.
-
-Do you need long term care insurance?
-
-There are several considerations you should keep in
-mind when you are considering purchasing long term
-care insurance. Women are more likely to need
-nursing home care than men and they are less likely
-to have the incomes and resources to pay for it.
-Married men are likely to be cared for by spouses,
-while women on average live longer—into ages at
-which disabling illnesses are common.
-
-Resources are also a consideration. If you are single with less than $50,000 in resources
-plus a home, or married with combined assets of less than $75,000 plus a home, the cost
-of long term care insurance may not be justified by the amount of resources to be
-protected.
-
-
-
-
-                                            -23-
-
-SOURCE 2: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: page states its own last-updated date | retrieved: 2026-12-10
+SOURCE 2: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: page states its own last-updated date | retrieved: 2026-12-31
 Skip to Main Content
 
 Alabama Public Health
@@ -714,4 +474,199 @@ Free Communication Assistance
 Alabama.gov
 
 Back To Top
+
+SOURCE 3: Alabama Department of Senior Services, Office of the State Long-Term Care Ombudsman Program | https://alabamaageline.gov/ombudsman/ | source date: none stated on the page | retrieved: 2026-12-31
+Skip to content
+
+Alabama Department of Senior Services
+
+AlabamaAgeline.gov - 1-800-AGE-LINE
+
+Home
+
+About ADSS
+
+About ADSS
+
+Advisory Board
+
+Commissioner
+
+Financial Overview
+
+Public Records
+Request
+
+Staff Listing
+
+News & Events
+
+Latest News
+
+Upcoming Events
+
+Senior Citizens HOF
+
+Silver-Haired Leg.
+
+Older Amers. Month
+
+Masters Games
+
+Virtual Meetings
+
+Programs
+
+ADRC
+
+Caregiver Assistance
+
+Disaster Preparedness
+
+Elder Abuse
+
+Elderly Nutrition
+
+SMP
+
+Insurance Counseling
+
+Legal Assistance
+
+Medicaid Waiver
+
+Ombudsman
+
+Personal Choices
+
+Prescription Help
+
+Senior Employment
+
+SILC
+
+Resources
+
+FAQs
+
+Public Records
+Request
+
+Publications
+
+State Plan on Aging
+
+Help & Services
+
+The Office of the State Long-Term Care Ombudsman Program
+
+The Office of the State Long-Term Care Ombudsman Program provides consumer protection advocacy services to individuals residing in long-term care facilities consisting of nursing homes, assisted living facilities, specialty care facilities, and boarding homes.
+
+Ombudsmen work to protect the health, safety, welfare, and rights of Alabama’s long-term care residents. Anyone can use an Ombudsman, including residents, residents’ family and friends, or employees of long-term care facilities.
+
+Ombudsmen work to:
+
+Resolve residents’ problems
+
+Protect residents’ rights
+
+Ensure residents receive fair treatment and quality care
+
+Investigate and resolve complaints
+
+Educate residents, family, and facility staff
+
+Provide information to the public
+
+Advocate to bring about changes at the local, state, and national levels to improve the lives of residents in long-term care facilities
+
+Long-Term Care Resident Rights
+
+Residents in a long-term care facility have the right to:
+
+Be treated with respect and dignity
+
+Be free from chemical and physical restraints
+
+Voice grievances without fear of retaliation
+
+Associate and communicate privately with any person of their choice
+
+Send and receive personal mail
+
+Have personal and medical records kept confidential
+
+Apply for state and federal assistance without discrimination
+
+Be fully informed prior to admission of their rights, services available, and all financial charges
+
+Be given advance notice of transfer or discharge
+
+Alabama Office of the State Long-Term Care Ombudsman Program
+
+Virginia Moore-Bell, Director
+
+334-242-5753
+
+Complaints may be filed in writing, by phone, or in person. Complainants do not have to give their name and all information is confidential.
+
+Links & Resources:
+
+www.alabamapublichealth.gov
+
+www.medicaid.alabama.gov
+
+www.dhr.alabama.gov
+
+www.adap.ua.edu
+
+www.theconsumervoice.org
+
+www.ltcombudsman.org
+
+www.acl.gov
+
+Search for:
+
+Latest News & Updates
+
+Medicare Open Enrollment Begins October 15 Through December 7
+October 1, 2026
+
+Class Of 2026 Inducted into Alabama Senior Citizens Hall Of Fame
+August 10, 2026
+
+Medicare Fraud Prevention Week Runs 6/1 to 6/5
+June 2, 2026
+
+May Proclaimed Older Americans Month
+May 14, 2026
+
+Follow Us
+
+Contact Us
+
+Email
+
+ageline@adss.alabama.gov
+
+Phone
+
+334-242-5743 or 1-800-243-5463
+
+Fax
+
+334-242-5594
+
+Address
+
+RSA Tower
+
+201 Monroe Street
+
+Suite 350
+
+Montgomery, AL 36104
+
+ Copyright © 2023 Alabama Department of Senior Services | Statements and Policies | Public Records Request
 

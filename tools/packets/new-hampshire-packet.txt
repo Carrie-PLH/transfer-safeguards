@@ -1,11 +1,11 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: new-hampshire
-ASSEMBLED: 2026-11-01
+ASSEMBLED: 2026-12-31
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/new-hampshire.json (recipe digest 55e50782350a). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
-- Capture code 477c3bd21497 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
 - SOURCE 1: transport curl; extractor html-text; scope body; filters none.
   gc.nh.gov (the General Court's RSA pages) is static HTML, curl-able with a browser user-agent (2026-09-22). Scope body: one section per page, and the page carries nothing but the title, chapter and section headings above the section text and its source note.
 - SOURCE 2: transport curl; extractor html-text; scope body; filters none.
@@ -25,7 +25,7 @@ CAPTURE NOTES:
 - SOURCE 9: transport curl; extractor pdftotext-layout; slice from 'Bed Days and Temporary Absences Bed days shall include' to 'Rate Setting and Payment Limitations for Atypical Nursing Care'; filters none.
   nhmmis.nh.gov serves the manual to plain curl, but its Incapsula bot-mitigation intermittently answers the same request with a ~200-byte text/html challenge (seen 2026-09-22: four challenged fetches about 08:45, then ten clean ones, then challenged on every fetch from about 09:05 to 09:15, then clean again by 09:48, across header sets and HTTP versions; 2026-09-22 queue entry FA-Q-20260922-01 recorded the challenge persisting across a cookie jar). A challenged fetch fails this source (pdftotext rejects it), it does not produce a short packet; re-run later, and if the challenge persists, obtain the PDF in an attended session and supply it with --supply-file and its SHA-256. The 41-page PDF is extracted with pdftotext -layout, as the hand capture was. Sliced from the 'Bed Days and Temporary Absences' heading to the next heading, as the hand capture was.
 
-SOURCE 1: RSA 151:21, Patients' Bill of Rights | https://gc.nh.gov/rsa/html/XI/151/151-21.htm | source date: none stated on the page (Source note lists amending sessions through 2025, 287:11, 12, eff. July 1, 2025) | retrieved: 2026-11-01
+SOURCE 1: RSA 151:21, Patients' Bill of Rights | https://gc.nh.gov/rsa/html/XI/151/151-21.htm | source date: none stated on the page (Source note lists amending sessions through 2025, 287:11, 12, eff. July 1, 2025) | retrieved: 2026-12-31
 TITLE XI
 
 HOSPITALS AND SANITARIA
@@ -212,7 +212,7 @@ XXIII. (a) In addition to the rights specified in paragraph XVIII, the patient s
 
 Source. 1981, 453:1. 1989, 43:1. 1990, 18:1-6; 140:2, XI. 1991, 365:10. 1992, 78:1. 1997, 108:6; 331:3-8. 1998, 199:2; 388:5, 6. 2001, 85:1, eff. Aug. 18, 2001. 2009, 252:1, eff. Sept. 14, 2009. 2013, 265:3, eff. Jan. 1, 2014. 2019, 332:6, eff. Oct. 15, 2019. 2020, 39:61, 62, eff. Jan. 1, 2021. 2022, 52:1, eff. May 20, 2022; 304:2, eff. July 1, 2022. 2025, 287:11, 12, eff. July 1, 2025.
 
-SOURCE 2: RSA 151:25, Temporary Absence | https://gc.nh.gov/rsa/html/XI/151/151-25.htm | source date: none stated on the page (Source note lists amending sessions through 2013, 265:8, eff. Jan. 1, 2014) | retrieved: 2026-11-01
+SOURCE 2: RSA 151:25, Temporary Absence | https://gc.nh.gov/rsa/html/XI/151/151-25.htm | source date: none stated on the page (Source note lists amending sessions through 2013, 265:8, eff. Jan. 1, 2014) | retrieved: 2026-12-31
 TITLE XI
 
 HOSPITALS AND SANITARIA
@@ -247,7 +247,7 @@ III. This section shall not apply to home health care providers.
 
 Source. 1981, 453:1. 1983, 274:10. 2001, 111:3, eff. Aug. 25, 2001. 2013, 265:8, eff. Jan. 1, 2014.
 
-SOURCE 3: RSA 151:26, Transfer or Discharge of Patients | https://gc.nh.gov/rsa/html/XI/151/151-26.htm | source date: none stated on the page (Source note lists amending sessions through 2013, 265:9, eff. Jan. 1, 2014) | retrieved: 2026-11-01
+SOURCE 3: RSA 151:26, Transfer or Discharge of Patients | https://gc.nh.gov/rsa/html/XI/151/151-26.htm | source date: none stated on the page (Source note lists amending sessions through 2013, 265:9, eff. Jan. 1, 2014) | retrieved: 2026-12-31
 TITLE XI
 
 HOSPITALS AND SANITARIA
@@ -354,16 +354,7 @@ VI. If the patient or his or her legal guardian wishes to have the patient reloc
 
 Source. 1981, 453:1. 1983, 274:10; 291:1, II. 1991, 365:12-14. 1993, 81:1. 1995, 310:182. 2001, 111:4, eff. Aug. 25, 2001. 2006, 153:2, 3, eff. July 21, 2006. 2009, 54:4, 5, eff. July 21, 2009. 2013, 265:9, eff. Jan. 1, 2014.
 
-SOURCE 4: Long-Term Care Ombudsman | https://www.dhhs.nh.gov/about-dhhs/long-term-care-ombudsman | source date: none stated on the page body; a linked document is dated 03/08/2022 | retrieved: 2026-11-01
-Main navigation
-OPEN MENU
-Home
-About DHHS
-Programs & Services
-Apply for Assistance
-Doing Business With DHHS
-Reports, Regulations & Statistics
-News & Events
+SOURCE 4: Long-Term Care Ombudsman | https://www.dhhs.nh.gov/about-dhhs/long-term-care-ombudsman | source date: none stated on the page body; a linked document is dated 03/08/2022 | retrieved: 2026-12-31
 Long-Term Care Ombudsman
 Information about the Long-Term Care Ombudsman and its role in investigating and resolving complaints or problems concerning residents of long-term health care facilities
 
@@ -388,63 +379,30 @@ Service gap assessment and recommendations for the development of programs and s
 Resources
 Become an Advocate - Join the Volunteer Force!
 
-Document Format: PDF
-Tags: Civil RightsElderlyCare
-Date: 03/08/2022
 RSA 161-F:12 - Long-Term Care Ombudsman
 
-Document Format: PDF
 Contact Information
 LONG-TERM CARE OMBUDSMAN (OLTC)
-Address:
-Brown Building129 Pleasant StreetConcordNH03301
+Address: Brown Building17 Ash StreetConcordNH03301
 Email Address: OLTCO@dhhs.nh.gov
 Phone: (603) 271-4375
 Alternate Phone: (800) 442-5640
 Fax: (603) 271-5574
-Escape Site
 
- Files with this icon are archived and will not be updated or changed. They were created before the Federal ADA Title 2 deadline of April 26, 2027. If you need an accommodation for any archived file, please contact the agency at dhhs.webteam@dhhs.nh.gov.
-
-SOURCE 5: Long-Term Care Ombudsman (OLTC) | https://www.dhhs.nh.gov/long-term-care-ombudsman-oltc | source date: none stated on the page | retrieved: 2026-11-01
-Main navigation
-OPEN MENU
-Home
-About DHHS
-Programs & Services
-Apply for Assistance
-Doing Business With DHHS
-Reports, Regulations & Statistics
-News & Events
+SOURCE 5: Long-Term Care Ombudsman (OLTC) | https://www.dhhs.nh.gov/long-term-care-ombudsman-oltc | source date: none stated on the page | retrieved: 2026-12-31
 Long-Term Care Ombudsman (OLTC)
-Address:
-Brown Building129 Pleasant StreetConcordNH03301
-Email Address:
-OLTCO@dhhs.nh.gov
-Office Phone:
-603-271-4375
-Alternate Phone:
-1-800-442-5640
-Fax:
-603-271-5574
-Escape Site
+Address: Brown Building17 Ash StreetConcordNH03301
+Email Address: OLTCO@dhhs.nh.gov
+Office Phone: 603-271-4375
+Alternate Phone: 1-800-442-5640
+Fax: 603-271-5574
 
-SOURCE 6: Administrative Appeals | https://www.dhhs.nh.gov/doing-business-dhhs/legal-services/administrative-appeals | source date: none stated on the page | retrieved: 2026-11-01
-Main navigation
-OPEN MENU
-Home
-About DHHS
-Programs & Services
-Apply for Assistance
-Doing Business With DHHS
-Reports, Regulations & Statistics
-News & Events
+SOURCE 6: Administrative Appeals | https://www.dhhs.nh.gov/doing-business-dhhs/legal-services/administrative-appeals | source date: none stated on the page | retrieved: 2026-12-31
 Administrative Appeals
 The Administrative Appeals Unit (AAU) is independent of DHHS Program Offices and Divisions, with a mission to conduct impartial hearings and render decisions in accordance with the requirements of NH Statutes and Administrative Rules.
 
 While administrative hearings are formal legal proceedings, they are conducted in an informal manner, allowing those who challenge a DHHS decision to tell their stories to an impartial hearing officer. These hearing officers review documentary evidence, hear testimony under oath from individuals, and issue written final DHHS legal decisions that may confirm or reverse the original determinations made by DHHS program offices.
 
-Find an Attorney
 DHHS Administrative Rules Chapter He-C 200
 
 Any individual or organization dissatisfied with any matter within the jurisdiction of DHHS may request an administrative appeal hearing.
@@ -460,7 +418,7 @@ Transfers of NHH patients to the Secure Psychiatric Unit; and
 Findings that place individuals on the DHHS central registry of child abuse and neglect.
 How to Start an Appeal
 
-Generally, an appeal request must be in writing. You can use the Appeal Request form  or just write a letter to the Department. Your request can be submitted in a few different ways:
+Generally, an appeal request must be in writing. You can use the Appeal Request form or just write a letter to the Department. Your request can be submitted in a few different ways:
 
 Dropped off or mailed to your local District Office;
 Mailed to the Administrative Appeals Unit; or
@@ -470,7 +428,7 @@ If you cannot complete the form or write a letter, you may start an appeal by te
 
 Be aware that there are time limits for filing an appeal. Generally, you must file an appeal within 30 days from the date on the Notice of Decision (90 days for SNAP). Carefully read your Notice of Decision for specific information to be sure of how long you have to file your appeal.
 
-Under certain circumstances, if you appeal an action within 15 days of the date on the Notice of Decision, you may be able to continue to receive benefits at the same level until a decision on your appeal is issued. If the appeal decision upholds the Department’s action, the continued benefits will have to be repaid.
+Under certain circumstances, if you appeal an action within 15 days of the date on the Notice of Decision, you may be able to continue to receive benefits at the same level until a decision on your appeal is issued. If the appeal decision upholds the Department's action, the continued benefits will have to be repaid.
 
 Get Help Preparing
 
@@ -478,7 +436,7 @@ You do not need an attorney, but you may want to have one to protect your intere
 
 How do I start an appeal?
 
-Generally, an appeal request must be in writing. You can use the Appeal Request form   or just write a letter to the Department. Your request can be submitted in a few different ways:
+Generally, an appeal request must be in writing. You can use the Appeal Request form or just write a letter to the Department. Your request can be submitted in a few different ways:
 
 Dropped off or mailed to your local District Office;
 Mailed to the Administrative Appeals Unit; or
@@ -490,7 +448,7 @@ Generally, you must file an appeal within 30 days from the date on the Notice of
 
 Can I continue to receive my benefits while my appeal is ongoing?
 
-Under certain circumstances, if you appeal the Notice of Decision within 15 days of the date it was issued, you can continue to receive your benefits while the appeal is ongoing. However, if the final decision of the appeal is in the Department’s favor, the benefits you received during the course of the appeal must be repaid to DHHS.
+Under certain circumstances, if you appeal the Notice of Decision within 15 days of the date it was issued, you can continue to receive your benefits while the appeal is ongoing. However, if the final decision of the appeal is in the Department's favor, the benefits you received during the course of the appeal must be repaid to DHHS.
 
 What are my rights as the party who asked for an appeal (Appellant)?
 
@@ -502,12 +460,12 @@ You will be given an opportunity to testify;
 You may bring witnesses and have them testify;
 You may introduce evidence to establish all pertinent facts and circumstances;
 You may present any relevant arguments without undue interference;
-You may cross-examine the other party’s witnesses; and
+You may cross-examine the other party's witnesses; and
 You may question or refute any testimony or evidence.
 
 Do I need an attorney?
 
-You do not need an attorney, however, you may want one to protect your interests and rights. The laws and rules are complicated, but do remain the same whether or not you have an attorney. Exceptions will not be made for self-represented parties.  If you want an attorney and cannot afford one, the organizations on the Legal Resources page may be able to assist you or provide a referral.
+You do not need an attorney, however, you may want one to protect your interests and rights. The laws and rules are complicated, but do remain the same whether or not you have an attorney. Exceptions will not be made for self-represented parties. If you want an attorney and cannot afford one, the organizations on the Legal Resources page may be able to assist you or provide a referral.
 
 Will DHHS pay for my attorney?
 
@@ -515,9 +473,9 @@ No, DHHS will not pay for you to have an attorney. You do not have the right to 
 
 Can I get help preparing for the hearing?
 
-DHHS cannot assist you in preparing for the hearing. Though you do not need an attorney to make an appeal, you may want one to protect your interests. You do not have the right to appointed counsel for a hearing and must pay for your own attorney.  If you want an attorney and cannot afford one, the organizations on the Legal Resources page may be able to assist you or provide a referral.
+DHHS cannot assist you in preparing for the hearing. Though you do not need an attorney to make an appeal, you may want one to protect your interests. You do not have the right to appointed counsel for a hearing and must pay for your own attorney. If you want an attorney and cannot afford one, the organizations on the Legal Resources page may be able to assist you or provide a referral.
 
-What are the “mandatory pre-hearing disclosure requirements” mentioned in the Notice of Hearing?
+What are the "mandatory pre-hearing disclosure requirements" mentioned in the Notice of Hearing?
 
 The law requires certain documents to be provided to the other party AND to the Administrative Appeals Unit at least 5 days before the hearing or pre-hearing conference.
 
@@ -527,7 +485,7 @@ Any stipulations (agreements between both parties) regarding the facts in this c
 
 How should my exhibits (documents) be identified?
 
-Each exhibit must be labeled “Appellant” and numbered. For example, your first exhibit will be labeled “Appellant 1,” the second will be “Appellant 2” and so on. Likewise, the DHHS exhibits shall be labeled using “DHHS.”
+Each exhibit must be labeled "Appellant" and numbered. For example, your first exhibit will be labeled "Appellant 1," the second will be "Appellant 2" and so on. Likewise, the DHHS exhibits shall be labeled using "DHHS."
 
 Am I allowed to contact the Hearings Officer about questions or concerns that I have?
 
@@ -541,7 +499,7 @@ What happens if I do not attend a scheduled hearing?
 
 If you do not attend the hearing and you have not been granted a continuance, your appeal will be dismissed automatically. Several people must prepare for the hearing and if a party does not attend, resources and time that could be spent on other cases are wasted. If you want to withdraw your appeal, you must notify the other parties and the Administrative Appeals Unit prior to the hearing. This notification should be in writing, but may be done by telephone if time is a factor.
 
-What is meant by “burden of proof” at a hearing?
+What is meant by "burden of proof" at a hearing?
 
 The burden of proof is the duty that is placed on one of the parties to initially produce evidence and testimony and to persuade the Hearings Office to find in their favor.
 
@@ -551,7 +509,7 @@ What opportunity will I have to present my case at the hearing?
 
 Once the hearing begins, the presiding officer may ask for opening statements. You are not required to make an opening statement, but if you do, it should be brief, no more than a minute or two. The opening statement is your opportunity to provide a brief overview of your position in the matter being addressed at the hearing.
 
-Next, the parties will take turns presenting evidence and testimony. Usually, the party with the burden of proof goes first. Whether you go first or not, the basic process will be the same. When it is your turn, you may call your witnesses one at a time. The Hearings Officer will swear them in and you may ask them questions. When you are finished questioning each witnesses, the other parties will have a chance to question or cross-examine your witness. All parties will be given the same opportunity to call witnesses, make statements, and cross-examine the other party’s witnesses. The Hearings Officer may ask questions of any witness or party at any time during the hearing.
+Next, the parties will take turns presenting evidence and testimony. Usually, the party with the burden of proof goes first. Whether you go first or not, the basic process will be the same. When it is your turn, you may call your witnesses one at a time. The Hearings Officer will swear them in and you may ask them questions. When you are finished questioning each witnesses, the other parties will have a chance to question or cross-examine your witness. All parties will be given the same opportunity to call witnesses, make statements, and cross-examine the other party's witnesses. The Hearings Officer may ask questions of any witness or party at any time during the hearing.
 
 When all testimony has been given, each party may make a closing argument. A closing argument should be brief (no more than 3 to 5 minutes) and should highlight and summarize the evidence that supports your position. You are not required to give a closing argument, and there is no penalty for not giving one.
 
@@ -577,17 +535,13 @@ No. The purpose of the document is to present some of the frequently asked quest
 
 Contact Information
 ADMINISTRATIVE APPEALS UNIT
-Address:
-Main Building105 Pleasant StreetConcordNH03301
+Address: Main Building26 Major Wheelock DriveConcordNH03301
 Email Address: dhhs.aau@dhhs.nh.gov
 Phone: (800) 852-3345
 Alternate Phone: (603) 271-4292
 Fax: (603) 271-8422
-Escape Site
 
- Files with this icon are archived and will not be updated or changed. They were created before the Federal ADA Title 2 deadline of April 26, 2027. If you need an accommodation for any archived file, please contact the agency at dhhs.webteam@dhhs.nh.gov.
-
-SOURCE 7: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 2, Provider Participation & Ongoing Responsibilities, p.2-1, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer throughout reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" (the document is internally inconsistent about its own date) | retrieved: 2026-11-01
+SOURCE 7: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 2, Provider Participation & Ongoing Responsibilities, p.2-1, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer throughout reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" (the document is internally inconsistent about its own date) | retrieved: 2026-12-31
 2. Provider Participation & Ongoing Responsibilities
 All Nursing Facilities (NF’s) and all hospitals containing swing beds shall be licensed pursuant to RSA
 151, be enrolled as New Hampshire Medicaid Program providers, and be certified by Medicare as a
@@ -620,7 +574,7 @@ from the facility. The change of status form is available on E-Studio.
 E-Studio is an on-line system that allows the secure exchange of data between DHHS and approved
 external parties.
 
-SOURCE 8: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 5, Service Authorizations and Utilization Review, p.5-2, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" | retrieved: 2026-11-01
+SOURCE 8: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 5, Service Authorizations and Utilization Review, p.5-2, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" | retrieved: 2026-12-31
 When, as a result of utilization review, the medical condition of a resident in a specific placement no
 longer meets the criteria specified in He-E 802.04 for the specific placement, a notice of the determination
 and the right to request an appeal shall be sent to the resident and the nursing facility, pursuant to He-E
@@ -628,7 +582,7 @@ and the right to request an appeal shall be sent to the resident and the nursing
 
 If BEAS approves a continued stay, BEAS sends a Notice of Eligibility to the facility.
 
-SOURCE 9: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 10, Payment Policies, "Bed Days and Temporary Absences," p.10-1/10-2, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" | retrieved: 2026-11-01
+SOURCE 9: NH Medicaid Nursing Facilities and Swing Bed Hospitals Provider Manual, Volume II — Section 10, Payment Policies, "Bed Days and Temporary Absences," p.10-1/10-2, excerpt | https://nhmmis.nh.gov/portals/wps/wcm/connect/07669c79-1c8c-4fae-b94e-5a367379f968/NH+Medicaid+Final++Nursing+Facility+Manual+7-14-2020.pdf?MOD=AJPERES&CVID=ninzmzW | source date: cover page reads "September, 2020"; the running page footer reads "NH Medicaid Nursing Facilities and Swing Bed Hospitals – December 2017" | retrieved: 2026-12-31
 Bed Days and Temporary Absences
 Bed days shall include the day of admission, but not the day of discharge. If admission and discharge
 occur on the same day, one bed day shall be allowed.

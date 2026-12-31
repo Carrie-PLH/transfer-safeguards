@@ -11,7 +11,7 @@ the state's own published translation only.
 
 | State | Baseline | Full page | Spanish | Sources last checked |
 |---|:---:|:---:|:---:|---|
-| [Alabama](site/states/alabama.html) | [x] | [x] | [ ] | Dec 10, 2026 |
+| [Alabama](site/states/alabama.html) | [x] | [x] | [ ] | Dec 31, 2026 |
 | [Alaska](site/states/alaska.html) | [x] | [x] | [ ] | Dec 31, 2026 |
 | [Arizona](site/states/arizona.html) | [x] | [x] | [ ] | Dec 31, 2026 |
 | [Arkansas](site/states/arkansas.html) | [x] | [x] | [ ] | Dec 31, 2026 |
@@ -40,7 +40,7 @@ the state's own published translation only.
 | [Montana](site/states/montana.html) | [x] | [x] | [ ] | Dec 22, 2026 |
 | [Nebraska](site/states/nebraska.html) | [x] | [x] | [ ] | Dec 22, 2026 |
 | [Nevada](site/states/nevada.html) | [x] | [x] | [ ] | Dec 24, 2026 |
-| [New Hampshire](site/states/new-hampshire.html) | [x] | [x] | [ ] | Nov 1, 2026 |
+| [New Hampshire](site/states/new-hampshire.html) | [x] | [x] | [ ] | Dec 31, 2026 |
 | [New Jersey](site/states/new-jersey.html) | [x] | [x] | [ ] | Dec 24, 2026 |
 | [New Mexico](site/states/new-mexico.html) | [x] | [x] | [ ] | Nov 29, 2026 |
 | [New York](site/states/new-york.html) | [x] | [x] | [ ] | Dec 24, 2026 |
@@ -59,6 +59,6 @@ the state's own published translation only.
 | [Vermont](site/states/vermont.html) | [x] | [x] | [ ] | Dec 29, 2026 |
 | [Virginia](site/states/virginia.html) | [x] | [x] | [ ] | Dec 29, 2026 |
 | [Washington](site/states/washington.html) | [x] | [x] | [ ] | Dec 29, 2026 |
-| [West Virginia](site/states/west-virginia.html) | [x] | [x] | [ ] | Dec 10, 2026 |
+| [West Virginia](site/states/west-virginia.html) | [x] | [x] | [ ] | Dec 31, 2026 |
 | [Wisconsin](site/states/wisconsin.html) | [x] | [x] | [ ] | Dec 10, 2026 |
 | [Wyoming](site/states/wyoming.html) | [x] | [x] | [ ] | Dec 31, 2026 |

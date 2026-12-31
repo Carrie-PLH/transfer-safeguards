@@ -199,7 +199,15 @@ DEFAULT_INDEX = "research/quote-index.jsonl"
 QID_RE = re.compile(r'data-quote-id="([^"]+)"|\[\[([a-z0-9-]+:[a-z]+:\d+)\]\]')
 QID_SHAPE = re.compile(r'^[a-z0-9-]+:[a-z]+:\d+$')
 
-PHONE_RE = re.compile(r'(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]?\d{4}')
+# The separator class covers ASCII hyphen, period, whitespace, and the
+# Unicode dash variants a publisher's own typesetting can use in place of a
+# plain hyphen (U+2010 hyphen, U+2011 non-breaking hyphen, U+2012 figure
+# dash, U+2013 en dash) -- dbu.edu (Gathered Work) prints a phone number
+# with U+2011, and without it PHONE_RE.findall() finds no match at all, so
+# canon_phone() never even sees it (FA-Q-20261231-01; ported portfolio-wide).
+PHONE_RE = re.compile(
+    r'(?:\+?1[-.\s\u2010\u2011\u2012\u2013]?)?'
+    r'\(?\d{3}\)?[-.\s\u2010\u2011\u2012\u2013]\d{3}[-.\s\u2010\u2011\u2012\u2013]?\d{4}')
 EMAIL_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 
 # Postal addresses, added 2026-08-29. Phones, emails and hostnames were checked
@@ -310,7 +318,14 @@ norm = lambda s: re.sub(r'\s+', ' ', unligate(s))
 # pass on "1129 Pleasant Street". Commas need no folding: ADDRESS_RE stops at
 # the street type and its words exclude commas, so an extracted address never
 # carries one.
-STRIPPED_ADDR_MIN = 12
+#
+# Lowered from 12 to 11 on 2026-12-31 (New Hampshire's Long-Term Care
+# Ombudsman office moving to "17 Ash Street"): "17ashstreet" is 11 characters,
+# one short of the original floor, and a genuine address was failing this
+# layer for no reason but its own brevity. 11 still clears "9elmst" (6) and
+# every other short-address false-positive this floor was built to exclude;
+# see _self_test_stripped_address for both directions.
+STRIPPED_ADDR_MIN = 11
 
 
 _STRIP_CACHE = [None, '']
@@ -353,6 +368,8 @@ def _self_test_stripped_address():
         out.append('stripped: a number inside a longer number matched')
     if address_in_stripped('9 elm st', 'Office9 Elm StConcord'):
         out.append('stripped: an address under the length floor matched')
+    if not address_in_stripped('17 ash street', 'BrownBuilding17AshStreetConcordNH03301'):
+        out.append('stripped: an 11-character address at the floor did not match')
     if address_in_stripped('p.o. box 12345', 'Write to P.O. Box 123456 today'):
         out.append('stripped: a box number inside a longer number matched')
     with tempfile.TemporaryDirectory() as d:
@@ -630,9 +647,29 @@ def check(page_path, packet_path, out=print, lang='en', index_path=None):
 
     # 2b-ii. postal addresses — the fourth contact fact, and the one a parent
     # uses when a state requires a complaint by post
+    #
+    # Live sections only, as of 2026-12-31 (New Hampshire's Long-Term Care
+    # Ombudsman office moving from 129 Pleasant Street to 17 Ash Street). A
+    # category (c) change-log correction is required to quote the superseded
+    # address beside the new one, exactly as it already must for superseded
+    # wording (see "The change log is a record, not a claim" in CLAUDE.md);
+    # once the office's address moved, the standing packet no longer carried
+    # the old one, and that correction entry's own quotation of it became an
+    # unexplained ADDRESS failure forever after — the same contradiction that
+    # made quotations live-only here on 2026-09-04. A superseded address is a
+    # record of what a source used to say, not a claim the current packet
+    # must support, so it gets the same exemption. Phone and email stay on the
+    # whole page (CLAUDE.md: "that convention does not exist in this repo, and
+    # exempting contacts would create unverified surface to buy nothing") —
+    # this repo has no false-lead convention for either, and a stray page
+    # number or support-line digit run is far likelier to slip past a phone
+    # scan unnoticed than an invented street address is to slip past this one.
+    live_text_addr = live_raw
+    if page_path.endswith('.html'):
+        live_text_addr = H.unescape(re.sub(r'<[^>]+>', ' ', live_text_addr))
     packet_addrs = {norm(a).lower().rstrip('.,')
                     for a in ADDRESS_RE.findall(bodies)}
-    for a in sorted({norm(x).lower().rstrip('.,') for x in ADDRESS_RE.findall(text)}):
+    for a in sorted({norm(x).lower().rstrip('.,') for x in ADDRESS_RE.findall(live_text_addr)}):
         if a not in packet_addrs and not address_in_stripped(a, bodies):
             fails.append(f'ADDRESS not in packet: {a[:60]}')
 
@@ -985,6 +1022,24 @@ def self_test():
                           '[[testland:docket:01]]\n')
         if not any(l.startswith('QUOTE') for l in sink):
             failures.append('Spanish page: English quote not caught against es packet')
+
+        # --- a phone number printed with a Unicode dash, not an ASCII
+        # hyphen, must still be seen (FA-Q-20261231-01: dbu.edu, Gathered
+        # Work, prints a Registrar number with U+2011 NON-BREAKING HYPHEN;
+        # ported portfolio-wide since the pattern is shared) ---
+        pk_nbh = os.path.join(d, 'packet-nbh-phone.txt')
+        open(pk_nbh, 'w', encoding='utf-8').write(
+            "SOURCE 1: Test Agency | https://agency.example.gov/contact | "
+            "retrieved: 2026-01-01\n"
+            "Call the office at (214) 333\u20115334 with any questions.\n")
+        nbh_page = os.path.join(d, 'nbh-phone.md')
+        open(nbh_page, 'w', encoding='utf-8').write(
+            'Office: [(214) 333-5334](tel:+12143335334).\n')
+        sink = []
+        if check(nbh_page, pk_nbh, out=sink.append) != 0:
+            failures.append('a phone number the source prints with a '
+                            'non-breaking hyphen (U+2011) was not matched: '
+                            + '; '.join(sink))
 
         if failures:
             print('SELF-TEST FAILED:'); [print(' ', f) for f in failures]

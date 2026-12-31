@@ -4,27 +4,48 @@
   "sources": [
     {
       "n": 1,
-      "title": "Alabama Department of Senior Services, Elder Rights Guide for Older Alabamians — nursing home chapter (PDF, published on alabamapublichealth.gov)",
+      "title": "Alabama Department of Senior Services, Elder Rights Guide for Older Alabamians \u2014 nursing home chapter (PDF, published on alabamapublichealth.gov)",
       "url": "https://www.alabamapublichealth.gov/homehealth/assets/elderrightsguide.pdf",
       "source_date": "none stated on document",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "pdftotext-layout",
-      "pages": [21, 25],
+      "pages": [
+        21,
+        25
+      ],
       "filters": [],
       "notes": "The 2026-08-30 capture sliced this chapter by hand, from the heading SELECTING A NURSING HOME to the start of LONG TERM CARE INSURANCE. This recipe takes printed pages 21 to 25 instead, the range those two headings fall in, which is reproducible where a hand cut is not; the captured text is a superset of the standing one and contains it exactly. The page numbers, the text wrapped around the guide's inset illustrations, and the numbering of the rights list are the document's own."
     },
     {
       "n": 2,
-      "title": "Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints",
+      "title": "Alabama Department of Public Health, Bureau of Health Provider Standards \u2014 Filing Complaints",
       "url": "https://www.alabamapublichealth.gov/providerstandards/complaints.html",
       "source_date": "page states its own last-updated date",
       "transport": "curl",
       "user_agent": "browser",
       "extractor": "html-text",
       "scope": "body",
-      "filters": ["trim-lines", "collapse-blank-runs"],
+      "filters": [
+        "trim-lines",
+        "collapse-blank-runs"
+      ],
       "notes": "The 2026-08-30 capture recorded that this page refused plain curl and was taken through a rendered fetch instead. Re-tested 2026-09-04: it answers curl with a pinned browser user-agent normally, so the source is recipe-driven rather than agent-fetched from here on. That is a fact about the host's behaviour today, checked rather than assumed. Re-tested 2026-11-14 (FA-Q-20261114-06): the host also served four plain curl requests in a row at 200 with no user-agent set, which is how alabama-complaints reads this same address. The pinned agent is kept here because changing it would move this recipe's digest for no gain; it is no longer known to be required. The department's email obfuscation left two placeholders in the standing capture; decode_cfemail in the shared reader resolves them (FA-Q-20260902-01, FA-Q-20260904-04)."
+    },
+    {
+      "n": 3,
+      "title": "Alabama Department of Senior Services, Office of the State Long-Term Care Ombudsman Program",
+      "url": "https://alabamaageline.gov/ombudsman/",
+      "source_date": "none stated on the page",
+      "transport": "curl",
+      "user_agent": "browser",
+      "extractor": "html-text",
+      "scope": "body",
+      "filters": [
+        "trim-lines",
+        "collapse-blank-runs"
+      ],
+      "notes": "Added 2026-12-31. The Elder Rights Guide PDF (source 1) this page had cited for the Ombudsman program 302s to alabamapublichealth.gov/404page.html; this is the Department of Senior Services' own current Ombudsman program page, previously noted as pending in the source map (\"the Department of Senior Services' own ombudsman page (a statewide telephone number beyond the Elder Rights Guide's 1-800-AGELINE)\"). Its own alternate phone, 1-800-243-5463, is the Elder Rights Guide's 1-800-AGELINE spelled as digits (A-G-E-L-I-N-E on a phone keypad is 2-4-3-5-4-6-3); both name the same statewide line."
     }
   ]
 }

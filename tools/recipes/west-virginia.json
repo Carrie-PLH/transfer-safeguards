@@ -4,7 +4,7 @@
   "sources": [
     {
       "n": 1,
-      "title": "64 CSR 13, Nursing Home Licensure Rule — section 4.13, transfer and discharge",
+      "title": "64 CSR 13, Nursing Home Licensure Rule \u2014 section 4.13, transfer and discharge",
       "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=8271&Format=WORD",
       "source_date": "none stated in the captured span",
       "transport": "curl",
@@ -18,7 +18,7 @@
     },
     {
       "n": 2,
-      "title": "64 CSR 13, Nursing Home Licensure Rule — definitions, excerpt",
+      "title": "64 CSR 13, Nursing Home Licensure Rule \u2014 definitions, excerpt",
       "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=8271&Format=WORD",
       "source_date": "none stated in the captured span",
       "transport": "curl",
@@ -32,7 +32,7 @@
     },
     {
       "n": 3,
-      "title": "64 CSR 13, Nursing Home Licensure Rule — opening",
+      "title": "64 CSR 13, Nursing Home Licensure Rule \u2014 opening",
       "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=8271&Format=WORD",
       "source_date": "none stated in the captured span",
       "transport": "curl",
@@ -47,7 +47,7 @@
     {
       "n": 4,
       "title": "Long-Term Care Ombudsman Program",
-      "url": "http://www.wvseniorservices.gov/StayingSafe/LongTermCareOmbudsmanProgram/tabid/81/Default.aspx",
+      "url": "https://wvseniorservices.gov/long-term-care-ombudsman.html",
       "source_date": "Updated 3/25/24",
       "transport": "curl",
       "user_agent": "browser",
@@ -55,13 +55,13 @@
       "scope": "body",
       "slice": {
         "from": "Long-Term Care Ombudsman Program The country's",
-        "to": "Navigation Areas"
+        "to": "Copyright \u00a9 2026 West Virginia Bureau"
       },
-      "notes": "tabid/81/Default.aspx (DotNetNuke). body scope alone pulls the full page chrome (repeated nav menu, footer) around the article; this slice narrows to the article plus the Bureau's mailing/location address block, phone, fax and hours that follow it, cutting before the page's second full nav-menu dump (headed 'Navigation Areas'). tools/propose-slice.py's own auto-proposed to-anchor and occurrence (occurrence 3 of a different, longer needle) did not reproduce under a direct capture.py run -- only one occurrence existed after the from-anchor -- so this anchor was chosen by hand after inspecting the extraction directly; the standing hand-cut packet's own source 4 body runs further, into the nav menu, and is truncated mid-word, which this slice does not try to reproduce. Curl over plain http, as the standing packet's capture notes record; https also resolves but was not tested against this recipe."
+      "notes": "tabid/81/Default.aspx (DotNetNuke). body scope alone pulls the full page chrome (repeated nav menu, footer) around the article; this slice narrows to the article plus the Bureau's mailing/location address block, phone, fax and hours that follow it, cutting before the footer's copyright/privacy links. tools/propose-slice.py's own auto-proposed to-anchor and occurrence (occurrence 3 of a different, longer needle) did not reproduce under a direct capture.py run -- only one occurrence existed after the from-anchor -- so this anchor was chosen by hand after inspecting the extraction directly; the standing hand-cut packet's own source 4 body runs further, into the nav menu, and is truncated mid-word, which this slice does not try to reproduce. Curl over plain http, as the standing packet's capture notes record; https also resolves but was not tested against this recipe. URL updated 2026-12-31: the old tabid-81 Default.aspx address 404s; the Bureau of Senior Services rebuilt its site on a new CMS and republished the same page (still dated Updated 3/25/24) at this address. Content unchanged: mailing address, phone numbers and the ombudsman-employment sentence all verified identical."
     },
     {
       "n": 5,
-      "title": "BMS Provider Manual, Chapter 514 Nursing Facility Services — transfer/discharge policy and bed reservation",
+      "title": "BMS Provider Manual, Chapter 514 Nursing Facility Services \u2014 transfer/discharge policy and bed reservation",
       "url": "https://bms.wv.gov/media/40026/download?inline=",
       "source_date": "Effective: 10/1/2024",
       "transport": "curl",
