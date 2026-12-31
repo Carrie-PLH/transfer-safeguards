@@ -41,6 +41,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://roomandrecourse.com/states/alabama/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://roomandrecourse.com/states/alaska/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
@@ -181,6 +186,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://roomandrecourse.com/states/new-hampshire/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://roomandrecourse.com/states/new-jersey/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
@@ -268,6 +278,11 @@
   <url>
     <loc>https://roomandrecourse.com/states/washington/</loc>
     <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://roomandrecourse.com/states/west-virginia/</loc>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
