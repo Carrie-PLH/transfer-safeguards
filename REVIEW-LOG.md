@@ -3234,3 +3234,49 @@ attended-only), minnesota (last checked Dec 20, 2026). montana (Dec 22,
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-29. No
 human review is claimed for this entry.
+
+## 2026-12-31 (scheduled nightly QC)
+
+wyoming: CONFIRMED. All 7 recipe sources re-captured (recipe 22f532dbc2fe),
+unchanged, zero fidelity failures. Retained and promoted.
+
+alabama: DRIFT. Source 1 (Alabama Department of Senior Services, Elder
+Rights Guide for Older Alabamians, elderrightsguide.pdf) now 302-redirects
+to alabamapublichealth.gov/404page.html, confirmed with two transports
+(curl -L and a full Chrome user-agent). 3 new failures on top of this
+page's existing, unrelated 62-failure baseline (STATUS.md's "full" column
+has been unchecked for Alabama since before this pass; diffed explicitly
+to isolate what is new). The three new failures are the Ombudsman program
+description and its 1-800-AGELINE number, all tracing to source 1. Source
+2 unchanged. Retained without promotion (hash 67b0dd6e7e5c1745). Page and
+checked date untouched. Queue: FA-Q-20261231-06 opened (kind: drift).
+
+alaska: CONFIRMED. All 8 recipe sources re-captured (recipe bd40de4590dd),
+zero fidelity failures. Retained — body changed, no header movement.
+Promoted.
+
+arizona: CONFIRMED. All 5 recipe sources re-captured (recipe 4bee96ede9a5),
+unchanged, zero fidelity failures. Retained and promoted.
+
+arkansas: CONFIRMED. All 4 recipe sources re-captured (recipe
+6b3471c34a8f), checked with its two supplements (arkansas-packet-dhs.txt,
+arkansas-packet-medicaid.txt) in the evidence set, zero fidelity failures.
+Retained — body changed, no header movement. Promoted.
+
+Checked dates updated to 2026-12-31 for wyoming, alaska, arizona, arkansas;
+pages re-rendered from Markdown; derived dates synced
+(sync-checked-dates.py: 8 date(s) corrected); STATUS.md rebuilt (baseline
+51/51, full 50/51 — Alabama unchanged, pre-existing).
+
+Cursor advanced: wyoming -> alabama -> alaska -> arizona -> arkansas ->
+california (past arkansas, the fifth page reviewed, regardless of result).
+
+Browser-read/attended-only pages due (last checked more than 7 days ago,
+per FA-D-20261130-01): california (Dec 15, 2026, attended-only), hawaii
+(Dec 15, 2026, attended-only), kansas (Dec 19, 2026), minnesota (Dec 20,
+2026), montana (Dec 22, 2026), new-hampshire (Nov 1, 2026), texas (Oct 8,
+2026, attended-only). south-dakota (Dec 27, 2026) is not yet due. None of
+the three fell in this pass's selected batch.
+
+Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-31. No
+human review is claimed for this entry.

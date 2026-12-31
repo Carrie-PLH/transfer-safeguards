@@ -1,0 +1,475 @@
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
+
+STATE: alabama
+ASSEMBLED: 2026-12-31
+
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/alabama.json (recipe digest 8736087ebf91). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- SOURCE 1: transport curl; extractor pdftotext-layout; pages 21-25; filters none.
+  The 2026-08-30 capture sliced this chapter by hand, from the heading SELECTING A NURSING HOME to the start of LONG TERM CARE INSURANCE. This recipe takes printed pages 21 to 25 instead, the range those two headings fall in, which is reproducible where a hand cut is not; the captured text is a superset of the standing one and contains it exactly. The page numbers, the text wrapped around the guide's inset illustrations, and the numbering of the rights list are the document's own.
+- SOURCE 2: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  The 2026-08-30 capture recorded that this page refused plain curl and was taken through a rendered fetch instead. Re-tested 2026-09-04: it answers curl with a pinned browser user-agent normally, so the source is recipe-driven rather than agent-fetched from here on. That is a fact about the host's behaviour today, checked rather than assumed. Re-tested 2026-11-14 (FA-Q-20261114-06): the host also served four plain curl requests in a row at 200 with no user-agent set, which is how alabama-complaints reads this same address. The pinned agent is kept here because changing it would move this recipe's digest for no gain; it is no longer known to be required. The department's email obfuscation left two placeholders in the standing capture; decode_cfemail in the shared reader resolves them (FA-Q-20260902-01, FA-Q-20260904-04).
+
+SOURCE 2: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: page states its own last-updated date | retrieved: 2026-12-31
+Skip to Main Content
+
+Alabama Public Health
+
+Healthy People. Healthy Communities. Healthy Alabama.
+
+Login
+
+Locations
+
+Careers
+
+Contact
+
+Login
+
+Locations
+
+Careers
+
+Contact
+
+Who We Are
+
+What We Do
+
+Who We Serve
+
+A-Z
+
+Search
+
+Who We Are
+
+What We Do
+
+Who We Serve
+
+A-Z
+
+Search
+
+Menu
+
+Back
+
+Who We Are
+
+What We Do
+
+Who We Serve
+
+A-Z Index
+
+Login
+
+Locations
+
+Careers
+
+Contact
+
+About Us
+
+Strategic Plan
+
+Administration
+
+Health Departments
+
+Silent Guardians of Health
+
+View All
+
+ Newsroom
+
+Organizational Chart
+
+Annual Report
+
+Guides to Services
+
+Alabama's Health
+
+View All
+
+Quick Links
+
+Login Portal
+
+Calendar
+
+Certificates, Licenses, & Permits
+
+Laws and Regulations
+
+Help/FAQ
+
+ Contact Us
+
+Free Communication Assistance
+
+Careers at ADPH
+
+Job Recruiters
+
+Clinical and Other Direct Services
+
+Family Planning
+
+Nursing Division
+
+WIC
+
+Worksite Wellness
+
+Vital Records
+
+View All
+
+Disease Prevention & Control
+
+Clinical Laboratories
+
+HIV/AIDS
+
+Immunization
+
+Infectious Diseases & Outbreaks
+
+Sexually Transmitted Diseases
+
+View All
+
+ Environmental Services
+
+Food, Milk and Lodging
+
+Indoor Lead/Asbestos/Air Pollution
+
+Onsite Sewage
+
+View All
+
+Preventative and Other Services
+
+ALL Babies
+
+ALL Kids
+
+Rural Health
+
+Tobacco Prevention & Control
+
+Women's Health
+
+View All
+
+Population Health Services
+
+Cancer Registry (ASCR)
+
+Center for Health Statistics
+
+Emergency Preparedness
+
+Injury Prevention
+
+View All
+
+Regulation, Licensure, and Training
+
+ALPHTN
+
+Emergency Medical Services (EMS)
+
+Health Care Facilities
+
+Pharmacy
+
+Radiation Control
+
+View All
+
+ Women
+
+Breast & Cervical Cancer
+
+Family Planning
+
+Perinatal Health
+
+Plan First
+
+WIC
+
+View All
+
+ Children
+
+ALL Babies
+
+ALL Kids
+
+Newborn Screening
+
+Oral Health
+
+View All
+
+Health Professionals
+
+EMS
+
+Lead Contractors
+
+Laboratories
+
+Pharmacists
+
+Radiographers
+
+Others
+
+Healthcare Facilities
+
+Men
+
+Seniors
+
+Teens
+
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+
+Having trouble finding what you are looking for? Use our A to Z Index or Contact Us.
+
+Close Search
+
+ Bureau of Health Provider Standards
+
+Home
+
+Health Provider Standards
+
+Filing Complaints
+
+Font Size:
+
+ Increase Font
+
+ Increase Font
+
+ Share & Bookmark
+
+ Print
+
+Menu
+
+Health Provider Standards Home
+
+Facilities Descriptions
+
+Facilities Directory
+
+Facilities Questions
+
+Facilities Rules
+
+Visitation Rights
+
+Advance Directives
+
+Pre-License Filing
+
+Licensure Application
+
+Palliative Care
+
+Nursing Homes
+
+Activity Certification
+
+MDS Information
+
+OASIS Information
+
+Forms
+
+Publications
+
+Medical Director Meetings
+
+CLIA
+
+Civil Money Penalty (CMP) Fund Grants
+
+Licensure Advisory Board Meetings
+
+Filing Complaints
+
+Contact Us
+
+MCC
+
+NEED HELP?
+
+Having trouble finding what you are looking for? Use our A to Z Index.
+
+Filing Complaints
+
+Acute and Continuing Care Facility
+
+Assisted Living Facility
+
+Home Health or Hospice Agency
+
+Nursing Home
+
+Visitation Rights
+
+To File a Complaint Against an Acute and Continuing Care Facility
+
+E-mail us at ACCComplaints@adph.state.al.us; or
+
+Call the Bureau of Health Provider Standards Complaint Hotline at 1-800-356-9596; or
+
+Write a letter of complaint addressed to: ATTN: ACC Complaint Unit, Alabama Department of Public Health, Bureau of Health Provider Standards, 201 Monroe Street, Suite 700, Montgomery, AL 36130-3017
+
+These include:
+
+Abortion or Reproductive Health Centers
+
+Ambulatory Surgical Centers
+
+Cerebral Palsy Centers
+
+End Stage Renal Disease Treatment and Transplant Centers
+
+Hospitals
+
+Portable X-Ray Suppliers
+
+Rehabilitation Centers
+
+Rural Health Clinics
+
+Sleep Disorder Facilities
+
+To File a Complaint Against an Assisted Living Facility
+
+E-mail us at ALFComplaints@adph.state.al.us;
+
+Call the Assisted Living Facilities complaint hotline at 1-866-873-0366; or
+
+Write a letter of complaint addressed to: ATTN: ALF Complaint Unit, Alabama Department of Public Health, Bureau of Health Provider Standards, 201 Monroe Street, Suite 700, Montgomery, AL 36130-3017
+
+To File a Complaint Against a Home Health or Hospice Agency
+
+E-mail us at ACCComplaints@adph.state.al.us; or
+
+Call the Bureau of Health Provider Standards Home Health and Hospice Complaint Hotline at 1-800-356-9596; or
+
+Write a letter of complaint addressed to: ATTN: ACC Complaint Unit, Alabama Department of Public Health, Bureau of Health Provider Standards, 201 Monroe Street, Suite 700, Montgomery, AL 36130-3017
+
+To File a Complaint Against a Nursing Home
+
+If you have a complaint about the care of a resident in a nursing home located in Alabama, the Alabama State Survey Agency has the regulatory responsibility for all nursing homes in the state.
+
+Examples of reasons for filing a complaint:
+
+Abuse
+
+Neglect
+
+Poor care
+
+Insufficient staff
+
+Unsafe or unsanitary conditions
+
+Dietary problems
+
+Mistreatment
+
+Complete the Nursing Home Complaint Form. You may complete this fillable form and submit it electronically to the department's complaint email address for nursing home complaints. Other ways to file a complaint:
+
+For elder complaints, contact the ElderCare Hotline at 1-800-356-9596.
+
+For nursing home complaints, email us at NHComplaints@adph.state.al.us; or
+
+Write a letter of complaint addressed to: ATTN: Complaint Unit, Alabama Department of Public Health, Bureau of Health Provider Standards, 201 Monroe Street, Suite 700, Montgomery, AL 36130-3017
+
+To File a Complaint for Violations of In-Person Visitation Rights
+
+If you would like to file a complaint regarding visitation rights in Alabama health care facilities, please click the appropriate link:
+
+General Acute Hospital
+
+Long Term Care Facility
+
+Skilled Nursing Facility
+
+Assisted Living Facility
+
+Specialty Care Assisted
+
+Page last updated: March 30, 2026
+
+NEED HELP?
+
+Having trouble finding what you are looking for? Use our A to Z Index.
+
+facebook-f
+
+instagram
+
+brands fa-x-twitter
+
+youtube
+
+exclamation-triangle
+
+bug
+
+En Español
+
+Privacy
+
+Statements & Policies
+
+Free Communication Assistance
+
+Alabama.gov
+
+Back To Top
+
