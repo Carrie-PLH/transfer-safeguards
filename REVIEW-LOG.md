@@ -3280,3 +3280,74 @@ the three fell in this pass's selected batch.
 
 Reviewer: scheduled pass (portfolio-nightly-qc-review), 2026-12-31. No
 human review is claimed for this entry.
+
+## 2027-01-01 (review pass: california skipped; colorado, connecticut, delaware confirmed)
+
+Cursor stood at `california`. Invoked via rr-state-review, not the scheduled
+routine.
+
+california: SKIPPED (attended-only; FA-D-20261130-01). Recipe
+d54553fc0578 marks sources 2, 4, 5, 6, 7, 8, 9 "attended": true (resolved
+2026-12-15 under FA-Q-20261212-02 — dhcs.ca.gov, leginfo.legislature.ca.gov
+and govt.westlaw.com/calregs all refuse this fetcher). Per FA-D-20261130-01
+an unattended pass passes over any page with an attended source rather than
+attempting the browser pane (that path is reserved for "chrome"-transport
+pages, which this recipe does not use), so sources 2 and 4-9 were not
+re-attempted this pass. Source 1 (cdph.ca.gov, AFL-25-17) also failed under
+its own recorded scope for the first time: the standing URL now 301-redirects
+(curl -L, browser UA) to https://www.cdph.ca.gov/chcq/lcp/afl-25-17/, a
+restructured, non-SharePoint template with no `#DeltaPlaceHolderMain`
+element — the page moved and was rebuilt, not merely edited. Manually
+confirmed the new page still carries the substance the standing page quotes
+(the 30-day notice-contents list, the 483.15(c) citation), but no extraction
+scope was substituted, per the rule against a different extraction reading
+as a revision that never happened. This is the first occurrence for source 1
+(not the third), so no queue entry; noted here as a transport finding for a
+future rr-state-page session, per the portfolio queue spec's routing of
+transport switches to the repo's own record rather than the portfolio queue.
+Only source 3 (aging.ca.gov) captured cleanly. Partial capture retained as a
+record only: tools/packets/review/california-2027-01-01.txt (not passed
+through retain-packet.py — a 1-of-9-source capture asserts nothing about the
+standing packet). Page and checked date (2026-12-15) untouched. No streak,
+not counted toward this pass's three pages; colorado taken in its place so
+the slot was kept.
+
+colorado: CONFIRMED. All 6 recipe sources re-captured (recipe 29dfd40e0168),
+zero fidelity failures md + html. Retained — body changed (hash
+585e0464c444bf78): only non-substantive movement on source 5
+(cdhs.colorado.gov), an extra "Ask" label beside the page's existing "Ask
+CDHS" chat-widget button; no quoted content affected, confirmed by the
+checker. Promoted. Checked date -> 2027-01-01.
+
+connecticut: CONFIRMED, unchanged since 2026-09-17. All 4 recipe sources
+re-captured (recipe 5f9a18903066), zero fidelity failures md + html. Hash
+71b82a37828a13ea, matches the newest retained capture exactly; no new file
+written. Promoted. Checked date -> 2027-01-01.
+
+delaware: CONFIRMED, unchanged since 2026-12-13. All 4 recipe sources
+re-captured (recipe f5369fe37370), zero fidelity failures md + html. Hash
+6b2b3df9c8866025, matches the newest retained capture exactly; no new file
+written. Promoted. Checked date -> 2027-01-01.
+
+No source headers moved for any of the three reviewed pages (URLs, source
+dates and titles identical to the standing packets).
+
+Checked dates updated to 2027-01-01 for colorado, connecticut, delaware;
+pages re-rendered from Markdown; derived dates synced
+(sync-checked-dates.py: 6 date(s) corrected); state picker regenerated
+(51/51 published); STATUS.md rebuilt (baseline 51/51, full 50/51 — Hawaii's
+pre-existing capture-blocked accepted state, unchanged).
+
+Cursor advanced: california (skipped, not counted) -> colorado ->
+connecticut -> delaware -> district-of-columbia (past delaware, the third
+page reviewed this pass).
+
+Browser-read/attended-only pages due (last checked more than 7 days ago,
+per FA-D-20261130-01): california (Dec 15, 2026, attended-only — see above),
+hawaii (Dec 15, 2026, attended-only), kansas (Dec 19, 2026), minnesota
+(Dec 20, 2026), montana (Dec 22, 2026), texas (Oct 8, 2026, attended-only).
+new-hampshire (Dec 31, 2026) and south-dakota (Dec 27, 2026) are not yet
+due. None of these fell in this pass's selected batch.
+
+Reviewer: working session, 2027-01-01. No human review is claimed for this
+entry.

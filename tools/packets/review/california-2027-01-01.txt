@@ -1,0 +1,216 @@
+FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
+
+STATE: california
+ASSEMBLED: 2027-01-01
+
+CAPTURE NOTES:
+- Captured by tools/capture.py from tools/recipes/california.json (recipe digest d54553fc0578). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text, with the one exception named in the next note.
+- Capture code 8680c0277132 (sha256 over tools/capture.py and tools/capture-core.py as they ran; FA-D-20261025-05).
+- Attended source(s) 2, 4, 5, 6, 7, 8, 9: those bytes were delivered once, by hand, out of a browser, so no later run can fetch them again and the sentence above does not hold for them. The artifact hash recorded for an attended source is a one-time witness of the bytes this extractor read -- taken in the page over the buffer that was delivered, and taken again on the delivered file, with both required to agree -- and not a digest a second run reproduces. It is not stable across serializations either: on a host that rewrites the DOM after load, two serializations of a single page load differ, which is why the hash has to cover the buffer actually delivered. The extracted text below is unaffected, because the scope selectors exclude that machinery -- it is the witness that cannot be reproduced, not the body.
+- SOURCE 1: transport curl; extractor html-text; scope #DeltaPlaceHolderMain; filters strip-zero-width, trim-lines, collapse-blank-runs.
+  The 2026-08-30 standing packet recorded cdph.ca.gov as returning an incomplete certificate chain to curl and to python/certifi, and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full page, including the eight-item notice-contents list, the four 30-day exceptions and the 'basis under Title 42 CFR section 483.15(c)(1)(i)(A)-(F)' phrase the standing page quotes verbatim. Whatever blocked it on 2026-08-30 no longer does, consistent with the transient-failure pattern CLAUDE.md records for Arkansas's codeofarrules.arkansas.gov. #DeltaPlaceHolderMain is this SharePoint template's own content well, narrower than body (which also carries the site's mega-menu) and wider than any single paragraph; it includes the page's own masthead furniture ('KAREN L. SMITH, MD, MPH' over a governor line reading 'EDMUND G. BROWN JR.' above a May 28, 2025 letter) exactly as the 2026-08-30 packet recorded a similar mismatched-masthead artifact — reproduced as published, not corrected. strip-zero-width removes the SharePoint editor's own U+200B runs between paragraphs (visible as nothing to a reader); it does not touch the curly apostrophes and quotation marks the letter itself prints, which are left exactly as the publisher set them.
+- SOURCE 2: transport curl; extractor html-text; scope main; attended; filters trim-lines, collapse-blank-runs.
+  The 2026-08-30 standing packet recorded dhcs.ca.gov as returning a 212-byte script shell to curl and captured this source through the session's HTTP fetch tool. Retested 2026-09-04: plain curl with a browser user-agent now returns 200 with the full rendered page (84 KB), including the OAHA phone, fax, email and e-filing-portal sentence and the same 'page modified 2026-07-15' meta value the standing packet recorded — the same document, reachable by a plainer transport. 'main' is this template's own article element and excludes the site's header and footer navigation. FA-Q-20261212-02 (2026-12-15): curl is blocked again, this time by a live Incapsula/Imperva bot challenge (confirmed via curl -A "<browser UA>", which returns a 212-byte _Incapsula_Resource script shell; a real browser session loads the page normally, same main element, same content). Marked attended rather than re-tested as a transient failure a third time, since the 2026-09-04 note's own 'transient' theory is now twice contradicted by the same host. Captured by hand in a browser session and supplied via --supply.
+- SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
+  The 2026-08-30 standing packet was captured the same way (curl, browser user-agent) and recorded its own method as a tag strip over the <main> element; this template in fact carries no <main> tag, and '#main-content' omits the site's own top navigation ('About Us', 'Providers & Partners', ...) that the standing packet's body plainly carries ('Skip Navigation Links', 'About Us', 'Careers with CDA', ...). 'body' is the narrowest scope that is honestly stated and a safe superset of the standing packet's own text, matching the convention the Florida and New York recipes already use for this reason.
+- SOURCE 4: transport curl; extractor html-text; scope #codeLawSectionNoHead; attended; filters trim-lines, collapse-blank-runs.
+  Same host, method and scope as the standing packet's Source 4; re-fetched 2026-09-04 and unchanged (same closing credit line, 'Amended by Stats. 2023, Ch. 794, Sec. 3. (AB 48) Effective January 1, 2024.'). The line breaks inside sentences are leginfo's own markup. FA-Q-20261212-02 (2026-12-15): curl now gets a live Cloudflare JS challenge from this host (confirmed via curl -A "<browser UA>", a 5464-byte 'Just a moment...' page with a challenges.cloudflare.com content-security-policy header, under both HTTP/2 and --http1.1). A real browser session loads the section normally, same #codeLawSectionNoHead text, unchanged from the standing packet. Marked attended; captured by hand and supplied via --supply.
+- SOURCE 5: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs.
+  The 2026-08-30 standing packet recorded govt.westlaw.com/calregs as serving rule bodies only to a scripted client, returning a 4.8 KB shell with no rule text to direct capture, and left 72527 capture-pending. That test used the GUID printed on DHCS's own page (I71F6A1A0A39811E08822C131FF5E2170), which returns 'Document not found' from a real browser as well as from curl -- the GUID itself is stale, not the transport. Found again 2026-09-04 by browsing govt.westlaw.com/calregs from its own home page (Title 22 > Division 5 > Chapter 3 > Article 5, no search box or session token involved) to the section's current address, IBAE556025B6111EC9451000D3A7C4BC3, which a plain curl with a browser user-agent resolves directly with no session cookie. This is a stale-link problem, not a scripted-client-over-an-API problem, so it is captured as an ordinary curl source rather than under the agency-API rule. #co_document is the platform's own per-section container: it holds the breadcrumb, the section heading, currentness marker, full text, Credits/NOTE, HISTORY and the 'This database is current through' line, and excludes the page's site chrome and the 'Documents In Sequence' footer navigation. FA-Q-20261212-02 (2026-12-15): curl is 403'd here again (confirmed repeatedly across three review passes, latest 2026-12-12); westlaw.com's publisher requires a real browser and will not resolve to the sandbox fetcher's curl requests under any header set tried, unlike the 2026-09-04 case, which was a stale-GUID problem and not a transport block. Marked attended rather than re-investigated as a link problem a third time. Carrie confirmed this session (2026-12-15) that this public-access CCR mirror may be browsed for capture. Captured by hand (browser session, #co_document scope) and supplied via --supply; content and currentness marker ('database is current through 11/27/26 Register 2026, No. 48') unchanged from the standing packet's own quotations.
+- SOURCE 6: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs.
+  Same host, method, GUID-discovery route and scope as Source 5, found the same session by the same browse path (Article 5's own section list). Also capture-pending in the 2026-08-30 standing packet under the same stale-GUID problem (DHCS's page links I7311F370D4BC11DE8879F88E8B0DAAAE, which also 'Document not found's). FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet.
+- SOURCE 7: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs.
+  Same host, method and scope as Sources 5 and 6, found the same way while reading Article 5's section list (this rule immediately precedes 72520 there). Not linked by either AFL 25-17 or the DHCS OAHA page; captured because its own text cross-references 'Section 72527(a)(5)', which after 72527's 2011 renumbering names a different right (informed consent) than the transfer/discharge right at 72527(a)(6) -- a discrepancy inside the state's own current regulations, recorded as a finding rather than corrected. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet.
+- SOURCE 8: transport curl; extractor html-text; scope #co_document; attended; filters trim-lines, collapse-blank-runs.
+  Found 2026-09-04 by following 72520(a)(2)'s own cross-reference ('Except as provided in Section 51535.1') and browsing to it (Title 22 > Division 3 > Subdivision 1 > Chapter 3 > Article 7's own section list, no search box). Same host, method and #co_document scope as Sources 5-7. This is the Medi-Cal reimbursement counterpart to 72520's licensing bed-hold rule: it states the same seven-day cap for payment purposes and adds the procedural detail (physician notice, day-of-departure/day-of-return counting, termination on death) that 72520 does not. Its own printed payment-rate table runs only through fiscal year 2006-07 despite the section's 'Currentness' marker and a 2013-2014 amendment to the same subsection; both facts are quoted rather than reconciled. FA-Q-20261212-02 (2026-12-15): same westlaw.com curl block as Source 5; marked attended on the same finding and the same owner authorization. Captured by hand, unchanged from the standing packet (payment-rate table still runs only through FY 2006-07).
+- SOURCE 9: transport curl; extractor html-text; scope #codeLawSectionNoHead; attended; filters trim-lines, collapse-blank-runs.
+  Same host, method and scope as Source 4. Found 2026-09-04 searching for any California statement of what happens once an OAHA hearing is decided, beyond HSC 1599.1(h)'s Medi-Cal-eligible refusal-to-readmit case; it states a facility must comply within three calendar days of service of an OAHA decision finding an improper transfer, discharge, or refusal to readmit, on pain of a per-day penalty, and applies to TDA and RTR decisions alike rather than only the RTR/Medi-Cal case. It is a post-decision compliance deadline, not a pendency statement (it does not say whether a resident stays in place while the hearing is pending), and its own closing credit line states it is conditionally operative on a skilled-nursing quality-assurance fee remaining approved by CMS and is 'Inoperative after December 31, 2027' -- both quoted rather than assessed, because whether the operative condition is currently met is not a fact this capture can verify. FA-Q-20261212-02 (2026-12-15): same leginfo.legislature.ca.gov Cloudflare challenge as Source 4; marked attended on the same finding. Captured by hand, unchanged from the standing packet.
+
+SOURCE 3: California Department of Aging, Long-Term Care Ombudsman (consumer page) | https://aging.ca.gov/programs_and_services/long-term_care_ombudsman/ | source date: none stated on page | retrieved: 2027-01-01
+Skip to Main Content
+
+×
+
+Saving your location allows us to provide you with more relevant information.
+
+Set Location
+
+return to homepage
+
+department of aging facebook
+
+department of aging instagram
+
+department of aging twitter
+
+department of aging youtube channed
+
+Email california department of aging
+
+Change Text Size T T T
+
+×
+
+Default
+
+High Contrast
+
+Reset
+
+Increase Font SizeFont
+
+Decrease Font SizeFont
+
+Menu
+
+Search
+
+About Us
+
+Providers & Partners
+
+Careers with CDA
+
+Newsroom
+
+Contact Us
+
+Search
+
+How Do I?
+
+Get home delivered meals
+
+Find a nutrition or exercise class
+
+Caregiver Resource Center
+
+Digital Resources
+
+Apply for Medi-Cal
+
+Get help with Medicare
+
+Determine the best housing option for me
+
+Get help with my landlord
+
+Get legal assistance
+
+Make home modifications so that I can safely stay in my current home
+
+Get help dealing with memory problems
+
+Learn more about hearing, vision, and speech assistive technology
+
+Get transportation to appointments
+
+Learn more about safe senior driving
+
+Get paid to take care of a family member
+
+Open an Adult Day Care Center
+
+Report elder abuse or neglect
+
+Outside California
+
+ Call 1-800-677-1116
+
+Eldercare Locator
+
+For information on services for seniors or adults with disabilities who live outside California.
+
+State Health Insurance Assistance Programs (SHIP)
+
+ For one-on-one insurance counseling and assistance to Medicare beneficiaries, their families, friends, and caregivers.
+
+Long-Term Care Ombudsman
+
+How To Find Services In My Area
+
+You can locate a local Ombudsman office in your area by selecting your county on the Find Services in My County page of this website.
+
+Additionally, all long-term care facilities are required to post, in a visible location, the phone number for the local Ombudsman office and the Statewide Ombudsman Hotline number 1-800-231-4024. The Ombudsman Hotline is available 24 hours a day, 7 days a week to take calls and refer complaints from residents in long-term care facilities.
+
+What Services Are Available
+
+Long-Term Care Ombudsman representatives assist residents in long-term care facilities with issues related to day-to-day care, health, safety, and personal preferences. Problems can include, but are not limited to:
+
+Violation of residents' rights or dignity
+
+Physical, verbal, mental, or financial abuse
+
+Poor quality of care
+
+Dietary concerns
+
+Medical care, therapy, and rehabilitation issues
+
+Medicare and Medi-Cal benefit issues
+
+Improper transfer or discharge of a resident
+
+Inappropriate use of chemical or physical restraints
+
+An Ombudsman:
+
+Will follow your wishes
+
+Ombudsman representatives follow the expressed wishes of residents or, in cases where residents cannot indicate their choices, the expressed wishes of their representatives.
+
+Receives extensive training
+
+Every new Ombudsman representative completes a minimum of 36 hours of training as well as a supervised internship. After being certified, Ombudsman representatives must complete a minimum of 18 hours of ongoing education each year.
+
+Is usually a volunteer
+
+nearly 80 percent of California's State-certified Ombudsman representatives are volunteers.
+
+Reviews and investigates reports of abuse or neglect in long-term care facilities
+
+All Ombudsman services are provided for free and all complaints are confidential.
+
+Who Can Get These Services
+
+All residents of Long-Term Care facilities regardless of age.
+
+Residents' Rights
+
+Learn more about Long-Term Care facility Residents' Rights.
+
+Program Data
+
+ For past and current program data visit the Data and Reports sections of the website.
+
+Volunteer to be a Long-Term Care Ombudsman
+
+Learn more about the volunteer opportunities as a Long-Term Care Ombudsman.
+
+Back to Top
+
+Conditions of Use
+
+Privacy Policy
+
+Accessibility
+
+Get Free Reader
+
+CDA Forms
+
+Program Memos
+
+department of aging facebook
+
+department of aging instagram
+
+department of aging twitter
+
+navigate to linkin login
+
+department of aging youtube channed
+
+ Copyright ©
+ State of California
+
