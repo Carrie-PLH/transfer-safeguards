@@ -59,6 +59,6 @@ the state's own published translation only.
 | [Vermont](site/states/vermont.html) | [x] | [x] | [ ] | Jan 1, 2027 |
 | [Virginia](site/states/virginia.html) | [x] | [x] | [ ] | Jan 1, 2027 |
 | [Washington](site/states/washington.html) | [x] | [x] | [ ] | Jan 1, 2027 |
-| [West Virginia](site/states/west-virginia.html) | [x] | [x] | [ ] | Dec 31, 2026 |
+| [West Virginia](site/states/west-virginia.html) | [x] | [x] | [ ] | Jan 2, 2027 |
 | [Wisconsin](site/states/wisconsin.html) | [x] | [x] | [ ] | Jan 1, 2027 |
 | [Wyoming](site/states/wyoming.html) | [x] | [x] | [ ] | Jan 1, 2027 |
