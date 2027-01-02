@@ -3351,3 +3351,52 @@ due. None of these fell in this pass's selected batch.
 
 Reviewer: working session, 2027-01-01. No human review is claimed for this
 entry.
+
+## 2027-01-02 (full pass finished: 43 confirmed, 1 drift, 2 unreachable)
+
+Records the rest of the full-collection pass started on 2027-01-01 (after the
+colorado/connecticut/delaware entry above). That session was interrupted
+before it logged or committed; the owner asked on 2027-01-02 for the review to
+be finished.
+
+Confirmed on 2027-01-01, zero fidelity failures md + html, re-run on
+2027-01-02 against the promoted packets: district-of-columbia, federal,
+florida, georgia, idaho, illinois, indiana, kansas, kentucky, louisiana,
+maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri,
+montana, nebraska, nevada, new-jersey, new-york, north-carolina, ohio,
+oklahoma, oregon, pennsylvania, rhode-island, south-carolina, tennessee, utah,
+vermont, virginia, washington, wisconsin, wyoming. kansas, minnesota and
+montana are browser-read.
+
+Confirmed on 2027-01-02: alabama, alaska, arizona, arkansas, iowa. No source
+header moved on any confirmed page in either half.
+
+alabama: recipe source 1 (the Elder Rights Guide PDF, withdrawn and replaced
+on 2026-12-31) is still in tools/recipes/alabama.json and now returns a 404
+page, so capture.py exits 1. The two sources the standing packet names both
+captured. The recipe needs the stale entry removed or replaced.
+
+iowa: source 2 (hhs.iowa.gov) returned HTTP 403 to the recipe's browser user
+agent and HTTP 200 to curl's default one; fetched that way and supplied by
+hash, same extractor.
+
+west-virginia: DRIFT. The Bureau rebuilt its ombudsman page; the source 4
+slice no longer matches. Extracted without the slice: three quoted spans no
+longer appear as written (straight apostrophe now curly; "1-800-834-0598" now
+"(800) 834-0598"; one "Phone:" line now separate Office and Toll-free lines).
+The numbers are the same. Retained without promotion; page and date untouched.
+Queue: FA-Q-20270102-02.
+
+new-mexico: UNREACHABLE (partial), second pass running. Sources 1-2
+(srca.nm.gov) returned HTTP 403 to curl with browser and default user agents.
+
+north-dakota: UNREACHABLE, second pass running. Source 5 (ombudsman directory
+listing) slice matches nothing; the directory moved to a script-rendered
+platform.
+
+Not attempted: california, hawaii, texas (attended-only, FA-D-20261130-01;
+last checked 2026-12-15, 2026-12-15, 2026-10-08). new-hampshire (2026-12-31)
+and south-dakota (2026-12-27) have browser-read sources and were not yet due.
+
+Cursor left at district-of-columbia. Reviewer: working session. No human
+review is claimed for this entry.

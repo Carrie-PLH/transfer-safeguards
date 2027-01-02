@@ -1,7 +1,7 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: alabama
-ASSEMBLED: 2026-12-31
+ASSEMBLED: 2027-01-02
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/alabama.json (recipe digest 08fbf51abe58). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
@@ -13,7 +13,7 @@ CAPTURE NOTES:
 - SOURCE 3: transport curl; extractor html-text; scope body; filters trim-lines, collapse-blank-runs.
   Added 2026-12-31. The Elder Rights Guide PDF (source 1) this page had cited for the Ombudsman program 302s to alabamapublichealth.gov/404page.html; this is the Department of Senior Services' own current Ombudsman program page, previously noted as pending in the source map ("the Department of Senior Services' own ombudsman page (a statewide telephone number beyond the Elder Rights Guide's 1-800-AGELINE)"). Its own alternate phone, 1-800-243-5463, is the Elder Rights Guide's 1-800-AGELINE spelled as digits (A-G-E-L-I-N-E on a phone keypad is 2-4-3-5-4-6-3); both name the same statewide line.
 
-SOURCE 2: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: page states its own last-updated date | retrieved: 2026-12-31
+SOURCE 2: Alabama Department of Public Health, Bureau of Health Provider Standards — Filing Complaints | https://www.alabamapublichealth.gov/providerstandards/complaints.html | source date: page states its own last-updated date | retrieved: 2027-01-02
 Skip to Main Content
 
 Alabama Public Health
@@ -475,7 +475,7 @@ Alabama.gov
 
 Back To Top
 
-SOURCE 3: Alabama Department of Senior Services, Office of the State Long-Term Care Ombudsman Program | https://alabamaageline.gov/ombudsman/ | source date: none stated on the page | retrieved: 2026-12-31
+SOURCE 3: Alabama Department of Senior Services, Office of the State Long-Term Care Ombudsman Program | https://alabamaageline.gov/ombudsman/ | source date: none stated on the page | retrieved: 2027-01-02
 Skip to content
 
 Alabama Department of Senior Services

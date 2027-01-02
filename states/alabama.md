@@ -10,7 +10,7 @@
 
 **Ombudsman in these sources.** "The Office of the State Long-Term Care Ombudsman Program provides consumer protection advocacy services to individuals residing in long-term care facilities consisting of nursing homes, assisted living facilities, specialty care facilities, and boarding homes." Its published contact: "Phone" "334-242-5743 or 1-800-243-5463"; "Fax" "334-242-5594"; mailing address "RSA Tower" "201 Monroe Street" "Suite 350" "Montgomery, AL 36104". The rule requires the facility's own notice to carry the state ombudsman's name, address and telephone number, and requires a copy of the notice to go to the ombudsman's office.
 
-**Sources last checked.** 2026-12-31
+**Sources last checked.** 2027-01-02
 
 Reproduced from the agencies' own pages and documents quoted below — potentially relevant official sources, not a determination that any notice, ground, or deadline applies to any situation.
 

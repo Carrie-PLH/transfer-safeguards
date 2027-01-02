@@ -1,7 +1,7 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: arizona
-ASSEMBLED: 2026-12-31
+ASSEMBLED: 2027-01-02
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/arizona.json (recipe digest 4bee96ede9a5). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
@@ -17,7 +17,7 @@ CAPTURE NOTES:
 - SOURCE 5: transport curl; extractor pdftotext-raw; pages 10-11; slice from 'R9-28-204. Institutional Services' to 'R9-28-205. Home and Community Based Services (HCBS)'; http_version 1.1; filters none.
   Added deepening the page to full: R9-28-204(D)(3) is Arizona ALTCS's bed-hold rule -- located via a general search after the standing packet's own note that AMPM Policy 1240-A (direct care services) does not address bed-hold; it does not. This chapter shares apps.azsos.gov with source 1 and needs the same http_version 1.1 pin the same host already requires. R9-10-204's own printed page (page 9 of the chapter) spans two PDF pages (10 and 11) because of the running head between them, and the section's Historical Note sits on the second; pdftotext-raw is used for the same two-column reason as source 1, confirmed against this span specifically (raw mode reproduces the printed reading order; -layout interleaves this span with a neighboring column exactly as it does for source 1).
 
-SOURCE 1: R9-10-408, Transfer; Discharge — Arizona Administrative Code, Title 9, Chapter 10 (Department of Health Services, Health Care Institutions: Licensing), Article 4, Nursing Care Institutions — Arizona Secretary of State (PDF, pages 96-97 of the chapter) | https://apps.azsos.gov/public_services/Title_09/9-10.pdf | source date: Supp. 26-1, March 31, 2026, as the running head of every page states; the section's Historical Note records its last amendment effective October 1, 2019 (Supp. 19-3) | retrieved: 2026-12-31
+SOURCE 1: R9-10-408, Transfer; Discharge — Arizona Administrative Code, Title 9, Chapter 10 (Department of Health Services, Health Care Institutions: Licensing), Article 4, Nursing Care Institutions — Arizona Secretary of State (PDF, pages 96-97 of the chapter) | https://apps.azsos.gov/public_services/Title_09/9-10.pdf | source date: Supp. 26-1, March 31, 2026, as the running head of every page states; the section's Historical Note records its last amendment effective October 1, 2019 (Supp. 19-3) | retrieved: 2027-01-02
 9 A.A.C. 10 Arizona Administrative Code
 TITLE 9. HEALTH SERVICES
 CHAPTER 10. DEPARTMENT OF HEALTH SERVICES - HEALTH CARE INSTITUTIONS: LICENSING
@@ -276,7 +276,7 @@ b. Neglect;
 c. Exploitation;
 d. Coercion;
 
-SOURCE 2: Appeal of a Discharge Form — Arizona Health Care Cost Containment System (AHCCCS), Office of the General Counsel (PDF) | https://www.azahcccs.gov/shared/Downloads/GrievanceAndAppeals/NFAppealOfADischargeForm.pdf | source date: none stated on the form | retrieved: 2026-12-31
+SOURCE 2: Appeal of a Discharge Form — Arizona Health Care Cost Containment System (AHCCCS), Office of the General Counsel (PDF) | https://www.azahcccs.gov/shared/Downloads/GrievanceAndAppeals/NFAppealOfADischargeForm.pdf | source date: none stated on the form | retrieved: 2027-01-02
 Appeal of a Discharge Form
 The following information is necessary to file an appeal of transfer or discharge from a
 registered nursing facility. Please attach discharge paperwork from the nursing facility
@@ -318,7 +318,7 @@ If you have any questions or concerns regarding this form, please contact:
    Phone:      602-417-4232
    Email:      NFdischarges@azahcccs.gov
 
-SOURCE 3: Grievance And Appeals — AHCCCS, member rights and responsibilities | https://www.azahcccs.gov/Members/GetCovered/RightsAndResponsibilities/grievanceandappeals.html | source date: none stated on page | retrieved: 2026-12-31
+SOURCE 3: Grievance And Appeals — AHCCCS, member rights and responsibilities | https://www.azahcccs.gov/Members/GetCovered/RightsAndResponsibilities/grievanceandappeals.html | source date: none stated on page | retrieved: 2027-01-02
 ﻿html
 
  Skip to Main Content
@@ -1162,7 +1162,7 @@ News & Press Releases
 
 Back To Top
 
-SOURCE 4: Long-Term Care Ombudsman — Arizona Department of Economic Security | https://des.az.gov/LTCOP | source date: none stated on page | retrieved: 2026-12-31
+SOURCE 4: Long-Term Care Ombudsman — Arizona Department of Economic Security | https://des.az.gov/LTCOP | source date: none stated on page | retrieved: 2027-01-02
 Skip to main content
 
 State of Arizona
@@ -1589,7 +1589,7 @@ Sitemap
 
 © Copyright 2026 DES
 
-SOURCE 5: R9-28-204, Institutional Services — Arizona Administrative Code, Title 9, Chapter 28 (AHCCCS Arizona Long-Term Care System), Article 2 — Arizona Secretary of State (PDF, page 10 of the chapter) | https://apps.azsos.gov/public_services/Title_09/9-28.pdf | source date: Supp. 26-2, June 30, 2026, as the running head states; the section's Historical Note records its last amendment effective October 8, 2013 (Supp. 13-3) | retrieved: 2026-12-31
+SOURCE 5: R9-28-204, Institutional Services — Arizona Administrative Code, Title 9, Chapter 28 (AHCCCS Arizona Long-Term Care System), Article 2 — Arizona Secretary of State (PDF, page 10 of the chapter) | https://apps.azsos.gov/public_services/Title_09/9-28.pdf | source date: Supp. 26-2, June 30, 2026, as the running head states; the section's Historical Note records its last amendment effective October 8, 2013 (Supp. 13-3) | retrieved: 2027-01-02
 R9-28-204. Institutional Services
 A. Institutional services are provided in:
 1. ANF;

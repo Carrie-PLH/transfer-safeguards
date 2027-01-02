@@ -10,7 +10,7 @@
 
 **Ombudsman in these sources.** The Long-Term Care Ombudsman Program, which "consists of an Office of the State Long-Term Care Ombudsman and 16 Offices of the Regional Long-Term Care Ombudsman that are housed in Area Agencies on Aging." No statewide telephone number for the program is published on either department page reviewed; access runs through the region, and the department directs the reader to "Find information for your county". The department's [Ombudsman by County](https://www.ncdhhs.gov/ombudsman-county-3) page, last updated May 20, 2026, publishes one file, "Ombudsman Listed by County May 2026.docx". The file has a row for each county giving the regional ombudsman's name, office telephone and email. The notice form leaves the regional ombudsman's name, email, address and phone as blanks the facility fills in.
 
-**Sources last checked.** 2026-12-27
+**Sources last checked.** 2027-01-01
 
 Reproduced from the agencies' own pages and documents quoted below — potentially relevant official sources, not a determination that any notice, ground, or deadline applies to any situation.
 

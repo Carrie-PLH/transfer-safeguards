@@ -1,7 +1,7 @@
 FIRST LINE OF PACKET — if you cannot see this sentence, output only the words PACKET TRUNCATED
 
 STATE: mississippi
-ASSEMBLED: 2026-12-20
+ASSEMBLED: 2027-01-01
 
 CAPTURE NOTES:
 - Captured by tools/capture.py from tools/recipes/mississippi.json (recipe digest 99e4226ac738). Each source below was fetched and extracted by its recorded recipe; re-running that recipe against an unchanged source reproduces this text.
@@ -21,7 +21,7 @@ CAPTURE NOTES:
 - SOURCE 7: transport curl; extractor pdftotext-layout; slice from 'Rule 2.21: Continuation of Benefits' (occurrence 2) to 'Rule 2.22: Appeals for Waiver Beneficiaries Receiving Medicaid Services'; filters none.
   Added deepening the page to full: the pendency provision, held apart from source 6 because it sits eleven rules later in the same PDF and the intervening rules (waiver and local-hearing logistics) are outside this page's scope. Same table-of-contents trap as source 6: the from anchor takes from_occurrence 2 and the to anchor needs none, for the same reason. The slice runs from Rule 2.21's own heading to the next rule's heading. 2026-11-29 (owner approved re-sourcing): moved from the Division of Medicaid's own PDF to the Secretary of State's Administrative Code copy. medicaid.ms.gov was rebuilt; its old /wp-content PDFs time out (HTTP 524) and its new Resources page links 'Administrative Code' to the Secretary of State. The Secretary of State's copy carries the same rule text; every quotation on the page traces to it.
 
-SOURCE 1: Chapter 45, Minimum Standards for Institutions for the Aged or Infirm — Rule 45.17.2 Residents' Rights, excerpt | https://msdh.ms.gov/resources/media/119.pdf | source date: none stated in the captured span | retrieved: 2026-12-20
+SOURCE 1: Chapter 45, Minimum Standards for Institutions for the Aged or Infirm — Rule 45.17.2 Residents' Rights, excerpt | https://msdh.ms.gov/resources/media/119.pdf | source date: none stated in the captured span | retrieved: 2027-01-01
 Rule 45.17.2 Residents' Rights. The residents' rights policies and procedures ensure that each
              resident admitted to the facility:
 
@@ -69,7 +69,7 @@ Rule 45.17.2 Residents' Rights. The residents' rights policies and procedures en
                  accept his written delegation of this responsibility to the facility for any
                  period of time in conformance with State law;
 
-SOURCE 2: Chapter 45, Minimum Standards for Institutions for the Aged or Infirm — opening | https://msdh.ms.gov/resources/media/119.pdf | source date: none stated in the captured span | retrieved: 2026-12-20
+SOURCE 2: Chapter 45, Minimum Standards for Institutions for the Aged or Infirm — opening | https://msdh.ms.gov/resources/media/119.pdf | source date: none stated in the captured span | retrieved: 2027-01-01
 CHAPTER 45 MINIMUM STANDARDS FOR INSTITUTIONS FOR THE AGED OR
            INFIRM
 
@@ -85,7 +85,7 @@ Rule 45.1.1   Adoption of Rules, Regulations, and Minimum Standards. By virtue o
               Infirm, any former rules, regulations, and minimum standards, in conflict
               therewith, previously adopted by the licensing agency are hereby repealed.
 
-SOURCE 3: Title 23 Part 207, Institutional Long Term Care Services — Rule 2.20, Facility Initiated Discharges | https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf | source date: rule history New Rule eff. 09/01/19; Secretary of State file dated 2026-08-03 | retrieved: 2026-12-20
+SOURCE 3: Title 23 Part 207, Institutional Long Term Care Services — Rule 2.20, Facility Initiated Discharges | https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf | source date: rule history New Rule eff. 09/01/19; Secretary of State file dated 2026-08-03 | retrieved: 2027-01-01
 Rule 2.20: Facility Initiated Discharges
 
 A. A nursing facility must notify the resident and the resident's guardian or legal representative
@@ -136,7 +136,7 @@ Source: 42 C.F.R. § 483.15; Miss. Code Ann. §§ 43-13-117, 43-13-121.
 
 History: New Rule eff. 09/01/19.
 
-SOURCE 4: Long-Term Care Ombudsman | https://www.mdhs.ms.gov/ombudsman/ | source date: none stated on page | retrieved: 2026-12-20
+SOURCE 4: Long-Term Care Ombudsman | https://www.mdhs.ms.gov/ombudsman/ | source date: none stated on page | retrieved: 2027-01-01
 Skip to main content
 
 
@@ -1101,7 +1101,7 @@ Employee Portal
 
 
 
-© Copyright 2026
+© Copyright 2027
 
 
 Mississippi Department of Human Services
@@ -1109,7 +1109,7 @@ Mississippi Department of Human Services
 
 All Rights Reserved
 
-SOURCE 5: Title 23 Part 207, Institutional Long Term Care Services — Rule 2.8, Temporary Leave | https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf | source date: rule history Revised eff. 11/01/2019; Secretary of State file dated 2026-08-03 | retrieved: 2026-12-20
+SOURCE 5: Title 23 Part 207, Institutional Long Term Care Services — Rule 2.8, Temporary Leave | https://www.sos.ms.gov/adminsearch/ACCode/00000234c.pdf | source date: rule history Revised eff. 11/01/2019; Secretary of State file dated 2026-08-03 | retrieved: 2027-01-01
 Rule 2.8: Temporary Leave
 
 A. The Division of Medicaid defines temporary leave as a temporary absence for one (1) or
@@ -1284,7 +1284,7 @@ History: Revised eff. 11/01/2019; Revised eff. 08/01/2018 except for Miss Admin 
          207, Rule 2.8.C. revised to correspond with SPA 18-0005 (eff. 07/01/2018) eff.
          08/01/2018.
 
-SOURCE 6: Title 23 Part 300, Appeals — Rule 2.3 through Rule 2.9, Beneficiary Hearing Rights and Requests | https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf | source date: Secretary of State file dated 2025-07-01 | retrieved: 2026-12-20
+SOURCE 6: Title 23 Part 300, Appeals — Rule 2.3 through Rule 2.9, Beneficiary Hearing Rights and Requests | https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf | source date: Secretary of State file dated 2025-07-01 | retrieved: 2027-01-01
 Rule 2.3: Appeal Rights of Applicants and Beneficiaries
 
 A. The Division of Medicaid provides an opportunity to contest any adverse decisions through
@@ -1561,7 +1561,7 @@ Source: 42 C.F.R. Part 431 Subpart E; Miss. Code Ann. §§ 43-13-116, 43-13-117,
 History: Renamed and revised eff. 03/01/2023; New Rule moved from Miss. Admin. Code Part
          100 eff. 07/01/2020.
 
-SOURCE 7: Title 23 Part 300, Appeals — Rule 2.21, Continuation of Benefits | https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf | source date: Secretary of State file dated 2025-07-01 | retrieved: 2026-12-20
+SOURCE 7: Title 23 Part 300, Appeals — Rule 2.21, Continuation of Benefits | https://www.sos.ms.gov/adminsearch/ACCode/00000252c.pdf | source date: Secretary of State file dated 2025-07-01 | retrieved: 2027-01-01
 Rule 2.21: Continuation of Benefits
 
 When an applicant/beneficiary or representative requests a hearing within the Advance Notice
